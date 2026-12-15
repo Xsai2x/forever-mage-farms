@@ -125,7 +125,8 @@
 
     /* Table */
     .table-wrap {
-      overflow-x: auto;
+      /* Keep the table in the page scrollport so sticky headers track viewport scrolling. */
+      overflow: visible;
       border: 1px solid var(--border);
       border-radius: 8px;
       background: var(--surface);
@@ -147,7 +148,11 @@
       white-space: nowrap;
       cursor: pointer;
       user-select: none;
-      position: static;
+      position: sticky;
+      top: var(--sticky-banner-height, 0px);
+      z-index: 30;
+      background: #101319;
+      box-shadow: inset 0 -1px 0 var(--border), 0 4px 8px rgba(0, 0, 0, 0.32);
     }
     thead th:hover { background: #171b24; }
     thead th .sort-ind { font-size: 0.7rem; margin-left: 4px; opacity: 0.6; }
@@ -441,6 +446,18 @@
   </div>
 
   <script>
+    // Position the sortable header directly below the sticky controls/banner.
+    const stickyBanner = document.querySelector(".top-banner");
+    function syncStickyTableHeaderOffset() {
+      const height = stickyBanner ? stickyBanner.getBoundingClientRect().height : 0;
+      document.documentElement.style.setProperty("--sticky-banner-height", `${height}px`);
+    }
+    syncStickyTableHeaderOffset();
+    if (stickyBanner && "ResizeObserver" in window) {
+      new ResizeObserver(syncStickyTableHeaderOffset).observe(stickyBanner);
+    }
+    window.addEventListener("resize", syncStickyTableHeaderOffset, { passive: true });
+
     const farms = [
       {
         id: "tyrs-hand",

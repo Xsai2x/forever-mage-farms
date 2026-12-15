@@ -24,10 +24,13 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
+    /* One deliberate typeface across content, controls, SVG labels, and generated UI. */
+    html, body, body * { font-family: "Jost", sans-serif !important; }
+    input, button, select, textarea { font: inherit; }
+
     body {
       background-color: var(--bg);
       color: var(--text);
-      font-family: "Jost", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       line-height: 1.45;
       padding: 0 1.25rem 1.5rem;
     }
@@ -56,7 +59,7 @@
     }
 
     h1 {
-      font-family: Georgia, "Times New Roman", serif;
+      
       color: var(--gold);
       font-size: 1.65rem;
       letter-spacing: 0.5px;
@@ -201,6 +204,12 @@
     .pill-st { background: rgba(230, 162, 60, 0.14); color: var(--warn); border: 1px solid rgba(230, 162, 60, 0.3); }
     .pill-elite { background: rgba(184, 92, 255, 0.14); color: var(--epic); border: 1px solid rgba(184, 92, 255, 0.3); }
 
+    /* Compact index lives in the existing Level cell so the sticky table geometry stays intact. */
+    .solo-difficulty { display:inline-block; margin-top:.25rem; padding:.1rem .38rem; border-radius:999px; border:1px solid; font-size:.67rem; font-weight:600; line-height:1.35; white-space:nowrap; }
+    .solo-difficulty.easy { color:#7bd782; border-color:rgba(76,175,80,.4); background:rgba(76,175,80,.12); }
+    .solo-difficulty.medium { color:#f0bd68; border-color:rgba(230,162,60,.42); background:rgba(230,162,60,.12); }
+    .solo-difficulty.hard { color:#ff8585; border-color:rgba(224,82,82,.45); background:rgba(224,82,82,.13); }
+
     .contest-low { color: var(--success); font-weight: 600; }
     .contest-mod { color: var(--warn); font-weight: 600; }
     .contest-high { color: var(--danger); font-weight: 600; }
@@ -272,7 +281,7 @@
       align-items: center;
       margin-bottom: 0.75rem;
     }
-    .modal-title { color: var(--gold); font-family: Georgia, serif; font-size: 1.1rem; }
+    .modal-title { color: var(--gold);  font-size: 1.1rem; }
     .close-btn {
       background: none;
       border: none;
@@ -295,7 +304,7 @@
       border: 1px solid var(--border);
       padding: 0.45rem 0.65rem;
       border-radius: 5px;
-      font-family: monospace;
+      
       font-size: 0.8rem;
       margin-bottom: 0.65rem;
     }
@@ -319,7 +328,7 @@
     .mode-tab[aria-selected="true"] { color:var(--gold); background:rgba(200,155,60,.13); border-color:rgba(200,155,60,.45); box-shadow:inset 0 -2px var(--gold); }
     [hidden] { display:none !important; }
     .instance-intro { display:flex; justify-content:space-between; align-items:flex-end; gap:1rem; padding:1rem 1.1rem; margin-bottom:.9rem; background:linear-gradient(110deg,rgba(86,204,242,.08),rgba(19,22,29,.94) 42%,rgba(200,155,60,.06)); border:1px solid var(--border); border-left:3px solid var(--frost); border-radius:7px; }
-    .instance-intro h2 { color:var(--gold); font:600 1.25rem Georgia,serif; }
+    .instance-intro h2 { color:var(--gold); font-size:1.25rem; font-weight:600; }
     .instance-intro p { max-width:760px; color:var(--muted); font-size:.83rem; margin-top:.25rem; }
     .meta-stamp { color:var(--frost); font-size:.69rem; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; }
     .instance-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.8rem; }
@@ -327,7 +336,7 @@
     .instance-card:hover { transform:translateY(-2px); border-color:rgba(200,155,60,.55); background-color:var(--surface-hover); }
     .instance-card:before { content:""; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,var(--frost),transparent 78%); opacity:.65; }
     .card-head { display:flex; justify-content:space-between; align-items:flex-start; gap:.7rem; }
-    .card-head h3 { color:var(--text); font:600 1.03rem Georgia,serif; line-height:1.2; }
+    .card-head h3 { color:var(--text); font-size:1.03rem; font-weight:600; line-height:1.2; }
     .card-zone { margin-top:.22rem; color:var(--muted); font-size:.76rem; }
     .card-icon { width:2rem; height:2rem; flex:0 0 2rem; display:grid; place-items:center; border:1px solid rgba(200,155,60,.32); border-radius:6px; background:rgba(200,155,60,.08); font-size:1.1rem; }
     .card-tags { display:flex; flex-wrap:wrap; gap:.35rem; margin:.7rem 0; }
@@ -405,7 +414,7 @@
             <th onclick="sortBy('zone')">Zone <span class="sort-ind" id="sort-zone"></span></th>
             <th onclick="sortBy('spot')">Location <span class="sort-ind" id="sort-spot"></span></th>
             <th onclick="sortBy('mobs')">Target Mobs <span class="sort-ind" id="sort-mobs"></span></th>
-            <th onclick="sortBy('levelMin')">Level <span class="sort-ind" id="sort-levelMin"></span></th>
+            <th onclick="sortBy('levelMin')">Level / Solo Difficulty <span class="sort-ind" id="sort-levelMin"></span></th>
             <th>Top Loot & Mats</th>
             <th onclick="sortBy('steadyGold')">G/hr Split <span class="sort-ind" id="sort-steadyGold"></span></th>
             <th>Spawns & Mage Notes</th>
@@ -939,6 +948,19 @@
       renderTable();
     }
 
+    // Solo difficulty is a quick-read estimate for Single Target routes: level is the baseline,
+    // then caster/heal/CC or other high-risk mechanics raise the rating by one band (capped at Hard).
+    function getSoloDifficulty(farm) {
+      if (farm.type !== "Single Target") return null;
+      const maxLevel = farm.levelMax;
+      let band = maxLevel <= 54 ? 0 : maxLevel <= 57 ? 1 : 2;
+      const mechanics = /caster|cast|heal|silence|fear|hex|immune|flee|lightning|mana burn|spell/i.test(farm.mageNote);
+      if (mechanics) band = Math.min(2, band + 1);
+      const levels = ["Easy", "Medium", "Hard"];
+      const classes = ["easy", "medium", "hard"];
+      return { label: levels[band], className: classes[band], reason: `${maxLevel <= 54 ? "Mob level ≤54" : maxLevel <= 57 ? "Mob level 55–57" : "Mob level 58+"}${mechanics ? "; mechanics noted" : "; no major mechanic noted"}` };
+    }
+
     function renderTable() {
       const q = document.getElementById("searchInput").value.toLowerCase().trim();
       let list = farms.filter(f => {
@@ -972,6 +994,7 @@
         const idx = farms.indexOf(f);
         const barColor = f.rating >= 8.5 ? "#4caf50" : f.rating >= 7.8 ? "#56ccf2" : "#e6a23c";
         const pillClass = f.type === "AoE" ? "pill-aoe" : f.type === "Elites" ? "pill-elite" : "pill-st";
+        const difficulty = getSoloDifficulty(f);
 
         return `
           <tr>
@@ -990,7 +1013,10 @@
               <button class="map-btn" onclick="openMap(${idx})">📍 Map</button>
             </td>
             <td>${f.mobs}</td>
-            <td style="white-space:nowrap;">${f.levelMin === f.levelMax ? f.levelMin : `${f.levelMin}–${f.levelMax}`}</td>
+            <td>
+              <div style="white-space:nowrap;">${f.levelMin === f.levelMax ? f.levelMin : `${f.levelMin}–${f.levelMax}`}</div>
+              ${difficulty ? `<span class="solo-difficulty ${difficulty.className}" title="${difficulty.reason}" aria-label="Single Target difficulty: ${difficulty.label}. ${difficulty.reason}">${difficulty.label}</span>` : ""}
+            </td>
             <td><div class="loot-list">${f.loot}</div></td>
             <td>
               <div class="gold-split">
@@ -1028,7 +1054,7 @@
 
       svg.innerHTML = `
         ${grid}
-        <text x="5" y="9" fill="#2b3242" font-size="4.8" font-family="Georgia, serif" font-weight="bold">${d.zone.toUpperCase()}</text>
+        <text x="5" y="9" fill="#2b3242" font-size="4.8" font-family="Jost, sans-serif" font-weight="bold">${d.zone.toUpperCase()}</text>
         <ellipse cx="${d.x}" cy="${d.y}" rx="${d.rx}" ry="${d.ry}" fill="rgba(86, 204, 242, 0.14)" stroke="#56ccf2" stroke-width="0.8" stroke-dasharray="2,1.5" />
         <circle cx="${d.fpX}" cy="${d.fpY}" r="1.8" fill="#4caf50" />
         <text x="${Math.min(d.fpX + 2.5, 68)}" y="${d.fpY + 1.2}" fill="#4caf50" font-size="3.4">FP: ${d.fpName}</text>

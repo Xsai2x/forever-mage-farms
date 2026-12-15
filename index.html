@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WoW Forever — Frost Mage & Skinning Farm Guide</title>
+  <style>
+    :root {
+      --bg: #0b0d11;
+      --surface: #13161d;
+      --surface-hover: #1b202b;
+      --border: #262b38;
+      --gold: #c89b3c;
+      --gold-dim: #8c6d2a;
+      --frost: #56ccf2;
+      --epic: #b85cff;
+      --rare: #0070dd;
+      --danger: #e05252;
+      --success: #4caf50;
+      --warn: #e6a23c;
+      --text: #e2e4e9;
+      --muted: #8b92a5;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: "Jost", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.45;
+      padding: 1.5rem 1.25rem;
+    }
+
+    .container { max-width: 1620px; margin: 0 auto; }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+    }
+
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--gold);
+      font-size: 1.65rem;
+      letter-spacing: 0.5px;
+      font-weight: 600;
+    }
+
+    .subtitle { color: var(--muted); font-size: 0.85rem; margin-top: 0.2rem; }
+
+    .badges { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .badge {
+      font-size: 0.75rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .badge.frost { border-color: rgba(86, 204, 242, 0.35); color: var(--frost); }
+    .badge.gold { border-color: rgba(200, 155, 60, 0.35); color: var(--gold); }
+
+    /* Filter Bar */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+      margin-bottom: 1rem;
+      background: var(--surface);
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .search-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.45rem 0.75rem;
+      border-radius: 5px;
+      font-size: 0.85rem;
+      min-width: 230px;
+      flex: 1;
+      max-width: 320px;
+    }
+    .search-box:focus { outline: none; border-color: var(--gold); }
+
+    .filter-group { display: flex; gap: 0.35rem; flex-wrap: wrap; align-items: center; }
+
+    .btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 0.4rem 0.7rem;
+      border-radius: 5px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn:hover { border-color: var(--gold-dim); color: var(--text); }
+    .btn.active {
+      background: rgba(200, 155, 60, 0.15);
+      border-color: var(--gold);
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+      text-align: left;
+    }
+
+    thead th {
+      background: #101319;
+      color: var(--gold);
+      font-weight: 600;
+      padding: 0.75rem 0.65rem;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+      cursor: pointer;
+      user-select: none;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+    thead th:hover { background: #171b24; }
+    thead th .sort-ind { font-size: 0.7rem; margin-left: 4px; opacity: 0.6; }
+
+    tbody tr {
+      border-bottom: 1px solid var(--border);
+      transition: background 0.12s;
+    }
+    tbody tr:hover { background: var(--surface-hover); }
+    tbody td { padding: 0.7rem 0.65rem; vertical-align: top; }
+
+    .fav-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1.05rem;
+      color: #3a4152;
+      transition: color 0.15s;
+    }
+    .fav-btn.active { color: var(--gold); }
+
+    /* Rating Bar */
+    .rating-wrap { min-width: 78px; }
+    .rating-num { font-weight: 700; font-size: 0.9rem; }
+    .rating-sub { color: var(--muted); font-size: 0.72rem; }
+    .bar-bg {
+      width: 100%;
+      height: 5px;
+      background: #1f2430;
+      border-radius: 3px;
+      margin-top: 4px;
+      overflow: hidden;
+    }
+    .bar-fill { height: 100%; border-radius: 3px; }
+
+    /* Type Pills */
+    .pill {
+      display: inline-block;
+      padding: 0.18rem 0.48rem;
+      border-radius: 4px;
+      font-size: 0.73rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .pill-aoe { background: rgba(86, 204, 242, 0.14); color: var(--frost); border: 1px solid rgba(86, 204, 242, 0.3); }
+    .pill-st { background: rgba(230, 162, 60, 0.14); color: var(--warn); border: 1px solid rgba(230, 162, 60, 0.3); }
+    .pill-elite { background: rgba(184, 92, 255, 0.14); color: var(--epic); border: 1px solid rgba(184, 92, 255, 0.3); }
+
+    .contest-low { color: var(--success); font-weight: 600; }
+    .contest-mod { color: var(--warn); font-weight: 600; }
+    .contest-high { color: var(--danger); font-weight: 600; }
+
+    .loot-list { display: flex; flex-direction: column; gap: 0.22rem; min-width: 190px; }
+    .loot-epic { color: var(--epic); font-weight: 500; }
+    .loot-rare { color: #4da3ff; font-weight: 500; }
+    .loot-mat { color: var(--text); }
+    .skin-tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      background: rgba(200, 155, 60, 0.14);
+      color: var(--gold);
+      border: 1px solid rgba(200, 155, 60, 0.3);
+      padding: 0.05rem 0.35rem;
+      border-radius: 3px;
+      margin-left: 4px;
+    }
+
+    .mage-note {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+    .mage-note strong { color: var(--frost); font-weight: 500; }
+
+    .map-btn {
+      margin-top: 0.35rem;
+      background: rgba(86, 204, 242, 0.1);
+      border: 1px solid rgba(86, 204, 242, 0.3);
+      color: var(--frost);
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.73rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+    .map-btn:hover { background: rgba(86, 204, 242, 0.2); }
+
+    .gold-split { font-size: 0.78rem; white-space: nowrap; }
+    .gold-steady { color: var(--success); }
+    .gold-jackpot { color: var(--epic); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 1rem;
+    }
+    .modal-backdrop.hidden { display: none; }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--gold-dim);
+      border-radius: 8px;
+      max-width: 520px;
+      width: 100%;
+      padding: 1.25rem;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+    .modal-title { color: var(--gold); font-family: Georgia, serif; font-size: 1.1rem; }
+    .close-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 1.25rem;
+      cursor: pointer;
+    }
+    .map-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+    .way-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.65rem;
+      border-radius: 5px;
+      font-family: monospace;
+      font-size: 0.8rem;
+      margin-bottom: 0.65rem;
+    }
+    .vendor-info {
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: rgba(255,255,255,0.02);
+      padding: 0.5rem 0.65rem;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+    }
+    .vendor-info strong { color: var(--text); }
+	
+
+
+
+    /* Farm mode switcher and instanced field guide */
+    .mode-tabs { display:flex; gap:.45rem; margin:0 0 1rem; padding:.35rem; width:max-content; max-width:100%; background:#101319; border:1px solid var(--border); border-radius:8px; }
+    .mode-tab { border:1px solid transparent; background:transparent; color:var(--muted); padding:.58rem .9rem; border-radius:5px; font:600 .84rem "Jost", sans-serif; cursor:pointer; }
+    .mode-tab:hover { color:var(--text); }
+    .mode-tab[aria-selected="true"] { color:var(--gold); background:rgba(200,155,60,.13); border-color:rgba(200,155,60,.45); box-shadow:inset 0 -2px var(--gold); }
+    [hidden] { display:none !important; }
+    .instance-intro { display:flex; justify-content:space-between; align-items:flex-end; gap:1rem; padding:1rem 1.1rem; margin-bottom:.9rem; background:linear-gradient(110deg,rgba(86,204,242,.08),rgba(19,22,29,.94) 42%,rgba(200,155,60,.06)); border:1px solid var(--border); border-left:3px solid var(--frost); border-radius:7px; }
+    .instance-intro h2 { color:var(--gold); font:600 1.25rem Georgia,serif; }
+    .instance-intro p { max-width:760px; color:var(--muted); font-size:.83rem; margin-top:.25rem; }
+    .meta-stamp { color:var(--frost); font-size:.69rem; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; }
+    .instance-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.8rem; }
+    .instance-card { position:relative; overflow:hidden; background:linear-gradient(145deg,rgba(255,255,255,.018),transparent 50%),var(--surface); border:1px solid var(--border); border-radius:8px; padding:.9rem; transition:transform .16s,border-color .16s,background .16s; }
+    .instance-card:hover { transform:translateY(-2px); border-color:rgba(200,155,60,.55); background-color:var(--surface-hover); }
+    .instance-card:before { content:""; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,var(--frost),transparent 78%); opacity:.65; }
+    .card-head { display:flex; justify-content:space-between; align-items:flex-start; gap:.7rem; }
+    .card-head h3 { color:var(--text); font:600 1.03rem Georgia,serif; line-height:1.2; }
+    .card-zone { margin-top:.22rem; color:var(--muted); font-size:.76rem; }
+    .card-icon { width:2rem; height:2rem; flex:0 0 2rem; display:grid; place-items:center; border:1px solid rgba(200,155,60,.32); border-radius:6px; background:rgba(200,155,60,.08); font-size:1.1rem; }
+    .card-tags { display:flex; flex-wrap:wrap; gap:.35rem; margin:.7rem 0; }
+    .card-tag { border:1px solid var(--border); background:#101319; color:#bfc5d0; border-radius:4px; padding:.18rem .42rem; font-size:.68rem; }
+    .card-tag.level { color:var(--frost); border-color:rgba(86,204,242,.25); }
+    .card-tag.diff-easy { color:var(--success); border-color:rgba(76,175,80,.28); }
+    .card-tag.diff-mod { color:var(--warn); border-color:rgba(230,162,60,.28); }
+    .card-tag.diff-hard { color:#ff8585; border-color:rgba(224,82,82,.35); }
+    .instance-gold { display:flex; align-items:baseline; justify-content:space-between; gap:.5rem; padding:.55rem .65rem; background:#0e1117; border:1px solid #202632; border-radius:5px; }
+    .instance-gold strong { color:var(--gold); font-size:.96rem; }
+    .instance-gold span { color:var(--muted); font-size:.71rem; text-align:right; }
+    .instance-rating { display:flex; align-items:center; gap:.5rem; margin:.65rem 0 .15rem; }
+    .instance-rating .rating-num { min-width:2.1rem; color:var(--frost); }
+    .instance-rating .bar-bg { flex:1; margin:0; }
+    .rating-caption { color:var(--muted); font-size:.67rem; }
+    .card-detail { margin-top:.65rem; font-size:.77rem; line-height:1.45; }
+    .card-detail .detail-label { color:var(--gold); font-weight:600; }
+    .card-loot { color:#c6ccd6; }
+    .card-caution { color:#a7afbd; }
+    .card-caution strong { color:#d8b86d; font-weight:600; }
+    .card-guides { margin-top:.7rem; padding-top:.62rem; border-top:1px solid var(--border); }
+    .card-guides-label { display:block; margin-bottom:.35rem; color:var(--frost); font-size:.68rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; }
+    .card-guide-link { display:block; margin-top:.28rem; color:#d9c58e; font-size:.72rem; line-height:1.4; text-decoration:none; }
+    .card-guide-link:hover { color:var(--gold); text-decoration:underline; text-underline-offset:2px; }
+    .card-guide-views { color:var(--muted); white-space:nowrap; }
+    @media(max-width:1050px) { .instance-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media(max-width:640px) { body { padding:1rem .65rem; } .instance-grid { grid-template-columns:1fr; } .mode-tabs { width:100%; } .mode-tab { flex:1; padding:.55rem .35rem; } .instance-intro { align-items:flex-start; flex-direction:column; } }
+
+  </style>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>WoW Forever — Mage Farm Atlas</h1>
+        <p class="subtitle">Frost Mage & Skinning • Open-world routes and no-boosting solo instances</p>
+      </div>
+    </header>
+
+    <nav class="mode-tabs" role="tablist" aria-label="Farm category">
+      <button class="mode-tab" id="openWorldTab" role="tab" aria-selected="true" aria-controls="openWorldPanel" onclick="showFarmMode('open')">🗺 Open-World Farms</button>
+      <button class="mode-tab" id="instancedTab" role="tab" aria-selected="false" aria-controls="instancedPanel" onclick="showFarmMode('instanced')">⚔ Instanced Solo Mage Farms</button>
+    </nav>
+
+    <section id="openWorldPanel" role="tabpanel" aria-labelledby="openWorldTab">
+    <div class="controls">
+      <input type="text" id="searchInput" class="search-box" placeholder="Search zone, mob, or item (e.g. Crusader, Ironweb)..." oninput="renderTable()" />
+      <div class="filter-group">
+        <button class="btn active" data-type="All" onclick="setTypeFilter('All', this)">All</button>
+        <button class="btn" data-type="AoE" onclick="setTypeFilter('AoE', this)">AoE</button>
+        <button class="btn" data-type="Single Target" onclick="setTypeFilter('Single Target', this)">Single Target</button>
+        <button class="btn" data-type="Elites" onclick="setTypeFilter('Elites', this)">Elites</button>
+      </div>
+      <div class="filter-group">
+        <button class="btn" id="btnLowContest" onclick="toggleFilter('lowContest', this)">🟢 Low Competition</button>
+        <button class="btn" id="btnSkinning" onclick="toggleFilter('skinning', this)">🔪 Skinning Profit</button>
+        <button class="btn" id="btnFavs" onclick="toggleFilter('favs', this)">★ Favorites</button>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th onclick="sortBy('fav')" title="Sort by Favorites">★</th>
+            <th onclick="sortBy('rating')">Rating <span class="sort-ind" id="sort-rating">▼</span></th>
+            <th onclick="sortBy('type')">Type <span class="sort-ind" id="sort-type"></span></th>
+            <th onclick="sortBy('zone')">Zone <span class="sort-ind" id="sort-zone"></span></th>
+            <th onclick="sortBy('spot')">Location <span class="sort-ind" id="sort-spot"></span></th>
+            <th onclick="sortBy('mobs')">Target Mobs <span class="sort-ind" id="sort-mobs"></span></th>
+            <th onclick="sortBy('levelMin')">Level <span class="sort-ind" id="sort-levelMin"></span></th>
+            <th>Top Loot & Mats</th>
+            <th onclick="sortBy('steadyGold')">G/hr Split <span class="sort-ind" id="sort-steadyGold"></span></th>
+            <th>Spawns & Mage Notes</th>
+            <th onclick="sortBy('contestScore')">Contested? <span class="sort-ind" id="sort-contestScore"></span></th>
+            <th>FP & Inn Distance</th>
+          </tr>
+        </thead>
+        <tbody id="farmBody"></tbody>
+      </table>
+    </div>
+    </section>
+
+    <section id="instancedPanel" role="tabpanel" aria-labelledby="instancedTab" hidden>
+      <div class="instance-intro">
+        <div><h2>Instanced Solo Mage Farms</h2><p>Solo routes for mage farming. No boosting: estimates are farm ranges, not guaranteed returns; auction prices and server population shift results.</p></div>
+        <span class="meta-stamp">Eight routes · Solo only</span>
+      </div>
+      <div class="instance-grid" id="instanceGrid"></div>
+    </section>
+  </div>
+
+  <!-- Map Modal -->
+  <div id="mapModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeMap()">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title" id="modalTitle">Zone — Location</div>
+        <button class="close-btn" onclick="closeMap()">&times;</button>
+      </div>
+      <div class="map-box">
+        <svg id="mapSvg" viewBox="0 0 100 100" style="width:100%; height:240px; display:block;"></svg>
+      </div>
+      <div class="way-row">
+        <span id="wayText">/way 00 00</span>
+        <button class="btn" id="copyBtn" onclick="copyWay()">Copy /way</button>
+      </div>
+      <div class="vendor-info" id="vendorInfo"></div>
+    </div>
+  </div>
+
+  <script>
+    const farms = [
+      {
+        id: "tyrs-hand",
+        rating: 9.0,
+        type: "Elites",
+        zone: "Eastern Plaguelands",
+        spot: "Tyr's Hand",
+        mobs: "Scarlet Archmages, Praetorians, Wardens",
+        levelMin: 55, levelMax: 58,
+        skinning: false,
+        steadyGold: 45,
+        jackpot: "Very High",
+        loot: `<span class="loot-epic">🟣 Lion Horn, Alcor's, Cloudkeeper</span><span class="loot-rare">📜 Lionheart Plans, Crusader</span><span class="loot-mat">🧶 Runecloth, Raw Silver</span>`,
+        spawns: "40+ mobs • ~5–6 min",
+        mageNote: "Watch for Archmage Fireballs & Spellbinder silences.",
+        contest: "Very High", contestClass: "contest-high", contestScore: 4,
+        fp: "Light's Hope Chapel (~3.5 min ride)",
+        inn: "No Inn in EPL (Scrolls: WPL/UC/IF)",
+        vendor: "Light's Hope Chapel (~3.5 min ride) — Neutral Vendor & Repair.",
+        x: 82, y: 80, rx: 9, ry: 9, fpX: 81, fpY: 59, fpName: "Light's Hope"
+      },
+      {
+        id: "tainted-scar",
+        rating: 8.9,
+        type: "Elites",
+        zone: "Blasted Lands",
+        spot: "The Tainted Scar",
+        mobs: "Felguard Elites, Dreadlords, Doomguards",
+        levelMin: 58, levelMax: 60,
+        skinning: false,
+        steadyGold: 30,
+        jackpot: "Very High",
+        loot: `<span class="loot-rare">📜 Persuader / Sageblade Plans</span><span class="loot-epic">🟣 World BoE Epics (56–60)</span><span class="loot-mat">🧶 Runecloth, Demonic Runes</span>`,
+        spawns: "20–25 mobs • ~5–6 min",
+        mageNote: "Dreadlords sleep/fear; kite with Frostbolt & Nova.",
+        contest: "Low", contestClass: "contest-low", contestScore: 1,
+        fp: "Nethergarde Keep (~2 min ride)",
+        inn: "No Inn (Mage Portal to Blasted Lands)",
+        vendor: "Nethergarde Keep (~2 min ride) — Alliance Vendor & Repair.",
+        x: 33, y: 48, rx: 10, ry: 11, fpX: 65, fpY: 24, fpName: "Nethergarde"
+      },
+      {
+        id: "mazthoril",
+        rating: 8.4,
+        type: "Elites",
+        zone: "Winterspring",
+        spot: "Mazthoril",
+        mobs: "Cobalt Mageweavers, Scalebanes, Spellbinders",
+        levelMin: 58, levelMax: 60,
+        skinning: true,
+        steadyGold: 50,
+        jackpot: "High",
+        loot: `<span class="loot-rare">💎 Mature Blue Dragon Sinew</span><span class="loot-rare">📜 Lionheart Plans</span><span class="loot-mat">🧶 Blue Dragonscale, Rugged Leather <span class="skin-tag">Skin</span></span>`,
+        spawns: "25–30 mobs • ~5–6 min",
+        mageNote: "Spellbinders resist/cast; pull 1 at a time outside.",
+        contest: "Moderate", contestClass: "contest-mod", contestScore: 2,
+        fp: "Everlook (~3 min ride)",
+        inn: "Everlook Inn (~3 min ride)",
+        vendor: "Everlook (~3 min ride) — Neutral Vendor & Repair.",
+        x: 58, y: 63, rx: 8, ry: 9, fpX: 62, fpY: 36, fpName: "Everlook"
+      },
+      {
+        id: "darkwhisper",
+        rating: 8.3,
+        type: "Elites",
+        zone: "Winterspring",
+        spot: "Darkwhisper Gorge",
+        mobs: "Hederine Slayers, Initiates, Manastalkers",
+        levelMin: 60, levelMax: 60,
+        skinning: false,
+        steadyGold: 35,
+        jackpot: "Very High",
+        loot: `<span class="loot-rare">📜 Persuader / Sageblade Plans</span><span class="loot-epic">🟣 Eye of Shadow, BoE Epics</span><span class="loot-mat">🧶 Runecloth, Felcloth</span>`,
+        spawns: "25–30 mobs • ~5–6 min",
+        mageNote: "Tight corridors; Manastalkers mana burn.",
+        contest: "Low / Mod", contestClass: "contest-mod", contestScore: 1.5,
+        fp: "Everlook (~4.5 min ride)",
+        inn: "Everlook Inn (~4.5 min ride)",
+        vendor: "Everlook (~4.5 min ride) — Neutral Vendor & Repair.",
+        x: 59, y: 80, rx: 9, ry: 11, fpX: 62, fpY: 36, fpName: "Everlook"
+      },
+      {
+        id: "lost-rigger",
+        rating: 8.2,
+        type: "AoE",
+        zone: "Tanaris",
+        spot: "Lost Rigger Cove",
+        mobs: "Southsea Pirates, Swashbucklers",
+        levelMin: 43, levelMax: 46,
+        skinning: false,
+        steadyGold: 35,
+        jackpot: "High",
+        loot: `<span class="loot-epic">🟣 Edgemaster's, Flurry Axe</span><span class="loot-mat">🧶 Mageweave Cloth, Raw Silver</span>`,
+        spawns: "35+ mobs • Fast Respawn",
+        mageNote: "Great Blizzard AoE; watch for netted/gunner mobs.",
+        contest: "Moderate", contestClass: "contest-mod", contestScore: 2,
+        fp: "Gadgetzan (~3.5 min ride)",
+        inn: "Gadgetzan Inn (~3.5 min ride)",
+        vendor: "Gadgetzan (~3.5 min ride) — Neutral Vendor & Repair.",
+        x: 73, y: 46, rx: 8, ry: 8, fpX: 51, fpY: 29, fpName: "Gadgetzan"
+      },
+      {
+        id: "twilight-camps",
+        rating: 8.2,
+        type: "Single Target",
+        zone: "Silithus",
+        spot: "Twilight Camps",
+        mobs: "Twilight Avengers, Geolords, Flamereavers",
+        levelMin: 56, levelMax: 60,
+        skinning: false,
+        steadyGold: 55,
+        jackpot: "High",
+        loot: `<span class="loot-mat">📜 Encrypted Twilight Texts</span><span class="loot-epic">🟣 World BoE Epics (56–60)</span><span class="loot-mat">🧶 Runecloth, Cultist Sets</span>`,
+        spawns: "40+ mobs • Fast Respawn",
+        mageNote: "Casters & healers; Counterspell & Sheep when needed.",
+        contest: "Mod / High", contestClass: "contest-high", contestScore: 3,
+        fp: "Cenarion Hold (~1.5 min ride)",
+        inn: "Cenarion Hold Inn (~1.5 min ride)",
+        vendor: "Cenarion Hold (~1.5 min ride) — Neutral Vendor & Repair.",
+        x: 28, y: 34, rx: 12, ry: 12, fpX: 50, fpY: 36, fpName: "Cenarion Hold"
+      },
+      {
+        id: "ungoro-devilsaurs",
+        rating: 8.1,
+        type: "Single Target",
+        zone: "Un'Goro Crater",
+        spot: "Devilsaur Patrols",
+        mobs: "Devilsaur, Ironhide, Tyrant Devilsaur",
+        levelMin: 54, levelMax: 56,
+        skinning: true,
+        steadyGold: 65,
+        jackpot: "Moderate",
+        loot: `<span class="loot-rare">🦖 Devilsaur Leather (300 Skin) <span class="skin-tag">Skin</span></span><span class="loot-epic">🟣 World BoE Epics (52–56)</span>`,
+        spawns: "8–10 patrols • ~8–10 min",
+        mageNote: "Immune to Fear/Polymorph; kite with Frostbolt & Blink.",
+        contest: "High", contestClass: "contest-high", contestScore: 3.5,
+        fp: "Marshal's Refuge (~2 min ride)",
+        inn: "No Inn in Un'Goro",
+        vendor: "Marshal's Refuge (~2 min ride) — Neutral Vendor & Repair.",
+        x: 45, y: 55, rx: 22, ry: 22, fpX: 45, fpY: 6, fpName: "Marshal's Refuge"
+      },
+      {
+        id: "legashi-satyrs",
+        rating: 8.0,
+        type: "Single Target",
+        zone: "Azshara",
+        spot: "Legashi Encampment",
+        mobs: "Legashi Satyrs, Hellcallers, Rogues",
+        levelMin: 51, levelMax: 54,
+        skinning: false,
+        steadyGold: 45,
+        jackpot: "High",
+        loot: `<span class="loot-mat">🧶 Felcloth, Runecloth</span><span class="loot-epic">🟣 World BoE Epics (51–55)</span><span class="loot-mat">💎 Demonic Runes (BoP)</span>`,
+        spawns: "25+ mobs • ~4–5 min",
+        mageNote: "Very chill; Hellcallers summon Imps—burst them fast.",
+        contest: "Low", contestClass: "contest-low", contestScore: 1,
+        fp: "Talrendis Point (~3.5 min ride)",
+        inn: "No Inn in Azshara",
+        vendor: "Talrendis Point (~3.5 min ride) — Alliance Vendor & Repair.",
+        x: 52, y: 19, rx: 9, ry: 9, fpX: 11, fpY: 77, fpName: "Talrendis Point"
+      },
+      {
+        id: "frostsaber-rock",
+        rating: 7.9,
+        type: "Single Target",
+        zone: "Winterspring",
+        spot: "Frostsaber Rock",
+        mobs: "Frostsaber Stalkers, Pride Watchers, Huntresses",
+        levelMin: 55, levelMax: 60,
+        skinning: true,
+        steadyGold: 50,
+        jackpot: "High",
+        loot: `<span class="loot-mat">🧶 Rugged Leather, Thick Leather <span class="skin-tag">Skin</span></span><span class="loot-epic">🟣 World BoE Epics (55–60)</span>`,
+        spawns: "30+ mobs • ~4–5 min",
+        mageNote: "Pure melee cats; super easy Frostbolt kiting.",
+        contest: "Moderate", contestClass: "contest-mod", contestScore: 2,
+        fp: "Everlook (~4 min ride)",
+        inn: "Everlook Inn (~4 min ride)",
+        vendor: "Everlook (~4 min ride) — Neutral Vendor & Repair.",
+        x: 49, y: 14, rx: 10, ry: 8, fpX: 62, fpY: 36, fpName: "Everlook"
+      },
+      {
+        id: "plague-lurkers",
+        rating: 7.8,
+        type: "Single Target",
+        zone: "Western Plaguelands",
+        spot: "Northridge / Dalson's",
+        mobs: "Plague Lurkers, Venomous Spiders",
+        levelMin: 54, levelMax: 55,
+        skinning: false,
+        steadyGold: 48,
+        jackpot: "Moderate",
+        loot: `<span class="loot-rare">🕸️ Ironweb Spider Silk (~14%)</span><span class="loot-epic">🟣 World BoE Epics (52–56)</span>`,
+        spawns: "20–25 mobs • ~4–5 min",
+        mageNote: "Apply poison; easy single-target Frostbolt kills.",
+        contest: "Low", contestClass: "contest-low", contestScore: 1,
+        fp: "Chillwind Camp (~3 min ride)",
+        inn: "No Inn in WPL (Scrolls: IF/SW)",
+        vendor: "Chillwind Camp (~3 min ride) — Alliance Vendor & Repair.",
+        x: 48, y: 35, rx: 10, ry: 10, fpX: 43, fpY: 85, fpName: "Chillwind Camp"
+      },
+      {
+        id: "jaedenar",
+        rating: 7.7,
+        type: "Single Target",
+        zone: "Felwood",
+        spot: "Jaedenar (Outside)",
+        mobs: "Jaedenar Cultists, Enforcers, Adepts",
+        levelMin: 50, levelMax: 53,
+        skinning: false,
+        steadyGold: 40,
+        jackpot: "High",
+        loot: `<span class="loot-mat">🧶 Runecloth, Felcloth</span><span class="loot-epic">🟣 World BoE Epics (50–54)</span>`,
+        spawns: "30+ mobs • ~4–5 min",
+        mageNote: "Adepts heal; Counterspell or burst them down.",
+        contest: "Low", contestClass: "contest-low", contestScore: 1,
+        fp: "Talonbranch Glade (~2.5 min ride)",
+        inn: "No Inn in Felwood",
+        vendor: "Talonbranch Glade (~2.5 min ride) — Alliance Vendor.",
+        x: 36, y: 58, rx: 8, ry: 9, fpX: 62, fpY: 24, fpName: "Talonbranch"
+      },
+      {
+        id: "gahrron",
+        rating: 7.5,
+        type: "AoE",
+        zone: "Western Plaguelands",
+        spot: "Gahrron's Withering",
+        mobs: "Skeletal Flayers, Rotting Cadavers",
+        levelMin: 55, levelMax: 57,
+        skinning: false,
+        steadyGold: 35,
+        jackpot: "High",
+        loot: `<span class="loot-mat">🧶 Runecloth, Scourgestones</span><span class="loot-epic">🟣 World BoE Epics (55–58)</span>`,
+        spawns: "30+ mobs • ~4–5 min",
+        mageNote: "Good AoE alternative when Sorrow Hill is packed.",
+        contest: "Moderate", contestClass: "contest-mod", contestScore: 2,
+        fp: "Chillwind Camp (~4 min ride)",
+        inn: "No Inn in WPL",
+        vendor: "Chillwind Camp (~4 min ride) — Alliance Vendor & Repair.",
+        x: 63, y: 58, rx: 7, ry: 7, fpX: 43, fpY: 85, fpName: "Chillwind Camp"
+      },
+      {
+        id: "owl-wing",
+        rating: 7.0,
+        type: "Single Target",
+        zone: "Winterspring",
+        spot: "Owl Wing Thicket",
+        mobs: "Owlbeasts, Moontouched Owlbeasts",
+        levelMin: 56, levelMax: 59,
+        skinning: false,
+        steadyGold: 22,
+        jackpot: "High",
+        loot: `<span class="loot-epic">🟣 World BoE Epics (55–60)</span><span class="loot-mat">💰 Vendor Trash</span>`,
+        spawns: "25–30 mobs • ~4–5 min",
+        mageNote: "Cast Moonfire & Rejuvenation; Counterspell heals.",
+        contest: "Low", contestClass: "contest-low", contestScore: 1,
+        fp: "Everlook (~3.5 min ride)",
+        inn: "Everlook Inn (~3.5 min ride)",
+        vendor: "Everlook (~3.5 min ride) — Neutral Vendor & Repair.",
+        x: 65, y: 60, rx: 8, ry: 8, fpX: 62, fpY: 36, fpName: "Everlook"
+      },
+  {
+        id: "dust-stormers",
+        rating: 8.2,
+        type: "Single Target",
+        zone: "Silithus",
+        spot: "Northwest Loop",
+        mobs: "Dust Stormers",
+        levelMin: 55, levelMax: 57,
+        skinning: false,
+        steadyGold: 67,
+        jackpot: "High",
+        loot: `<span class="loot-epic">🟣 World BoE Epics (55–57)</span><span class="loot-mat">⚡ Core of Elements / Elemental Air / Breath of Wind</span>`,
+        spawns: "20–25 mobs • ~5 min",
+        mageNote: "Not Frost immune. Casts Lightning Cloud AoE—kite & burst single target.",
+        contest: "Moderate", contestClass: "contest-mod", contestScore: 2,
+        fp: "Cenarion Hold (~2 min ride)",
+        inn: "Cenarion Hold Inn (~2 min ride)",
+        vendor: "Cenarion Hold (~2 min ride) — Neutral Vendor & Repair.",
+        x: 26, y: 22, rx: 10, ry: 10, fpX: 50, fpY: 36, fpName: "Cenarion Hold"
+      },
+      {
+        id: "zul-mashar",
+        rating: 9.0,
+        type: "Single Target",
+        zone: "Eastern Plaguelands",
+        spot: "Zul'Mashar (NE)",
+        mobs: "Mossflayer Shadowhunters, Cannibals, Scouts",
+        levelMin: 57, levelMax: 59,
+        skinning: false,
+        steadyGold: 75,
+        jackpot: "Very High",
+        loot: `<span class="loot-epic">🟣 World BoE Epics (55–60)</span><span class="loot-mat">🟢 Powerful Mojo (~1.6g+) • 🧵 Runecloth • 🧪 Major Mana Pots • 📦 Chests</span>`,
+        spawns: "35+ mobs • ~5 min",
+        mageNote: "Pull Cannibals 1-by-1 (Hex); slow Scouts so they don't flee; skip center undead.",
+        contest: "High", contestClass: "contest-high", contestScore: 3,
+        fp: "Light's Hope Chapel (~3 min ride)",
+        inn: "Light's Hope Chapel (~3 min ride)",
+        vendor: "Light's Hope Chapel (~3 min ride) — Neutral Vendor & Repair.",
+        x: 64, y: 20, rx: 10, ry: 10, fpX: 81, fpY: 59, fpName: "Light's Hope"
+      },
+      {
+        id: "felguard-sentries",
+        rating: 7.6,
+        type: "Single Target",
+        zone: "Blasted Lands",
+        spot: "North of Dark Portal",
+        mobs: "Felguard Sentries",
+        levelMin: 55, levelMax: 57,
+        skinning: false,
+        steadyGold: 45,
+        jackpot: "High",
+        loot: `<span class="loot-epic">🟣 World BoE Epics (55–57)</span><span class="loot-mat">🟣 Felcloth • 🧵 Runecloth • 💰 Vendor Trash</span>`,
+        spawns: "20–25 mobs • ~5 min",
+        mageNote: "Low-downtime single-target farm; easy kiting.",
+        contest: "Low", contestClass: "contest-low", contestScore: 1,
+        fp: "Nethergarde Keep (~2.5 min ride)",
+        inn: "Nethergarde Keep (~2.5 min ride)",
+        vendor: "Nethergarde Keep (~2.5 min ride) — Alliance Vendor & Repair.",
+        x: 54, y: 46, rx: 8, ry: 8, fpX: 65, fpY: 24, fpName: "Nethergarde Keep"
+      },
+      {
+        id: "felguard-sentinels",
+        rating: 8.4,
+        type: "Single Target",
+        zone: "Mount Hyjal",
+        spot: "Felblood Scar (South)",
+        mobs: "Felguard Sentinels",
+        levelMin: 58, levelMax: 60,
+        skinning: true,
+        steadyGold: 65,
+        jackpot: "Very High",
+        loot: `<span class="loot-rare">📜 Recipe: Transmute Legionite</span><span class="loot-mat">🟣 Felcloth • 🧵 Runecloth • 🔪 Felhide (nearby Hounds)</span>`,
+        spawns: "30+ mobs • ~5 min",
+        mageNote: "Skin nearby Defiling Hounds for extra Felhide.",
+        contest: "Moderate", contestClass: "contest-mod", contestScore: 2,
+        fp: "Everlook (Winterspring, ~5 min ride)",
+        inn: "Everlook Inn (~5 min ride)",
+        vendor: "Everlook (~5 min ride) — Neutral Vendor & Repair.",
+        x: 45, y: 73, rx: 10, ry: 10, fpX: 62, fpY: 36, fpName: "Everlook"
+      },
+      {
+        id: "jadefire-run",
+        rating: 7.8,
+        type: "Single Target",
+        zone: "Felwood",
+        spot: "Jadefire Run",
+        mobs: "Jadefire Satyrs",
+        levelMin: 48, levelMax: 54,
+        skinning: false,
+        steadyGold: 42,
+        jackpot: "High",
+        loot: `<span class="loot-mat">Felcloth, Runecloth, Vendor trash</span><span class="loot-epic">World BoEs</span>`,
+        spawns: "Jadefire Run camp loop",
+        mageNote: "Single-target route through the satyr camps.",
+        contest: "Low", contestClass: "contest-low", contestScore: 1,
+        fp: "Talonbranch",
+        inn: "No Inn in Felwood",
+        vendor: "Talonbranch Glade — Vendor & Repair.",
+        x: 41, y: 17, rx: 10, ry: 9, fpX: 62, fpY: 24, fpName: "Talonbranch"
+      },
+      {
+        id: "corins-crossing",
+        rating: 8.1,
+        type: "Single Target",
+        zone: "Eastern Plaguelands",
+        spot: "Corin's Crossing / Plaguewood",
+        mobs: "Undead around Corin's Crossing and Plaguewood",
+        levelMin: 54, levelMax: 58,
+        skinning: false,
+        steadyGold: 50,
+        jackpot: "High",
+        loot: `<span class="loot-mat">Runecloth, Scourgestones</span><span class="loot-epic">World BoEs</span>`,
+        spawns: "Corin's Crossing / Plaguewood circuit",
+        mageNote: "Single-target route; watch for clustered undead pulls.",
+        contest: "Moderate", contestClass: "contest-mod", contestScore: 2,
+        fp: "Light's Hope",
+        inn: "Light's Hope Chapel",
+        vendor: "Light's Hope Chapel — Neutral Vendor & Repair.",
+        x: 55, y: 65, rx: 10, ry: 9, fpX: 81, fpY: 59, fpName: "Light's Hope"
+      },
+      {
+        id: "firetail-scorpids",
+        rating: 8.0,
+        type: "Single Target",
+        zone: "Burning Steppes",
+        spot: "Southwest (Firetail Scorpids)",
+        mobs: "Firetail Scorpids",
+        levelMin: 56, levelMax: 57,
+        skinning: true,
+        steadyGold: 55,
+        jackpot: "Low",
+        loot: `<span class="loot-mat">Heavy Scorpid Scales, Rugged Leather, Glowing Scorpid Blood (~36s/kill with 285+ Skinning)</span>`,
+        spawns: "Firetail Scorpid camp loop",
+        mageNote: "Skinning 285+ adds value; keep pulls to single targets.",
+        contest: "Low", contestClass: "contest-low", contestScore: 1,
+        fp: "Morgan's Vigil (~3 min ride)",
+        inn: "No Inn in Burning Steppes",
+        vendor: "Morgan's Vigil — Vendor & Repair.",
+        x: 38, y: 62, rx: 10, ry: 9, fpX: 84, fpY: 68, fpName: "Morgan's Vigil"
+      },
+      {
+        id: "fungal-vale",
+        rating: 7.7,
+        type: "Single Target",
+        zone: "Eastern Plaguelands",
+        spot: "Fungal Vale",
+        mobs: "Cult of the Damned, Dark Adepts, Shadow Mages, Abominations",
+        levelMin: 57, levelMax: 60,
+        skinning: false,
+        steadyGold: 27,
+        jackpot: "High",
+        loot: `<span class="loot-rare">Recipe: Greater Shadow Protection Potion</span><span class="loot-mat">Runecloth, 3 Chest Spawns</span><span class="loot-epic">Lvl 55–60 BoEs</span>`,
+        spawns: "Fungal Vale circuit · 3 chest spawns",
+        mageNote: "Watch the caster groups and avoid overpulling Abominations.",
+        contest: "Moderate", contestClass: "contest-mod", contestScore: 2,
+        fp: "Light's Hope Chapel (~4 min ride)",
+        inn: "No Inn in EPL",
+        vendor: "Light's Hope Chapel — Neutral Vendor & Repair.",
+        x: 35, y: 40, rx: 10, ry: 9, fpX: 81, fpY: 59, fpName: "Light's Hope"
+      },
+      {
+        id: "noxious-glade",
+        rating: 7.9,
+        type: "Single Target",
+        zone: "Eastern Plaguelands",
+        spot: "Noxious Glade",
+        mobs: "Death Singers, Diseased Flayers, Dread Weavers",
+        levelMin: 57, levelMax: 60,
+        skinning: false,
+        steadyGold: 30,
+        jackpot: "High",
+        loot: `<span class="loot-rare">Recipe: Greater Shadow Protection Potion</span><span class="loot-mat">Runecloth, 3–4 Chest Spawns</span><span class="loot-epic">Lvl 55–60 BoEs</span>`,
+        spawns: "Noxious Glade circuit · 3–4 chest spawns",
+        mageNote: "Single-target route through the undead groups; mind Dread Weavers.",
+        contest: "Low", contestClass: "contest-low", contestScore: 1,
+        fp: "Light's Hope Chapel (~2 min ride)",
+        inn: "No Inn in EPL",
+        vendor: "Light's Hope Chapel — Neutral Vendor & Repair.",
+        x: 75, y: 42, rx: 10, ry: 9, fpX: 81, fpY: 59, fpName: "Light's Hope"
+      }
+    ];
+
+    let currentType = "All";
+    let filters = { lowContest: false, skinning: false, favs: false };
+    let sortKey = "rating";
+    let sortDir = -1; // -1 desc, 1 asc
+    let favIds = JSON.parse(localStorage.getItem("wowForeverFavs") || "[]");
+
+    function toggleFav(id) {
+      if (favIds.includes(id)) favIds = favIds.filter(x => x !== id);
+      else favIds.push(id);
+      localStorage.setItem("wowForeverFavs", JSON.stringify(favIds));
+      renderTable();
+    }
+
+    function setTypeFilter(type, btn) {
+      currentType = type;
+      document.querySelectorAll('[data-type]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderTable();
+    }
+
+    function toggleFilter(key, btn) {
+      filters[key] = !filters[key];
+      btn.classList.toggle('active', filters[key]);
+      renderTable();
+    }
+
+    function sortBy(key) {
+      if (sortKey === key) sortDir *= -1;
+      else {
+        sortKey = key;
+        sortDir = (key === "rating" || key === "steadyGold" || key === "fav") ? -1 : 1;
+      }
+      document.querySelectorAll(".sort-ind").forEach(el => el.textContent = "");
+      const ind = document.getElementById(`sort-${key}`);
+      if (ind) ind.textContent = sortDir === -1 ? "▼" : "▲";
+      renderTable();
+    }
+
+    function renderTable() {
+      const q = document.getElementById("searchInput").value.toLowerCase().trim();
+      let list = farms.filter(f => {
+        if (currentType !== "All" && f.type !== currentType) return false;
+        if (filters.lowContest && f.contestScore > 1.5) return false;
+        if (filters.skinning && !f.skinning) return false;
+        if (filters.favs && !favIds.includes(f.id)) return false;
+        if (q) {
+          const hay = `${f.zone} ${f.spot} ${f.mobs} ${f.loot} ${f.mageNote}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      list.sort((a, b) => {
+        let va, vb;
+        if (sortKey === "fav") {
+          va = favIds.includes(a.id) ? 1 : 0;
+          vb = favIds.includes(b.id) ? 1 : 0;
+        } else {
+          va = a[sortKey];
+          vb = b[sortKey];
+        }
+        if (typeof va === "string") return va.localeCompare(vb) * sortDir;
+        return (va - vb) * sortDir;
+      });
+
+      const tbody = document.getElementById("farmBody");
+      tbody.innerHTML = list.map(f => {
+        const isFav = favIds.includes(f.id);
+        const idx = farms.indexOf(f);
+        const barColor = f.rating >= 8.5 ? "#4caf50" : f.rating >= 7.8 ? "#56ccf2" : "#e6a23c";
+        const pillClass = f.type === "AoE" ? "pill-aoe" : f.type === "Elites" ? "pill-elite" : "pill-st";
+
+        return `
+          <tr>
+            <td><button class="fav-btn ${isFav ? 'active' : ''}" onclick="toggleFav('${f.id}')" title="Pin to Favorites">★</button></td>
+            <td>
+              <div class="rating-wrap">
+                <span class="rating-num" style="color:${barColor}">${f.rating.toFixed(1)}</span>
+                <span class="rating-sub">/10</span>
+                <div class="bar-bg"><div class="bar-fill" style="width:${f.rating * 10}%; background:${barColor};"></div></div>
+              </div>
+            </td>
+            <td><span class="pill ${pillClass}">${f.type}</span></td>
+            <td><strong>${f.zone}</strong></td>
+            <td>
+              <div>${f.spot}</div>
+              <button class="map-btn" onclick="openMap(${idx})">📍 Map</button>
+            </td>
+            <td>${f.mobs}</td>
+            <td style="white-space:nowrap;">${f.levelMin === f.levelMax ? f.levelMin : `${f.levelMin}–${f.levelMax}`}</td>
+            <td><div class="loot-list">${f.loot}</div></td>
+            <td>
+              <div class="gold-split">
+                <div class="gold-steady">~${f.steadyGold}g/hr steady</div>
+                <div class="gold-jackpot">Jackpot: ${f.jackpot}</div>
+              </div>
+            </td>
+            <td>
+              <div>${f.spawns}</div>
+              <div class="mage-note"><strong>❄️</strong> ${f.mageNote}</div>
+            </td>
+            <td><span class="${f.contestClass}">${f.contest}</span></td>
+            <td style="font-size:0.78rem; color:var(--muted);">
+              <div><strong>FP:</strong> ${f.fp}</div>
+              <div><strong>Inn:</strong> ${f.inn}</div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function openMap(idx) {
+      const d = farms[idx];
+      document.getElementById("modalTitle").textContent = `${d.zone} — ${d.spot}`;
+      document.getElementById("wayText").textContent = `/way ${d.x} ${d.y} ${d.spot}`;
+      document.getElementById("copyBtn").textContent = "Copy /way";
+      document.getElementById("vendorInfo").innerHTML = `<strong>Vendor & Repair:</strong> ${d.vendor}`;
+
+      const svg = document.getElementById("mapSvg");
+      let grid = "";
+      for (let i = 20; i < 100; i += 20) {
+        grid += `<line x1="${i}" y1="0" x2="${i}" y2="100" stroke="#1b202b" stroke-width="0.4" />`;
+        grid += `<line x1="0" y1="${i}" x2="100" y2="${i}" stroke="#1b202b" stroke-width="0.4" />`;
+      }
+
+      svg.innerHTML = `
+        ${grid}
+        <text x="5" y="9" fill="#2b3242" font-size="4.8" font-family="Georgia, serif" font-weight="bold">${d.zone.toUpperCase()}</text>
+        <ellipse cx="${d.x}" cy="${d.y}" rx="${d.rx}" ry="${d.ry}" fill="rgba(86, 204, 242, 0.14)" stroke="#56ccf2" stroke-width="0.8" stroke-dasharray="2,1.5" />
+        <circle cx="${d.fpX}" cy="${d.fpY}" r="1.8" fill="#4caf50" />
+        <text x="${Math.min(d.fpX + 2.5, 68)}" y="${d.fpY + 1.2}" fill="#4caf50" font-size="3.4">FP: ${d.fpName}</text>
+        <circle cx="${d.x}" cy="${d.y}" r="2.2" fill="#c89b3c" stroke="#0b0d11" stroke-width="0.6" />
+        <text x="${Math.min(d.x + 3, 72)}" y="${d.y - 2.5}" fill="#c89b3c" font-size="3.6" font-weight="bold">[${d.x}, ${d.y}]</text>
+      `;
+
+      document.getElementById("mapModal").classList.remove("hidden");
+    }
+
+    function closeMap() {
+      document.getElementById("mapModal").classList.add("hidden");
+    }
+
+    function copyWay() {
+      const text = document.getElementById("wayText").textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        document.getElementById("copyBtn").textContent = "Copied!";
+        setTimeout(() => { document.getElementById("copyBtn").textContent = "Copy /way"; }, 1500);
+      });
+    }
+
+
+    const instancedFarms = [
+      { name:"Shaper's Terrace", zone:"Un'Goro Crater", icon:"🦖", target:"Raptors & Trash", level:"Lvl 58–60", gold:"100g–200g/hr", goldNote:"Skinning can drive the upper end", loot:"🧵 Rugged Leather · 💎 Guardian Stones (~7g ea) · 💰 Vendor trash · 🟣 BoEs", difficulty:"Moderate–High", diffClass:"diff-mod", rating:8.8, caution:"Crystal-ledge pathing; avoid frost-immune water elementals and ranged casters.", guides:[{creator:"Trold manden", title:"118 Mobs 0 Ethics – Shaper's Terrace", views:"34K views"}] },
+      { name:"Krol'dok Stronghold", zone:"Feralas", icon:"👹", target:"Ogre Mega-Pull · 50–90+ mobs", level:"Lvl 40–42", gold:"50g–100g/hr", goldNote:"~80g+ average · 8g+ raw gold per pull", loot:"💰 Raw gold · 🧶 Mageweave / Silk · 🟢 Greens & BoEs", difficulty:"Moderate", diffClass:"diff-mod", rating:8.6, caution:"Kill root patrols first, then use ledge juggling to control the pull.", guides:[{creator:"mflipx", title:"Krol'dok 88+ Mob Mage Gold Farm Guide 80+ GPH - Easiest Method (With Audio)", views:"31K views"}] },
+      { name:"Sunken Temple", zone:"Swamp of Sorrows", icon:"🐉", target:"Dragonkin Pack", level:"Lvl 52+", gold:"40g–80g/hr", goldNote:"70g–80g+ with Skinning", loot:"🧵 Thick / Rugged Leather · 🐲 Scales · 🪙 Raw silver · 🟣 BoEs", difficulty:"Moderate", diffClass:"diff-mod", rating:8.2, caution:"Activate Shade of Eranikus; pull dragons to the ledge. Skinning boosts the return.", guides:[{creator:"flowgon", title:"Mage Solo Sunken Temple | No Enchant | WoW Forever", views:"12K views"}] },
+      { name:"Maraudon", zone:"Desolace", icon:"💠", target:"Boss run · Princess, Rotgrip, Gizlock, Landslide", level:"Scepter route", gold:"45g–55g/hr", goldNote:"~9g per run · five-run hourly lockout", loot:"🔵 BoP boss blues (vendor) · 🟣 Blade of Eternal Darkness chase", difficulty:"Easy", diffClass:"diff-easy", rating:8.0, caution:"Scepter of Celebras enables the route; the five-instance-per-hour lockout sets the pace.", guides:[{creator:"Arlaeus", title:"WoW Classic - How to Solo Princess in Mara with any Talent Build as a Mage!!", views:"258K views"},{creator:"mflipx", title:"Maraudon Mage Gold Farm Sub 12 Min Wow Forever 50gph", views:"10K views"}] },
+      { name:"The Stockade", zone:"Stormwind", icon:"🧺", target:"Humanoids · No Boosting", level:"Lvl 22–26", gold:"15g–30g/hr", goldNote:"Compact city-side reset loop", loot:"🧶 Wool / Silk / Linen · 🪙 Grays · 🟢 Low-level BoEs (Feet of the Lynx)", difficulty:"Very Easy", diffClass:"diff-easy", rating:8.5, caution:"Practically zero travel to vendor or mailbox; a convenient low-level cloth route.", guides:[{creator:"Arlaeus", title:"WoW Classic - 25+ Mage STOCKADES Solo Farm!? Powerleveling / Gold Farming", views:"68K views"}] },
+      { name:"Hyjal Summit", zone:"Mount Hyjal", icon:"🔥", target:"Raid trash solo · Lvl 60+ elites", level:"Raid-level gear", gold:"High / variable GPH", goldNote:"BoE jackpots; not a steady-gold benchmark", loot:"🟣 BoE epics · ⚗ Raid materials · 💰 Raw gold", difficulty:"Very High", diffClass:"diff-hard", rating:6.8, caution:"Requires raid-level gear and consumables. This route surfaced after the Dec 9 raid launch; expect high risk and variable results.", guides:[{creator:"Mushy", title:"Hyjal Summit SOLO gold trash farm | WoW Forever", views:"10K views"}] },
+      { name:"Dire Maul East (Lashers)", zone:"Feralas", icon:"🌿", target:"Whip Lashers & Dusty Tomes", level:"Lvl 54+", gold:"50g–100g+/hr", goldNote:"5-run/hr cap · Class books & herbs drive upper end", loot:"Class books: Nostro's (~290g), Harnessing Shadows (~75g), Emerald Dream (~60g), Holy Bologna (~53g), Codex of Defense (~50g), Frost Shock (~10g), Greatest Race (~8g), Garona (~6g), The Light (~4g), Cookbook (~2g) · Herbs & Vendor trash · Lvl 50–55 BoEs", difficulty:"Moderate", diffClass:"diff-mod", rating:8.1, caution:"Five-run-per-hour cap; class-book drops and herbs drive the upper-end returns.", guides:[{creator:"Tedj", title:"IMPROVED Lasher Farm 100 gold in 25 min - DM East - Classic WoW", views:"97K views"},{creator:"SamuelssonYT", title:"Mage Gold Guide Solo DM East Lashers + Satyrs", views:"50K views"}] },
+      { name:"Dire Maul North (Hyenas)", zone:"Feralas", icon:"🐺", target:"Hyena Packs & Patrols", level:"Lvl 54+", gold:"35g–50g/hr", goldNote:"Skinning 285+ · 5-run/hr cap", loot:"Rugged & Thick Leather · Raw Silver · Greens & BoEs", difficulty:"Moderate", diffClass:"diff-mod", rating:7.9, caution:"Skinning 285+ recommended; five-run-per-hour instance cap applies.", guides:[{creator:"WoW Forever", title:"50 Gold an Hour SOLO: Mage Hyena Farm in Dire Maul | WoW Forever Solo Dungeon Routes PART 5", views:"Dec 2026"},{creator:"andreastoresater4188", title:"Dire Maul North Easy Hyenas and First Boss Solo Mage Gold Farm", views:"7.5K views"}] }
+    ];
+
+    function showFarmMode(mode) {
+      const isOpen = mode === "open";
+      document.getElementById("openWorldPanel").hidden = !isOpen;
+      document.getElementById("instancedPanel").hidden = isOpen;
+      document.getElementById("openWorldTab").setAttribute("aria-selected", String(isOpen));
+      document.getElementById("instancedTab").setAttribute("aria-selected", String(!isOpen));
+    }
+
+    function renderInstancedFarms() {
+      document.getElementById("instanceGrid").innerHTML = instancedFarms.map(f => `
+        <article class="instance-card">
+          <div class="card-head"><div><h3>${f.name}</h3><div class="card-zone">${f.zone}</div></div><span class="card-icon" aria-hidden="true">${f.icon}</span></div>
+          <div class="card-tags"><span class="card-tag level">${f.level}</span><span class="card-tag">${f.target}</span><span class="card-tag ${f.diffClass}">${f.difficulty}</span></div>
+          <div class="instance-gold"><strong>${f.gold}</strong><span>${f.goldNote}</span></div>
+          <div class="instance-rating"><span class="rating-num">${f.rating.toFixed(1)}</span><div class="bar-bg" aria-label="Farm rating ${f.rating} out of 10"><div class="bar-fill" style="width:${f.rating * 10}%;background:${f.rating >= 8.5 ? '#4caf50' : f.rating >= 7.8 ? '#56ccf2' : '#e6a23c'}"></div></div><span class="rating-caption">/10 route rating</span></div>
+          <div class="card-detail card-loot"><span class="detail-label">Loot:</span> ${f.loot}</div>
+          <div class="card-detail card-caution"><strong>Route note:</strong> ${f.caution}</div>
+          <div class="card-guides"><span class="card-guides-label">Video guides</span>${f.guides.map(g => { const query = encodeURIComponent(`${g.creator} ${g.title}`); return `<a class="card-guide-link" href="https://www.youtube.com/results?search_query=${query}" target="_blank" rel="noopener noreferrer">${g.creator} — “${g.title}” <span class="card-guide-views">(${g.views})</span></a>`; }).join("")}</div>
+        </article>`).join("");
+    }
+
+    renderInstancedFarms();
+    renderTable();
+  </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8607d2a720d14b038279025b2b5a82e5","spa":2}' crossorigin="anonymous"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8607d2a720d14b038279025b2b5a82e5","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

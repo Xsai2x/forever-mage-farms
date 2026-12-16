@@ -468,6 +468,29 @@
     window.addEventListener("resize", syncStickyTableHeaderOffset, { passive: true });
 
     const farms = [
+       {
+        id: "vilebranch-shadowcaster",
+        rating: 7.5,
+        type: "Elites",
+        zone: "The Hinterlands",
+        spot: "Jintha’Alor (3rd Terrace)",
+        mobs: "Vilebranch Shadowcasters",
+        levelMin: 47, levelMax: 48,
+        skinning: false,
+        steadyGold: 15,
+        killsPerHour: 35,
+        formulaDropRate: 0.0098,
+        formulaValue: 47,
+        jackpot: "Very High",
+        loot: `<span class="loot-rare">📜 Formula: Enchant Bracer - Greater Intellect (47g)</span><span class="loot-mat">🧶 Mageweave Cloth, Wildvine, Big Mojo</span>`,
+        spawns: "9–10 spawns • ~15 min",
+        mageNote: "Shadow Bolt & Voidwalker; Sheep/kite 1 at a time (~35 kills/hr).",
+        contest: "Moderate", contestClass: "contest-mod", contestScore: 2,
+        fp: "Revantusk Village (~4 min ride)",
+        inn: "Revantusk Village (~4 min ride)",
+        vendor: "Revantusk Village — Horde Inn, Vendor & Repair; Aerie Peak for Alliance.",
+        x: 65, y: 71, rx: 8, ry: 8, fpX: 82, fpY: 82, fpName: "Revantusk"
+      },
       {
         id: "tyrs-hand",
         rating: 9.0,
@@ -888,6 +911,53 @@
         vendor: "Light's Hope Chapel — Neutral Vendor & Repair.",
         x: 35, y: 40, rx: 10, ry: 9, fpX: 81, fpY: 59, fpName: "Light's Hope"
       },
+        {
+        id: "scarlet-spellbinder",
+        rating: 6.9,
+        type: "Single Target",
+        zone: "Western Plaguelands",
+        spot: "Hearthglen",
+        mobs: "Scarlet Spellbinders",
+        levelMin: 57, levelMax: 58,
+        skinning: false,
+        steadyGold: 4,
+        killsPerHour: 35,
+        formulaDropRate: 0.0019,
+        formulaValue: 412,
+        jackpot: "Very High",
+        loot: `<span class="loot-rare">📜 Formula: Enchant Weapon - Crusader (412g)</span><span class="loot-mat">🧶 Runecloth, Raw Silver</span>`,
+        spawns: "~9 spawns • ~5–7 min",
+        mageNote: "Counterspell & LoS casts; pull 1 at a time (~35 kills/hr).",
+        contest: "High", contestClass: "contest-high", contestScore: 3.5,
+        fp: "Chillwind Camp (~5 min ride)",
+        inn: "No Inn in WPL",
+        vendor: "Chillwind Camp or Light's Hope Chapel — Vendor & Repair.",
+        x: 54.3, y: 35.5, rx: 8, ry: 8, fpX: 43, fpY: 85, fpName: "Chillwind Camp"
+      },
+       {
+        id: "deadwind-warlock",
+        rating: 6.8,
+        type: "Single Target",
+        zone: "Deadwind Pass",
+        spot: "SE Ogre Camp",
+        mobs: "Deadwind Warlocks",
+        levelMin: 57, levelMax: 58,
+        skinning: false,
+        steadyGold: 8,
+        killsPerHour: 25,
+        formulaDropRate: 0.008,
+        formulaValue: 119,
+        jackpot: "Very High",
+        loot: `<span class="loot-rare">📜 Formula: Enchant Bracer - Superior Strength (119g)</span><span class="loot-mat">🧶 Runecloth, Major Mana Pots</span>`,
+        spawns: "~5 spawns • ~10 min",
+        mageNote: "Counterspell Shadow Bolt/Immolate; kite 1 at a time (~25 kills/hr).",
+        contest: "Moderate", contestClass: "contest-mod", contestScore: 2,
+        fp: "Darkshire / Stonard (long ride)",
+        inn: "No Inn in Deadwind Pass",
+        vendor: "Darkshire (Alliance) or Stonard (Horde) — Vendor & Repair.",
+        x: 62.8, y: 75.6, rx: 7, ry: 7, fpX: 65, fpY: 24, fpName: "Darkshire / Stonard"
+      },
+
       {
         id: "noxious-glade",
         rating: 7.9,
@@ -995,6 +1065,8 @@
         const barColor = f.rating >= 8.5 ? "#4caf50" : f.rating >= 7.8 ? "#56ccf2" : "#e6a23c";
         const pillClass = f.type === "AoE" ? "pill-aoe" : f.type === "Elites" ? "pill-elite" : "pill-st";
         const difficulty = getSoloDifficulty(f);
+        const jackpotEV = f.killsPerHour ? f.killsPerHour * f.formulaDropRate * f.formulaValue : 0;
+        const totalExpectedGold = f.steadyGold + jackpotEV;
 
         return `
           <tr>
@@ -1020,8 +1092,8 @@
             <td><div class="loot-list">${f.loot}</div></td>
             <td>
               <div class="gold-split">
-                <div class="gold-steady">~${f.steadyGold}g/hr steady</div>
-                <div class="gold-jackpot">Jackpot: ${f.jackpot}</div>
+                <div class="gold-steady">${f.killsPerHour ? `~${f.steadyGold}g/hr steady + ${jackpotEV.toFixed(1)}g/hr formula EV` : `~${f.steadyGold}g/hr steady`}</div>
+                <div class="gold-jackpot">${f.killsPerHour ? `Total expected: ~${totalExpectedGold.toFixed(1)}g/hr` : `Jackpot: ${f.jackpot}`}</div>
               </div>
             </td>
             <td>
@@ -1114,6 +1186,7 @@
     renderInstancedFarms();
     renderTable();
   </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8607d2a720d14b038279025b2b5a82e5","spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8607d2a720d14b038279025b2b5a82e5","spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8607d2a720d14b038279025b2b5a82e5","spa":2}' crossorigin="anonymous"></script>
 </body>

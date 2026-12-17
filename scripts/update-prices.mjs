@@ -9,6 +9,17 @@ const config={"items":{"871":"Flurry Axe","1520":"Troll Sweat","2589":"Linen Clo
 // Always read/write the snapshot in the repository root, regardless of this script's location.
 const previousPath=resolve(process.cwd(),'prices.json');
 let previous={}; try { previous=JSON.parse(await readFile(previousPath,'utf8')).items||{}; } catch {}
+export function mergeHistory(existing, price, date = new Date().toISOString().slice(0,10)) {
+ const points=Array.isArray(existing)?existing:[];
+ const normalized=points.map(x=>typeof x==='number'?{t:'',p:x}:x).filter(x=>x&&Number.isFinite(Number(x.p))&&Number(x.p)>0);
+ if(Number.isFinite(Number(price))&&Number(price)>0){
+  const idx=normalized.findIndex(x=>x.t===date);
+  const point={t:date,p:round(Number(price))};
+  if(idx>=0)normalized[idx]=point;else normalized.push(point);
+ }
+ return normalized.slice(-14);
+}
+const todayUTC=new Date().toISOString().slice(0,10);
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 const get=async url=>{
  let last;
@@ -59,6 +70,7 @@ for(const [idstr,name] of Object.entries(config.items)){
  const old=previous[String(id)]||{};
  const protectedPrice=(row.quantity<3 || (med7>0 && min>2.25*med7)) ? (med7>0 ? 0.65*min+0.35*med7 : med) : min;
  items[id]={...old,id,name,quantity:row.quantity,liveGold:Number.isFinite(protectedPrice)&&protectedPrice>0?round(protectedPrice):(old.liveGold??null),minBuyoutGold:min>0?round(min):(old.minBuyoutGold??null),medianGold:med>0?round(med):(old.medianGold??null),baseline7dGold:med7>0?round(med7):(old.baseline7dGold??null),median30dGold:Number(row.median_30d)>0?round(Number(row.median_30d)/10000):(old.median30dGold??null),pricingNote:(row.quantity<3 || (med7>0 && min>2.25*med7))?'protected blend of min buyout and 7d median':'min buyout'};
+ items[id].history=mergeHistory(old.history, min>0?min:null, todayUTC);
 }
 // Rare recipe/formula True Value lookup is optional; default to wow.gg's 7d median.
 // ahprice is queried in one batch, with a short pause before retrying a 429.

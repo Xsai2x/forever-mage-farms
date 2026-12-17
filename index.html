@@ -181,11 +181,16 @@
     }
     tbody tr:hover { background: var(--surface-hover); }
     tbody td { padding: 0.7rem 0.65rem; vertical-align: top; }
-    /* Preserve other column widths when the Target Mobs minimum is enforced; scroll the table wrapper if needed. */
-    .table-wrap > table { min-width: max-content; }
-    /* Reserve readable room for target names without changing other column rules. */
-    table:not(.all-items-table):not(.item-price-table) th:nth-child(6),
-    table:not(.all-items-table):not(.item-price-table) td:nth-child(6) { width: 210px; min-width: 210px; }
+    /* Keep the complete open-world farm grid inside the desktop viewport.
+       Explicit column proportions replace intrinsic max-content sizing, which
+       previously let content widen the table beyond its clipped wrapper. */
+    .table-wrap > .farm-table { width: 100%; min-width: 0; table-layout: fixed; }
+    .farm-table thead th { padding: .58rem .38rem; white-space: normal; line-height: 1.25; }
+    .farm-table tbody td { padding: .58rem .38rem; min-width: 0; overflow-wrap: anywhere; }
+    .farm-table tbody td:nth-child(6) { overflow-wrap: normal; }
+    .farm-table .loot-list,
+    .farm-table .live-price-cell,
+    .farm-table .farm-jackpot { min-width: 0; }
 
     .fav-btn {
       background: none;
@@ -492,7 +497,12 @@
     <section id="openWorldPanel" role="tabpanel" aria-labelledby="openWorldTab">
 
     <div class="table-wrap">
-      <table>
+      <table class="farm-table">
+        <colgroup>
+          <col style="width:3%"><col style="width:6%"><col style="width:7%"><col style="width:8%">
+          <col style="width:8%"><col style="width:13%"><col style="width:8%"><col style="width:12%">
+          <col style="width:12%"><col style="width:10%"><col style="width:5%"><col style="width:8%">
+        </colgroup>
         <thead>
           <tr>
             <th onclick="sortBy('fav')" title="Sort by Favorites">★</th>

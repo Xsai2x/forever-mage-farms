@@ -51,8 +51,10 @@ if(!Array.isArray(market?.rows)||!Array.isArray(market?.columns))throw new Error
 const byName=new Map(index.rows.map(r=>[String(r[1]).toLowerCase(),Number(r[0])])), rows=new Map(market.rows.map(r=>[Number(r[0]),Object.fromEntries(market.columns.map((c,i)=>[c,r[i]]))]));
 const items={};
 for(const [idstr,name] of Object.entries(config.items)){
- const id=Number(idstr), exact=byName.get(name.toLowerCase()); if(exact!==id) throw Error(`Item index mismatch: ${name}: expected ${id}, got ${exact}`);
- const row=rows.get(id); if(!row){const old=previous[String(id)];items[id]=old?{...old,id,name,quantity:0,pricingNote:'No listings in latest market snapshot; prior price values retained'}:{id,name,quantity:0,liveGold:null,minBuyoutGold:null,medianGold:null,baseline7dGold:null,median30dGold:null,pricingNote:'No listings in latest market snapshot'};continue;}
+ const id=Number(idstr), exact=byName.get(name.toLowerCase());
+ if(exact!==undefined&&exact!==id)throw Error(`Item index mismatch: ${name}: expected ${id}, got ${exact}`);
+ const row=rows.get(id);
+ if(!row){const old=previous[String(id)]||{};items[id]=old.id?{...old,id,name,quantity:0,pricingNote:exact===undefined?'Not present in the source item index; prior price values retained':'No listings in latest market snapshot; prior price values retained'}:{id,name,quantity:0,liveGold:null,minBuyoutGold:null,medianGold:null,baseline7dGold:null,median30dGold:null,pricingNote:exact===undefined?'Not present in source item index':'No listings in latest market snapshot'};continue;}
  const min=Number(row.min_buyout)/10000, med7=Number(row.median_7d)/10000, med=Number(row.median)/10000;
  const old=previous[String(id)]||{};
  const protectedPrice=(row.quantity<3 || (med7>0 && min>2.25*med7)) ? (med7>0 ? 0.65*min+0.35*med7 : med) : min;
@@ -60,12 +62,13 @@ for(const [idstr,name] of Object.entries(config.items)){
 }
 // Rare recipe/formula True Value lookup is optional; default to wow.gg's 7d median.
 // ahprice is queried in one batch, with a short pause before retrying a 429.
-let ahpriceStatus='unavailable; wow.gg 7d median fallback';
+let ahpriceStatus=config.rareItemIds.length?'unavailable; wow.gg 7d median fallback':'not configured; wow.gg 7d median fallback';
 for (const id of config.rareItemIds) {
  const it=items[id];
  if(it?.baseline7dGold>0){it.liveGold=it.baseline7dGold;it.pricingNote='wow.gg 7d median fallback';}
 }
 try {
+ if(config.rareItemIds.length){
  const u=new URL('https://ahprice.com/api/v1/prices');
  u.searchParams.set('realm','eu-normal-alliance');u.searchParams.set('faction','alliance');u.searchParams.set('ids',config.rareItemIds.join(','));
  await new Promise(resolve=>setTimeout(resolve,1000));
@@ -78,6 +81,7 @@ try {
   }
   ahpriceStatus='queried; per-item values recorded when returned';
  }else ahpriceStatus=`HTTP ${r.status}; wow.gg 7d median fallback`;
+ }
 }catch{ahpriceStatus='unavailable; wow.gg 7d median fallback';}
 const snapshot={market:market.market,capturedAt:market.captured_at,generatedAt:new Date().toISOString(),source:'wow.gg live EU Normal Alliance market',units:'gold',ahpriceStatus,items};
 function round(x){return Math.round((Number(x)||0)*100)/100}

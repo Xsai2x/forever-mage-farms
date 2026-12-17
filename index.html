@@ -398,6 +398,7 @@
     .item-price-table th:first-child,.item-price-table td:first-child{text-align:left}.item-price-table th:last-child,.item-price-table td:last-child{display:table-cell!important}
     .item-price-table td{min-width:0;overflow:hidden;text-overflow:ellipsis;padding:.34rem .45rem;border-bottom:1px solid rgba(255,255,255,.06);text-align:right;font-size:.74rem;line-height:1.25;font-variant-numeric:tabular-nums;white-space:nowrap;vertical-align:middle}
     .item-price-table tr:last-child td{border-bottom:0}.item-price-table tbody tr:nth-child(even){background:rgba(255,255,255,.018)}.item-price-table tbody tr:hover{background:rgba(200,155,60,.055)}
+    .mob-link{color:#b9dff1;text-decoration:none;border-bottom:1px dotted rgba(185,223,241,.35);transition:color .15s,border-color .15s,text-shadow .15s}.mob-link:hover,.mob-link:focus-visible{color:#f1ca68;border-bottom-color:#f1ca68;text-decoration:underline;text-shadow:0 0 9px rgba(241,202,104,.25);outline:none}
     .item-name{display:block;color:#e7e8eb;font-size:.79rem;font-weight:650;line-height:1.2;white-space:normal;overflow-wrap:anywhere}.item-meta{display:block;margin-top:.08rem;color:#858d9b;font-size:.63rem;line-height:1.15}
     .gold-number{color:#edcf80;font-size:.75rem;font-weight:750;letter-spacing:0;white-space:nowrap}.gold-number small{font-size:.61rem;color:#b9a36b}.price-missing{display:inline-block;max-width:100%;color:#9299a6;font-size:.65rem;line-height:1.15;white-space:normal;text-align:right}
     .item-trend{display:inline-block;min-width:0;padding:.16rem .32rem;border:1px solid transparent;border-radius:99px;text-align:center;font-size:.63rem;line-height:1.15;font-weight:750;font-variant-numeric:tabular-nums;white-space:nowrap}.item-trend.up{color:#87d3a2;background:rgba(57,120,82,.13);border-color:rgba(81,150,104,.35)}.item-trend.down{color:#eda18d;background:rgba(152,68,48,.13);border-color:rgba(152,68,48,.32)}.item-trend.steady{color:#b2bac7;background:rgba(110,133,164,.09);border-color:rgba(110,133,164,.25)}
@@ -548,14 +549,18 @@
       const tier=keySpike||farmWideHot?'hot':lead?'rising':'';
       const badgeLead=keySpike||(meaningful.slice().sort((a,b)=>b.pct-a.pct)[0])||lead;
       thinSpike=!!(badgeLead&&badgeLead.pct>=15&&badgeLead.quantity>0&&badgeLead.quantity<=(badgeLead.name.match(/formula|plans|recipe|handguards|legplates|sunrazor|lion horn/i)?2:3));
-      return {tier,pct:badgeLead?badgeLead.pct:0,lead:badgeLead,movers,tracked,down,thinSpike};
+      return {tier,pct:badgeLead?badgeLead.pct:0,lead:badgeLead,surgeItems:meaningful.slice().sort((a,b)=>b.pct-a.pct),movers,tracked,down,thinSpike};
     }
     function escapeHTML(value){return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
     function renderSurgeBadge(signal){
       if(!signal.tier||!signal.lead)return '';
-      const hot=signal.tier==='hot',itemName=escapeHTML(signal.lead.name);const label=`${hot?'🔥 HOT':'📈 RISING'} ${signal.pct>0?'+':''}${Math.round(signal.pct)}%`;
-      const explanation=`${itemName} ${signal.pct>0?'+':''}${Math.round(signal.pct)}% (${signal.lead.current.toFixed(2)}g vs ${signal.lead.median.toFixed(2)}g 7-day median)`;
-      return `<span class="surge-badge ${hot?'hot':''}" title="${explanation}">${label}${signal.thinSpike?' · ⚠ THIN':''}</span><span class="surge-why">${itemName} <span class="surge-percent ${hot?'hot':'rising'}">+${Math.round(signal.pct)}%</span>${signal.thinSpike?' · low supply':''}</span>`;
+      const hot=signal.tier==='hot';
+      const items=(signal.surgeItems&&signal.surgeItems.length?signal.surgeItems:[signal.lead]).slice(0,3);
+      const single=items.length===1;
+      const label=`${hot?'🔥 HOT':'📈 RISING'}${single?` · +${Math.round(items[0].pct)}%`:''}`;
+      const explanation=items.map(it=>`${escapeHTML(it.name)} +${Math.round(it.pct)}% (${it.current.toFixed(2)}g vs ${it.median.toFixed(2)}g 7-day median)`).join(' · ');
+      const details=items.map(it=>`${escapeHTML(it.name)}${single?'':` <span class="surge-percent ${hot?'hot':'rising'}">+${Math.round(it.pct)}%</span>`}`).join(' · ');
+      return `<span class="surge-badge ${hot?'hot':''}" title="${explanation}">${label}${signal.thinSpike?' · ⚠ THIN':''}</span><span class="surge-why">${details}${signal.thinSpike?' · low supply':''}</span>`;
     }
     function updateHotPriceSummary(){
       const all=[...farms,...instancedFarms],count=all.filter(f=>getFarmPriceSignal(f).tier).length;
@@ -684,18 +689,18 @@
       {
         id: "mazthoril",
         priceItemIds: [15415, 8170, 12717],
-        rating: 8.4,
+        rating: 7.1,
         type: "Elites",
         zone: "Winterspring",
         spot: "Mazthoril",
         mobs: "Cobalt Mageweavers, Scalebanes, Spellbinders",
         levelMin: 58, levelMax: 60,
         skinning: true,
-        steadyGold: 50,
-        jackpot: "High",
-        loot: `<span class="loot-rare">💎 Mature Blue Dragon Sinew</span><span class="loot-rare">📜 Lionheart Plans</span><span class="loot-mat">🧶 Blue Dragonscale, Rugged Leather <span class="skin-tag">Skin</span></span>`,
+        steadyGold: 28,
+        jackpot: "Moderate",
+        loot: `<span class="loot-rare">📜 Lionheart Plans · World BoE drops (occasional)</span><span class="loot-mat">🧶 Blue Dragonscale, Rugged Leather <span class="skin-tag">Skin</span></span>`,
         spawns: "25–30 mobs • ~5–6 min",
-        mageNote: "Spellbinders resist/cast; pull 1 at a time outside.",
+        mageNote: "With the unavailable class-quest drop removed, treat this as a modest skinning/material route (~25–35g/hr); scales and leather are the reliable loot, while Plans/BoEs are rare upside.",
         contest: "Moderate", contestClass: "contest-mod", contestScore: 2,
         fp: "Everlook (~3 min ride)",
         inn: "Everlook Inn (~3 min ride)",
@@ -705,18 +710,18 @@
       {
         id: "darkwhisper",
         priceItemIds: [14047, 14256],
-        rating: 8.3,
+        rating: 7.2,
         type: "Elites",
         zone: "Winterspring",
         spot: "Darkwhisper Gorge",
         mobs: "Hederine Slayers, Initiates, Manastalkers",
         levelMin: 60, levelMax: 60,
         skinning: false,
-        steadyGold: 35,
-        jackpot: "Very High",
-        loot: `<span class="loot-rare">📜 Persuader / Sageblade Plans</span><span class="loot-epic">🟣 Eye of Shadow, BoE Epics</span><span class="loot-mat">🧶 Runecloth, Felcloth</span>`,
+        steadyGold: 30,
+        jackpot: "Moderate",
+        loot: `<span class="loot-rare">📜 Persuader / Sageblade Plans · World BoE drops (occasional)</span><span class="loot-mat">🧶 Runecloth, Felcloth · Demonic Runes (BoP)</span>`,
         spawns: "25–30 mobs • ~5–6 min",
-        mageNote: "Tight corridors; Manastalkers mana burn.",
+        mageNote: "Without the former class-quest jackpot, this is a modest Felcloth/Runecloth route (~25–35g/hr); Demonic Runes are BoP and Plans/BoEs are rare upside, not baseline income.",
         contest: "Low / Mod", contestClass: "contest-mod", contestScore: 1.5,
         fp: "Everlook (~4.5 min ride)",
         inn: "Everlook Inn (~4.5 min ride)",
@@ -1427,6 +1432,36 @@
       return { label: labels[band], className: classes[band], reason };
     }
 
+    function linkMobLabel(label){
+      const mobIds={
+        "Vilebranch Shadowcasters":"2642", "Vilebranch Shadowcaster":"2642",
+        "Scarlet Archmages":"9451", "Scarlet Archmage":"9451", "Praetorians":"9448", "Scarlet Praetorians":"9448", "Scarlet Praetorian":"9448", "Wardens":"9447", "Scarlet Warder":"9447", "Scarlet Warders":"9447",
+        "Felguard Elites":"8717", "Felguard Elite":"8717", "Dreadlords":"8716", "Dreadlord":"8716", "Doomguards":"11859", "Doomguard":"11859",
+        "Cobalt Mageweavers":"7437", "Cobalt Mageweaver":"7437", "Scalebanes":"7436", "Cobalt Scalebane":"7436", "Cobalt Scalebanes":"7436", "Spellbinders":"7436", "Cobalt Spellbinder":"7436", "Cobalt Spellbinders":"7436",
+        "Hederine Slayers":"7463", "Hederine Slayer":"7463", "Initiates":"7461", "Hederine Initiate":"7461", "Hederine Initiates":"7461", "Manastalkers":"7462", "Hederine Manastalker":"7462", "Hederine Manastalkers":"7462",
+        "Southsea Pirates":"7855", "Southsea Pirate":"7855", "Swashbucklers":"7858", "Southsea Swashbucklers":"7858", "Southsea Swashbuckler":"7858",
+        "Twilight Avengers":"11880", "Twilight Avenger":"11880", "Geolords":"11881", "Twilight Geolord":"11881", "Twilight Geolords":"11881", "Flamereavers":"15201", "Twilight Flamereaver":"15201", "Twilight Flamereavers":"15201",
+        "Devilsaur":"6498", "Ironhide":"6499", "Ironhide Devilsaur":"6499", "Tyrant Devilsaur":"6500",
+        "Legashi Satyrs":"6200", "Legashi Satyr":"6200", "Hellcallers":"6202", "Legashi Hellcaller":"6202", "Legashi Hellcallers":"6202", "Rogues":"6201", "Legashi Rogue":"6201", "Legashi Rogues":"6201",
+        "Frostsaber Stalkers":"7432", "Frostsaber Stalker":"7432", "Pride Watchers":"7434", "Frostsaber Pride Watchers":"7434", "Frostsaber Pride Watcher":"7434", "Huntresses":"7433", "Frostsaber Huntress":"7433", "Frostsaber Huntresses":"7433",
+        "Plague Lurkers":"1824", "Plague Lurker":"1824", "Venomous Spiders":"1822", "Venom Mist Lurker":"1822",
+        "Jaedenar Cultists":"7112", "Jaedenar Cultist":"7112", "Enforcers":"7114", "Jaedenar Enforcer":"7114", "Jaedenar Enforcers":"7114", "Adepts":"7115", "Jaedenar Adept":"7115", "Jaedenar Adepts":"7115",
+        "Skeletal Flayers":"1783", "Skeletal Flayer":"1783", "Rotting Cadavers":"4474", "Rotting Cadaver":"4474",
+        "Moontouched Owlbeasts":"7453", "Moontouched Owlbeast":"7453", "Raging Owlbeasts":"7451", "Raging Owlbeast":"7451",
+        "Dust Stormers":"11744", "Dust Stormer":"11744", "Mossflayer Shadowhunters":"8561", "Mossflayer Shadowhunter":"8561", "Cannibals":"8562", "Mossflayer Cannibal":"8562", "Mossflayer Cannibals":"8562", "Scouts":"8560", "Mossflayer Scout":"8560", "Mossflayer Scouts":"8560",
+        "Felguard Sentries":"6011", "Felguard Sentry":"6011", "Felguard Sentinels":"249229", "Felguard Sentinel":"249229", "Jadefire Satyrs":"7105", "Jadefire Satyr":"7105",
+        "Firetail Scorpids":"9698", "Firetail Scorpid":"9698", "Surf Glider":"5431", "Living Blaze":"6521", "Scorching Elemental":"6520",
+        "Stonelash Flayer":"11737", "Stonelash Pincer":"11736", "Pincer":"11736", "Rock Stalker":"11739", "Desert Rumbler":"11746", "Winterfall Furbolgs":"7438", "Winterfall Ursa":"7438", "Winterfall Shaman":"7439",
+        "Dark Adepts":"8546", "Dark Adept":"8546", "Shadow Mages":"8550", "Shadow Mage":"8550", "Shadowmage":"8550", "Abominations":"8545", "Abomination":"8545", "Scarlet Spellbinder":"9452", "Deadwind Warlock":"7773", "Deadwind Warlocks":"7773",
+        "Ashmane Boar":"5992", "Blasted Boars":"5992", "Redstone Basilisk":"5990", "Basilisks":"5990", "Vultures":"5980", "Scorpok":"5988", "Scorpok Stinger":"5988", "Snickerfang":"5985", "Snickerfang Hyena":"5985", "Snickerfang Hyenas":"5985",
+        "Warpwood Moss Flayers":"7100", "Warpwood Moss Flayer":"7100", "Moss Flayers":"7100", "Moss Flayer":"7100", "Warpwood Shredder":"7101", "Warpwood Shredders":"7101", "Toxic Horrors":"7132", "Toxic Horror":"7132", "Entropic Beasts":"9878", "Entropic Beast":"9878", "Entropic Horrors":"9879", "Entropic Horror":"9879", "Death Singers":"8542", "Death Singer":"8542", "Diseased Flayers":"8532", "Diseased Flayer":"8532", "Dread Weavers":"8528", "Dread Weaver":"8528",
+        "Whip Lasher":"13022", "Whip Lashers":"13022", "Antu'sul":"8127", "Witch Doctor Zum'rah":"7271", "Gahz'rilla":"7273", "Zul'Farrak Zombie":"7286", "Sandfury Zombie":"7270", "Scarab":"7269", "Defias Inmate":"1708", "Defias Convict":"1711", "Putridus Trickster":"11791", "Putridus Shadowstalker":"11792", "Putridus Satyr":"11790", "Krol'dok Brute":"258687", "Krol'dok Shaman":"257888", "Azurepetal Flayer":"261774", "Ravasaur Juvenile":"261898"
+      };
+      const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+      const searchUrl=name=>`https://www.wowhead.com/forever/search?q=${encodeURIComponent(name)}`;
+      return String(label).split(/(,\s*|\s+\/\s+|\s+&\s+|\s+·\s+|\s+→\s+)/).map(part=>{if(/^(,\s*|\s+\/\s+|\s+&\s+|\s+·\s+|\s+→\s+)$/.test(part))return esc(part);const m=part.match(/^(.*?)(\s*\([^()]*\))?$/),name=(m[1]||"").trim(),note=m[2]||"";if(!name)return esc(part);const id=mobIds[name],url=id?`https://www.wowhead.com/forever/npc=${id}`:searchUrl(name);return `<a class="mob-link" href="${url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">${esc(name)}</a>${esc(note)}`}).join("");
+    }
+
     function renderTable() {
       const q = document.getElementById("searchInput").value.toLowerCase().trim();
       updateHotPriceSummary();
@@ -1492,7 +1527,7 @@
               <div>${f.spot}</div>${renderSurgeBadge(signal)}
               <button class="map-btn" onclick="openMap(${idx})">📍 Map</button>
             </td>
-            <td>${f.mobs}</td>
+            <td>${linkMobLabel(f.mobs)}</td>
             <td>
               <div style="white-space:nowrap;">${f.levelMin === f.levelMax ? f.levelMin : `${f.levelMin}–${f.levelMax}`}</div>
               ${difficulty ? `<span class="solo-difficulty ${difficulty.className}" title="${difficulty.reason}" aria-label="${f.type} solo difficulty: ${difficulty.label}. ${difficulty.reason}">${difficulty.label}</span>` : ""}
@@ -1605,7 +1640,7 @@
         return `
         <article class="instance-card ${signal.tier?`price-${signal.tier}`:''}" data-instance-name="${escapeHTML(f.name)}">
           <button class="instance-fav ${instanceFavIds.includes(f.name)?'active':''}" onclick="toggleInstanceFav('${escapeHTML(f.name)}',event)" aria-label="Toggle ${escapeHTML(f.name)} favorite">${instanceFavIds.includes(f.name)?'★':'☆'}</button><div class="card-head"><div><h3>${f.name}</h3><div class="card-zone">${f.zone}</div>${signal.tier?`<div class="card-surge">${renderSurgeBadge(signal)}</div>`:''}</div><span class="card-icon" aria-hidden="true">${f.icon}</span></div>
-          <div class="card-tags"><span class="card-tag level">${f.level}</span><span class="card-tag">${f.target}</span><span class="card-tag ${f.diffClass}">${f.difficulty}</span></div>
+          <div class="card-tags"><span class="card-tag level">${f.level}</span><span class="card-tag">${linkMobLabel(f.target)}</span><span class="card-tag ${f.diffClass}">${f.difficulty}</span></div>
           <div class="instance-gold"><strong>${f.gold}</strong><span>${f.goldNote}</span></div>
           <div class="instance-rating"><span class="rating-num">${f.rating.toFixed(1)}</span><div class="bar-bg" aria-label="Farm rating ${f.rating} out of 10"><div class="bar-fill" style="width:${f.rating * 10}%;background:${f.rating >= 8.5 ? '#4caf50' : f.rating >= 7.8 ? '#56ccf2' : '#e6a23c'}"></div></div><span class="rating-caption">/10 route rating</span></div>
           <div class="card-detail card-loot"><span class="detail-label">Loot:</span> ${f.loot}${(f.priceItemIds||[]).length ? `<button class="loot-price-btn" data-farm-name="${f.name.replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}" onclick="openInstancePriceBreakdown(this.dataset.farmName)">◈ Item price breakdown <span>${f.priceItemIds.length}</span></button>` : ""}</div>

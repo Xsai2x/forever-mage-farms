@@ -7,10 +7,10 @@
     "faction": "alliance"
   },
   "capturedAt": "2026-12-17T09:02:31Z",
-  "generatedAt": "2026-12-17T10:03:09.122Z",
+  "generatedAt": "2026-12-17T10:11:35.623Z",
   "source": "wow.gg live EU Normal Alliance market",
   "units": "gold",
-  "ahpriceStatus": "unavailable; wow.gg median fallback",
+  "ahpriceStatus": "queried; per-item values recorded when returned",
   "items": {
     "1520": {
       "id": 1520,
@@ -511,12 +511,12 @@
       "id": 13499,
       "name": "Recipe: Greater Shadow Protection Potion",
       "quantity": 33,
-      "liveGold": 6.5,
+      "liveGold": 6,
       "minBuyoutGold": 6.5,
       "medianGold": 6.52,
       "baseline7dGold": 6,
       "median30dGold": 11.3,
-      "pricingNote": "min buyout"
+      "pricingNote": "wow.gg 7d median fallback"
     },
     "13926": {
       "id": 13926,
@@ -599,34 +599,34 @@
       "id": 16214,
       "name": "Formula: Enchant Bracer - Greater Intellect",
       "quantity": 13,
-      "liveGold": 39,
+      "liveGold": 45,
       "minBuyoutGold": 39,
       "medianGold": 42,
       "baseline7dGold": 45,
       "median30dGold": 43.56,
-      "pricingNote": "min buyout"
+      "pricingNote": "wow.gg 7d median fallback"
     },
     "16246": {
       "id": 16246,
       "name": "Formula: Enchant Bracer - Superior Strength",
       "quantity": 6,
-      "liveGold": 150,
+      "liveGold": 125,
       "minBuyoutGold": 150,
       "medianGold": 156,
       "baseline7dGold": 125,
       "median30dGold": 100,
-      "pricingNote": "min buyout"
+      "pricingNote": "wow.gg 7d median fallback"
     },
     "16252": {
       "id": 16252,
       "name": "Formula: Enchant Weapon - Crusader",
       "quantity": 10,
-      "liveGold": 420.97,
+      "liveGold": 415,
       "minBuyoutGold": 420.97,
       "medianGold": 420.97,
       "baseline7dGold": 415,
       "median30dGold": 371,
-      "pricingNote": "min buyout"
+      "pricingNote": "wow.gg 7d median fallback"
     },
     "19933": {
       "id": 19933,

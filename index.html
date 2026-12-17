@@ -468,13 +468,13 @@
     window.addEventListener("resize", syncStickyTableHeaderOffset, { passive: true });
 
     const farms = [
-       {
+{
         id: "vilebranch-shadowcaster",
         rating: 7.5,
         type: "Elites",
         zone: "The Hinterlands",
-        spot: "Jintha’Alor (3rd Terrace)",
-        mobs: "Vilebranch Shadowcasters",
+        spot: "Jintha’Alor — Third Terrace",
+        mobs: "Vilebranch Shadowcasters (Elite)",
         levelMin: 47, levelMax: 48,
         skinning: false,
         steadyGold: 15,
@@ -482,13 +482,13 @@
         formulaDropRate: 0.0098,
         formulaValue: 47,
         jackpot: "Very High",
-        loot: `<span class="loot-rare">📜 Formula: Enchant Bracer - Greater Intellect (47g)</span><span class="loot-mat">🧶 Mageweave Cloth, Wildvine, Big Mojo</span>`,
-        spawns: "9–10 spawns • ~15 min",
-        mageNote: "Shadow Bolt & Voidwalker; Sheep/kite 1 at a time (~35 kills/hr).",
+        loot: `<span class="loot-rare">📜 Formula: Enchant Bracer - Greater Intellect (47g)</span><span class="loot-mat">🧶 Mageweave, Wildvine, Troll Sweat</span>`,
+        spawns: "9–10 spawns • ~15 min respawn",
+        mageNote: "Shadow Bolt & Shrink; Sheep/kite 1 at a time (~35 kills/hr).",
         contest: "Moderate", contestClass: "contest-mod", contestScore: 2,
-        fp: "Revantusk Village (~4 min ride)",
-        inn: "Revantusk Village (~4 min ride)",
-        vendor: "Revantusk Village — Horde Inn, Vendor & Repair; Aerie Peak for Alliance.",
+        fp: "Revantusk Village (~20 map units)",
+        inn: "Revantusk Village (Horde)",
+        vendor: "Revantusk Village — Horde Inn, Vendor & Repair; Aerie Peak is the Alliance hub.",
         x: 65, y: 71, rx: 8, ry: 8, fpX: 82, fpY: 82, fpName: "Revantusk"
       },
       {
@@ -911,12 +911,12 @@
         vendor: "Light's Hope Chapel — Neutral Vendor & Repair.",
         x: 35, y: 40, rx: 10, ry: 9, fpX: 81, fpY: 59, fpName: "Light's Hope"
       },
-        {
+  {
         id: "scarlet-spellbinder",
         rating: 6.9,
         type: "Single Target",
         zone: "Western Plaguelands",
-        spot: "Hearthglen",
+        spot: "Hearthglen — Scarlet Spellbinder route",
         mobs: "Scarlet Spellbinders",
         levelMin: 57, levelMax: 58,
         skinning: false,
@@ -925,21 +925,21 @@
         formulaDropRate: 0.0019,
         formulaValue: 412,
         jackpot: "Very High",
-        loot: `<span class="loot-rare">📜 Formula: Enchant Weapon - Crusader (412g)</span><span class="loot-mat">🧶 Runecloth, Raw Silver</span>`,
-        spawns: "~9 spawns • ~5–7 min",
-        mageNote: "Counterspell & LoS casts; pull 1 at a time (~35 kills/hr).",
+        loot: `<span class="loot-rare">📜 Formula: Enchant Weapon - Crusader (412g)</span><span class="loot-mat">🧶 Runecloth, Vendor Trash</span>`,
+        spawns: "~9 sparse spawns • ~5–7 min",
+        mageNote: "Counterspell/LoS casts; pull 1 at a time (~35 kills/hr).",
         contest: "High", contestClass: "contest-high", contestScore: 3.5,
         fp: "Chillwind Camp (~5 min ride)",
         inn: "No Inn in WPL",
         vendor: "Chillwind Camp or Light's Hope Chapel — Vendor & Repair.",
         x: 54.3, y: 35.5, rx: 8, ry: 8, fpX: 43, fpY: 85, fpName: "Chillwind Camp"
       },
-       {
+      {
         id: "deadwind-warlock",
         rating: 6.8,
         type: "Single Target",
         zone: "Deadwind Pass",
-        spot: "SE Ogre Camp",
+        spot: "Southeast Deadwind Ogre camp",
         mobs: "Deadwind Warlocks",
         levelMin: 57, levelMax: 58,
         skinning: false,
@@ -949,15 +949,95 @@
         formulaValue: 119,
         jackpot: "Very High",
         loot: `<span class="loot-rare">📜 Formula: Enchant Bracer - Superior Strength (119g)</span><span class="loot-mat">🧶 Runecloth, Major Mana Pots</span>`,
-        spawns: "~5 spawns • ~10 min",
+        spawns: "~5 spawns • ~10 min respawn",
         mageNote: "Counterspell Shadow Bolt/Immolate; kite 1 at a time (~25 kills/hr).",
         contest: "Moderate", contestClass: "contest-mod", contestScore: 2,
         fp: "Darkshire / Stonard (long ride)",
-        inn: "No Inn in Deadwind Pass",
+        inn: "No local Inn (Portal: Blasted Lands)",
         vendor: "Darkshire (Alliance) or Stonard (Horde) — Vendor & Repair.",
         x: 62.8, y: 75.6, rx: 7, ry: 7, fpX: 65, fpY: 24, fpName: "Darkshire / Stonard"
       },
 
+      {
+        id: "blasted-lands-beasts",
+        rating: 8.0,
+        type: "Single Target",
+        zone: "Blasted Lands",
+        spot: "Beasts (all except Felhounds)",
+        mobs: "Blasted Boars, Basilisks, Vultures, Scorpok, Snickerfang",
+        levelMin: 46, levelMax: 55,
+        skinning: true,
+        steadyGold: 68,
+        jackpot: "Moderate",
+        loot: `<span class="loot-mat">Raid buff turn-ins: Basilisk Brain · Vulture Gizzard · Scorpok Pincer · Snickerfang Jowl · Blasted Boar Lung</span><span class="loot-mat">Meat · scales · feathers</span>`,
+        spawns: "Claim one spawn cluster; compete across multiple layers",
+        mageNote: "~40–75g/hr; tested ~68–70g/hr uncontested. Very consistent demand around raid times (~5 PM+ server), but heavily farmed across layers.",
+        contest: "High", contestClass: "contest-high", contestScore: 3,
+        fp: "Nethergarde Keep",
+        inn: "No Inn (Mage Portal to Blasted Lands)",
+        vendor: "Nethergarde Keep — Vendor & Repair.",
+        x: 48, y: 48, rx: 12, ry: 12, fpX: 65, fpY: 24, fpName: "Nethergarde"
+      },
+      {
+        id: "felwood-warpwood-cave",
+        rating: 8.0,
+        type: "Single Target",
+        zone: "Felwood",
+        spot: "Northern Cave — Warpwood Saplings / Moss Flayers / Shredders",
+        mobs: "Warpwood Saplings, Moss Flayers, Warpwood Shredders",
+        levelMin: 52, levelMax: 55,
+        skinning: false,
+        steadyGold: 60,
+        jackpot: "Moderate",
+        loot: `<span class="loot-mat">Living Essence (~7/hr tested) · Vendor loot · Herbs / ore (70g/hr with Mining)</span>`,
+        spawns: "Northern cave circuit",
+        mageNote: "~50–70g/hr (up to ~70g/hr with Mining). Easier and higher drop rate than Mount Hyjal's Tainted Grovewalkers.",
+        contest: "Moderate", contestClass: "contest-mod", contestScore: 2,
+        fp: "Talonbranch Glade",
+        inn: "No Inn in Felwood",
+        vendor: "Talonbranch Glade — Vendor & Repair.",
+        x: 60, y: 12, rx: 8, ry: 8, fpX: 62, fpY: 24, fpName: "Talonbranch"
+      },
+      {
+        id: "felwood-toxic-horrors",
+        rating: 7.8,
+        type: "Single Target",
+        zone: "Felwood",
+        spot: "Irontree Woods (Toxic Horrors)",
+        mobs: "Toxic Horrors",
+        levelMin: 53, levelMax: 54,
+        skinning: false,
+        steadyGold: 50,
+        jackpot: "High",
+        loot: `<span class="loot-rare">Essence of Water (18% drop rate)</span>`,
+        spawns: "Irontree Woods loop",
+        mageNote: "50+g/hr, up to 100g+/hr uncontested. Extremely contested / PvP hotspot at peak hours; best late at night. Shadow-nerf reports exist.",
+        contest: "Very High", contestClass: "contest-high", contestScore: 4,
+        fp: "Talonbranch Glade",
+        inn: "No Inn in Felwood",
+        vendor: "Talonbranch Glade — Vendor & Repair.",
+        x: 54, y: 18, rx: 8, ry: 8, fpX: 62, fpY: 24, fpName: "Talonbranch"
+      },
+      {
+        id: "felwood-entropic-beasts",
+        rating: 7.6,
+        type: "Single Target",
+        zone: "Felwood",
+        spot: "Entropic Beasts & Entropic Horrors",
+        mobs: "Entropic Beasts, Entropic Horrors",
+        levelMin: 52, levelMax: 54,
+        skinning: false,
+        steadyGold: 40,
+        jackpot: "Moderate",
+        loot: `<span class="loot-mat">Elemental Fire (18%) · Heart of Fire (18%) · Essence of Fire (6%)</span>`,
+        spawns: "Felwood fire-elemental circuit",
+        mageNote: "~30–50g/hr; very low competition and a chill single-target farm.",
+        contest: "Low", contestClass: "contest-low", contestScore: 1,
+        fp: "Talonbranch Glade",
+        inn: "No Inn in Felwood",
+        vendor: "Talonbranch Glade — Vendor & Repair.",
+        x: 38, y: 58, rx: 8, ry: 8, fpX: 62, fpY: 24, fpName: "Talonbranch"
+      },
       {
         id: "noxious-glade",
         rating: 7.9,
@@ -1018,34 +1098,27 @@
       renderTable();
     }
 
-    // Solo difficulty is a quick-read estimate for Single Target routes: level is the baseline,
-    // then caster/heal/CC or other high-risk mechanics raise the rating by one band (capped at Hard).
- // Solo difficulty for all farm types (Single Target, AoE, and Elites).
+    // Quick-read solo estimate across every open-world farm type.
     function getSoloDifficulty(farm) {
-      const maxLevel = farm.levelMax;
-      const mechanics = /caster|cast|heal|silence|fear|hex|immune|flee|lightning|mana burn|spell|shadow bolt|immolate|counterspell/i.test(farm.mageNote);
-      let band = 0;
-
+      const maxLevel = Number(farm.levelMax);
+      let band;
+      let basis;
       if (farm.type === "Elites") {
-        // Level 55+ elites (Tainted Scar, Tyr's Hand, Mazthoril, Darkwhisper) are Hard solo;
-        // lower-level elites (47–48 Vilebranch Shadowcasters) are Medium.
         band = maxLevel >= 55 ? 2 : 1;
+        basis = maxLevel >= 55 ? "Elite level 55+" : "Lower-level elites";
       } else if (farm.type === "AoE") {
-        // Low-level AoE (e.g. 43–46 Lost Rigger Cove) is Easy at 60; 55–57 AoE (Gahrron's) is Medium.
         band = maxLevel <= 48 ? 0 : maxLevel <= 57 ? 1 : 2;
+        basis = maxLevel <= 48 ? "AoE mobs level ≤48" : maxLevel <= 57 ? "AoE mobs level 49–57" : "AoE mobs level 58+";
       } else {
-        // Single Target baseline by level, +1 band if dangerous caster/CC/immune mechanics are noted.
         band = maxLevel <= 54 ? 0 : maxLevel <= 57 ? 1 : 2;
-        if (mechanics) band = Math.min(2, band + 1);
+        basis = maxLevel <= 54 ? "Mob level ≤54" : maxLevel <= 57 ? "Mob level 55–57" : "Mob level 58+";
       }
-
-      const levels = ["Easy", "Medium", "Hard"];
+      const mechanics = /caster|cast|heal|silence|fear|hex|immune|flee|lightning|mana burn|spell|shadow bolt|immolate|counterspell/i.test(farm.mageNote || "");
+      if (farm.type === "Single Target" && mechanics) band = Math.min(2, band + 1);
+      const labels = ["Easy", "Medium", "Hard"];
       const classes = ["easy", "medium", "hard"];
-      const reason = farm.type === "Elites"
-        ? `Elite mobs (lvl ${farm.levelMin}–${maxLevel})`
-        : `${maxLevel <= 54 ? "Mob level ≤54" : maxLevel <= 57 ? "Mob level 55–57" : "Mob level 58+"}${mechanics && farm.type === "Single Target" ? "; mechanics noted" : ""}`;
-
-      return { label: levels[band], className: classes[band], reason };
+      const reason = `${basis}${farm.type === "Single Target" && mechanics ? "; dangerous caster/CC mechanic raises one band (capped at Hard)" : farm.type === "Single Target" ? "; no listed mechanic modifier" : ""}`;
+      return { label: labels[band], className: classes[band], reason };
     }
 
     function renderTable() {
@@ -1104,7 +1177,7 @@
             <td>${f.mobs}</td>
             <td>
               <div style="white-space:nowrap;">${f.levelMin === f.levelMax ? f.levelMin : `${f.levelMin}–${f.levelMax}`}</div>
-              ${difficulty ? `<span class="solo-difficulty ${difficulty.className}" title="${difficulty.reason}" aria-label="Single Target difficulty: ${difficulty.label}. ${difficulty.reason}">${difficulty.label}</span>` : ""}
+              ${difficulty ? `<span class="solo-difficulty ${difficulty.className}" title="${difficulty.reason}" aria-label="${f.type} solo difficulty: ${difficulty.label}. ${difficulty.reason}">${difficulty.label}</span>` : ""}
             </td>
             <td><div class="loot-list">${f.loot}</div></td>
             <td>
@@ -1171,7 +1244,9 @@
       { name:"Shaper's Terrace", zone:"Un'Goro Crater", icon:"🦖", target:"Raptors & Trash", level:"Lvl 58–60", gold:"100g–200g/hr", goldNote:"Skinning can drive the upper end", loot:"🧵 Rugged Leather · 💎 Guardian Stones (~7g ea) · 💰 Vendor trash · 🟣 BoEs", difficulty:"Moderate–High", diffClass:"diff-mod", rating:8.8, caution:"Crystal-ledge pathing; avoid frost-immune water elementals and ranged casters.", guides:[{creator:"Trold manden", title:"118 Mobs 0 Ethics – Shaper's Terrace", views:"34K views"}] },
       { name:"Krol'dok Stronghold", zone:"Feralas", icon:"👹", target:"Ogre Mega-Pull · 50–90+ mobs", level:"Lvl 40–42", gold:"50g–100g/hr", goldNote:"~80g+ average · 8g+ raw gold per pull", loot:"💰 Raw gold · 🧶 Mageweave / Silk · 🟢 Greens & BoEs", difficulty:"Moderate", diffClass:"diff-mod", rating:8.6, caution:"Kill root patrols first, then use ledge juggling to control the pull.", guides:[{creator:"mflipx", title:"Krol'dok 88+ Mob Mage Gold Farm Guide 80+ GPH - Easiest Method (With Audio)", views:"31K views"}] },
       { name:"Sunken Temple", zone:"Swamp of Sorrows", icon:"🐉", target:"Dragonkin Pack", level:"Lvl 52+", gold:"40g–80g/hr", goldNote:"70g–80g+ with Skinning", loot:"🧵 Thick / Rugged Leather · 🐲 Scales · 🪙 Raw silver · 🟣 BoEs", difficulty:"Moderate", diffClass:"diff-mod", rating:8.2, caution:"Activate Shade of Eranikus; pull dragons to the ledge. Skinning boosts the return.", guides:[{creator:"flowgon", title:"Mage Solo Sunken Temple | No Enchant | WoW Forever", views:"12K views"}] },
-      { name:"Maraudon", zone:"Desolace", icon:"💠", target:"Boss run · Princess, Rotgrip, Gizlock, Landslide", level:"Scepter route", gold:"45g–55g/hr", goldNote:"~9g per run · five-run hourly lockout", loot:"🔵 BoP boss blues (vendor) · 🟣 Blade of Eternal Darkness chase", difficulty:"Easy", diffClass:"diff-easy", rating:8.0, caution:"Scepter of Celebras enables the route; the five-instance-per-hour lockout sets the pace.", guides:[{creator:"Arlaeus", title:"WoW Classic - How to Solo Princess in Mara with any Talent Build as a Mage!!", views:"258K views"},{creator:"mflipx", title:"Maraudon Mage Gold Farm Sub 12 Min Wow Forever 50gph", views:"10K views"}] },
+      { name:"Maraudon", zone:"Desolace", icon:"💠", target:"Scepter route · Goblin → Landslide → Princess → Rotgrip", level:"Scepter route", gold:"Consistent raw gold / vendor loot", goldNote:"Five-run hourly lockout · no professions needed", loot:"🔵 Boss drops and vendor loot · 🪙 raw gold", difficulty:"Moderate", diffClass:"diff-mod", rating:8.0, caution:"Scepter of Celebras enables the route; run Goblin → Landslide → Princess → Rotgrip. No professions are needed.", guides:[{creator:"Arlaeus", title:"WoW Classic - How to Solo Princess in Mara with any Talent Build as a Mage!!", views:"258K views"},{creator:"mflipx", title:"Maraudon Mage Gold Farm Sub 12 Min Wow Forever 50gph", views:"10K views"}] },
+      { name:"Zul'Farrak Bosses", zone:"Tanaris", icon:"🏺", target:"Antu'sul · Witch Doctor Zum'rah · Gahz'rilla", level:"Mid-tier solo", gold:"Variable · boss / vendor loot", goldNote:"5 runs in ~30–40 min", loot:"Boss loot · Enchanting materials", difficulty:"Moderate", diffClass:"diff-mod", rating:7.8, caution:"Skip the nerfed graveyard / pyramid route; this is a mid-tier solo and Enchanting farm.", guides:[{creator:"Itsfred_ttv", title:"Make 60-80+ Gold/Hr Paladin Farm in WoW Forever", url:"https://www.youtube.com/watch?v=dc-8rzxN5eQ"}] },
+      { name:"Alcaz Island Dungeon", zone:"Dustwallow Marsh", icon:"🏝️", target:"Dungeon mobs · BoE drops", level:"Strong gear / self-sustain", gold:"~50g/hr baseline", goldNote:"Can spike to 100g+/hr on lucky high-level BoEs", loot:"Vendor loot · high-level BoE drops", difficulty:"Hard", diffClass:"diff-hard", rating:7.5, caution:"Requires strong gear and self-sustain; upper-end returns depend on lucky high-level BoE drops.", guides:[{creator:"rowdog", title:"Alcaz Prison Solo Prot Paladin", url:"https://www.youtube.com/watch?v=piLoJnPfwb4"}] },
       { name:"The Stockade", zone:"Stormwind", icon:"🧺", target:"Humanoids · No Boosting", level:"Lvl 22–26", gold:"15g–30g/hr", goldNote:"Compact city-side reset loop", loot:"🧶 Wool / Silk / Linen · 🪙 Grays · 🟢 Low-level BoEs (Feet of the Lynx)", difficulty:"Very Easy", diffClass:"diff-easy", rating:8.5, caution:"Practically zero travel to vendor or mailbox; a convenient low-level cloth route.", guides:[{creator:"Arlaeus", title:"WoW Classic - 25+ Mage STOCKADES Solo Farm!? Powerleveling / Gold Farming", views:"68K views"}] },
       { name:"Hyjal Summit", zone:"Mount Hyjal", icon:"🔥", target:"Raid trash solo · Lvl 60+ elites", level:"Raid-level gear", gold:"High / variable GPH", goldNote:"BoE jackpots; not a steady-gold benchmark", loot:"🟣 BoE epics · ⚗ Raid materials · 💰 Raw gold", difficulty:"Very High", diffClass:"diff-hard", rating:6.8, caution:"Requires raid-level gear and consumables. This route surfaced after the Dec 9 raid launch; expect high risk and variable results.", guides:[{creator:"Mushy", title:"Hyjal Summit SOLO gold trash farm | WoW Forever", views:"10K views"}] },
       { name:"Dire Maul East (Lashers)", zone:"Feralas", icon:"🌿", target:"Whip Lashers & Dusty Tomes", level:"Lvl 54+", gold:"50g–100g+/hr", goldNote:"5-run/hr cap · Class books & herbs drive upper end", loot:"Class books: Nostro's (~290g), Harnessing Shadows (~75g), Emerald Dream (~60g), Holy Bologna (~53g), Codex of Defense (~50g), Frost Shock (~10g), Greatest Race (~8g), Garona (~6g), The Light (~4g), Cookbook (~2g) · Herbs & Vendor trash · Lvl 50–55 BoEs", difficulty:"Moderate", diffClass:"diff-mod", rating:8.1, caution:"Five-run-per-hour cap; class-book drops and herbs drive the upper-end returns.", guides:[{creator:"Tedj", title:"IMPROVED Lasher Farm 100 gold in 25 min - DM East - Classic WoW", views:"97K views"},{creator:"SamuelssonYT", title:"Mage Gold Guide Solo DM East Lashers + Satyrs", views:"50K views"}] },
@@ -1196,7 +1271,7 @@
           <div class="instance-rating"><span class="rating-num">${f.rating.toFixed(1)}</span><div class="bar-bg" aria-label="Farm rating ${f.rating} out of 10"><div class="bar-fill" style="width:${f.rating * 10}%;background:${f.rating >= 8.5 ? '#4caf50' : f.rating >= 7.8 ? '#56ccf2' : '#e6a23c'}"></div></div><span class="rating-caption">/10 route rating</span></div>
           <div class="card-detail card-loot"><span class="detail-label">Loot:</span> ${f.loot}</div>
           <div class="card-detail card-caution"><strong>Route note:</strong> ${f.caution}</div>
-          <div class="card-guides"><span class="card-guides-label">Video guides</span>${f.guides.map(g => { const query = encodeURIComponent(`${g.creator} ${g.title}`); return `<a class="card-guide-link" href="https://www.youtube.com/results?search_query=${query}" target="_blank" rel="noopener noreferrer">${g.creator} — “${g.title}” <span class="card-guide-views">(${g.views})</span></a>`; }).join("")}</div>
+          <div class="card-guides"><span class="card-guides-label">Video guides</span>${f.guides.map(g => { const query = encodeURIComponent(`${g.creator} ${g.title}`); const href = g.url || `https://www.youtube.com/results?search_query=${query}`; return `<a class="card-guide-link" href="${href}" target="_blank" rel="noopener noreferrer">${g.creator} — “${g.title}” ${g.views ? `<span class="card-guide-views">(${g.views})</span>` : ""}</a>`; }).join("")}</div>
         </article>`).join("");
     }
 

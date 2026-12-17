@@ -9,8 +9,45 @@ const config={"items":{"871":"Flurry Axe","1520":"Troll Sweat","2589":"Linen Clo
 // Always read/write the snapshot in the repository root, regardless of this script's location.
 const previousPath=resolve(process.cwd(),'prices.json');
 let previous={}; try { previous=JSON.parse(await readFile(previousPath,'utf8')).items||{}; } catch {}
-const get=async url=>{let last;for(let n=0;n<4;n++){try{const r=await fetch(url,{headers:{'User-Agent':'wow-forever-farm-price-sync/1.0'}});if(r.ok)return r.json();last=new Error(`${r.status} ${url}`);if(r.status!==429&&r.status<500)throw last;}catch(e){last=e;if(!String(e).includes('429')&&!String(e).includes('500')&&!String(e).includes('502')&&!String(e).includes('503')&&!String(e).includes('504'))throw e;}if(n<3)await new Promise(r=>setTimeout(r,2000*(n+1)));}throw last};
-const [market,index]=await Promise.all([get(BASE+'markets/'+marketId),get(BASE+'items')]);
+const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+const get=async url=>{
+ let last;
+ for(let attempt=1;attempt<=6;attempt++){
+  try{
+   const r=await fetch(url,{headers:{'User-Agent':'wow-forever-farm-price-sync/1.0','Accept':'application/json'}});
+   if(r.ok){
+    try{return await r.json()}catch(e){throw new Error(`Invalid JSON from ${url}: ${e.message}`)}
+   }
+   const body=await r.text();
+   last=new Error(`HTTP ${r.status} ${url}${body?`: ${body.slice(0,300)}`:''}`);
+   if(r.status!==429&&r.status<500)throw last;
+   if(attempt===6)break;
+   // Respect standard Retry-After and wow.gg's retry_after JSON field; never retry earlier than requested.
+   let waitMs=0;
+   const retryAfter=r.headers.get('retry-after');
+   if(retryAfter){
+    const seconds=Number(retryAfter);
+    waitMs=Number.isFinite(seconds)?seconds*1000:Math.max(0,Date.parse(retryAfter)-Date.now());
+   }
+   try{const payload=JSON.parse(body);if(Number.isFinite(Number(payload.retry_after)))waitMs=Math.max(waitMs,Number(payload.retry_after)*1000)}catch{}
+   waitMs=Math.max(waitMs,Math.min(30000,2000*2**(attempt-1)));
+   console.warn(`Request failed (${last.message}); retry ${attempt+1}/6 after ${Math.ceil(waitMs/1000)}s`);
+   await sleep(waitMs);
+  }catch(e){
+   if(last===e)throw e;
+   last=e;
+   if(attempt===6)break;
+   const waitMs=Math.min(30000,2000*2**(attempt-1));
+   console.warn(`Request error (${e.message}); retry ${attempt+1}/6 after ${Math.ceil(waitMs/1000)}s`);
+   await sleep(waitMs);
+  }
+ }
+ throw last;
+};
+const market=await get(BASE+'markets/'+marketId);
+const index=await get(BASE+'items');
+if(!Array.isArray(index?.rows))throw new Error('Invalid item-index response: expected rows array');
+if(!Array.isArray(market?.rows)||!Array.isArray(market?.columns))throw new Error('Invalid market response: expected rows and columns arrays');
 const byName=new Map(index.rows.map(r=>[String(r[1]).toLowerCase(),Number(r[0])])), rows=new Map(market.rows.map(r=>[Number(r[0]),Object.fromEntries(market.columns.map((c,i)=>[c,r[i]]))]));
 const items={};
 for(const [idstr,name] of Object.entries(config.items)){

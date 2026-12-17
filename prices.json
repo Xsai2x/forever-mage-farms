@@ -21,7 +21,13 @@
       "medianGold": 445.49,
       "baseline7dGold": 415.09,
       "median30dGold": 300.99,
-      "pricingNote": "min buyout"
+      "pricingNote": "min buyout",
+      "history": [
+        {
+          "t": "2026-12-17",
+          "p": 433.9
+        }
+      ]
     },
     "1520": {
       "id": 1520,
@@ -32,7 +38,13 @@
       "medianGold": 0.01,
       "baseline7dGold": 0.01,
       "median30dGold": 0.01,
-      "pricingNote": "min buyout"
+      "pricingNote": "min buyout",
+      "history": [
+        {
+          "t": "2026-12-17",
+          "p": 0.01
+        }
+      ]
     },
     "2589": {
       "id": 2589,
@@ -43,7 +55,8 @@
       "medianGold": 0,
       "baseline7dGold": 0,
       "median30dGold": 0,
-      "pricingNote": "min buyout"
+      "pricingNote": "min buyout",
+      "history": []
     },
     "2592": {
       "id": 2592,
@@ -54,7 +67,13 @@
       "medianGold": 0.01,
       "baseline7dGold": 0.01,
       "median30dGold": 0.01,
-      "pricingNote": "min buyout"
+      "pricingNote": "min buyout",
+      "history": [
+        {
+          "t": "2026-12-17",
+          "p": 0.01
+        }
+      ]
     },
     "4304": {
       "id": 4304,
@@ -65,7 +84,13 @@
       "medianGold": 0.06,
       "baseline7dGold": 0.06,
       "median30dGold": 0.07,
-      "pricingNote": "min buyout"
+      "pricingNote": "min buyout",
+      "history": [
+        {
+          "t": "2026-12-17",
+          "p": 0.05
+        }
+      ]
     },
     "4306": {
       "id": 4306,
@@ -76,7 +101,13 @@
       "medianGold": 0.02,
       "baseline7dGold": 0.02,
       "median30dGold": 0.02,
-      "pricingNote": "min buyout"
+      "pricingNote": "min buyout",
+      "history": [
+        {
+          "t": "2026-12-17",
+          "p": 0.02
+        }
+      ]
     },
     "4338": {
       "id": 4338,
@@ -87,7 +118,13 @@
       "medianGold": 0.05,
       "baseline7dGold": 0.06,
       "median30dGold": 0.06,
-      "pricingNote": "min buyout"
+      "pricingNote": "min buyout",
+      "history": [
+        {
+          "t": "2026-12-17",
+          "p": 0.05
+        }
+      ]
     },
     "7067": {
       "id": 7067,
@@ -98,7 +135,13 @@
       "medianGold": 0.9,
       "baseline7dGold": 0.73,
       "median30dGold": 0.48,
-      "pricingNote": "min buyout"
+      "pricingNote": "min buyout",
+      "history": [
+        {
+          "t": "2026-12-17",
+          "p": 0.83
+        }
+      ]
     },
     "7068": {
       "id": 7068,
@@ -109,7 +152,13 @@
       "medianGold": 0.29,
       "baseline7dGold": 0.39,
       "median30dGold": 0.56,
-      "pricingNote": "min buyout"
+      "pricingNote": "min buyout",
+      "history": [
+        {
+          "t": "2026-12-17",
+          "p": 0.25
+        }
+      ]
     },
     "7069": {
       "id": 7069,
@@ -120,7 +169,13 @@
       "medianGold": 1.52,
       "baseline7dGold": 1.09,
       "median30dGold": 0.81,
-      "pricingNote": "min buyout"
+      "pricingNote": "min buyout",
+      "history": [
+        {
+          "t": "2026-12-17",
+          "p": 1.5
+        }
+      ]
     },
     "7076": {
       "id": 7076,
@@ -131,7 +186,13 @@
       "medianGold": 1.4,
       "baseline7dGold": 1.84,
       "median30dGold": 3.58,
-      "pricingNote": "min buyout"
+      "pricingNote": "min buyout",
+      "history": [
+        {
+          "t": "2026-12-17",
+          "p": 1.39
+        }
+      ]
     },
     "7077": {
       "id": 7077,
@@ -142,7 +203,13 @@
       "medianGold": 0.83,
       "baseline7dGold": 0.85,
       "median30dGold": 0.93,
-      "pricingNote": "min buyout"
+      "pricingNote": "min buyout",
+      "history": [
+        {
+          "t": "2026-12-17",
+          "p": 0.78
+        }
+      ]
     },
     "7078": {
       "id": 7078,
@@ -153,7 +220,13 @@
       "medianGold": 0.4,
       "baseline7dGold": 0.48,
       "median30dGold": 0.99,
-      "pricingNote": "min buyout"
+      "pricingNote": "min buyout",
+      "history": [
+        {
+          "t": "2026-12-17",
+          "p": 0.35
+        }
+      ]
     },
     "7080": {
       "id": 7080,
@@ -164,7 +237,13 @@
       "medianGold": 3.9,
       "baseline7dGold": 3.99,
       "median30dGold": 5.12,
-      "pricingNote": "min buyout"
+      "pricingNote": "min buyout",
+      "history": [
+        {
+          "t": "2026-12-17",
+          "p": 3.45
+        }
+      ]
     },
     "7081": {
       "id": 7081,
@@ -175,7 +254,13 @@
       "medianGold": 0.19,
       "baseline7dGold": 0.19,
       "median30dGold": 0.17,
-      "pricingNote": "min buyout"
+      "pricingNote": "min buyout",
+      "history": [
+        {
+          "t": "2026-12-17",
+          "p": 0.19
+        }
+      ]
     },
     "7912": {
       "id": 7912,
@@ -186,7 +271,13 @@
       "medianGold": 0.02,
       "baseline7dGold": 0.02,
       "median30dGold": 0.02,
-      "pricingNote": "min buyout"
+      "pricingNote": "min buyout",
+      "history": [
+        {
+          "t": "2026-12-17",
+          "p": 0.02
+        }
+      ]
     },
     "7971": {
       "id": 7971,
@@ -197,7 +288,13 @@
       "medianGold": 0.12,
       "baseline7dGold": 0.14,
       "median30dGold": 0.14,
-      "pricingNote": "min buyout"
+      "pricingNote": "min buyout",
+      "history": [
+        {
+          "t": "2026-12-17",
+          "p": 0.11
+        }
+      ]
     },
     "7973": {
       "id": 7973,
@@ -208,7 +305,8 @@
       "medianGold": null,
       "baseline7dGold": null,
       "median30dGold": null,
-      "pricingNote": "Not present in the source item index; prior price values retained"
+      "pricingNote": "Not present in the source item index; prior price values retained",
+      "history": []
     },
     "8150": {
       "id": 8150,
@@ -219,7 +317,13 @@
       "medianGold": 0.08,
       "baseline7dGold": 0.05,
       "median30dGold": 0.05,
-      "pricingNote": "min buyout"
+      "pricingNote": "min buyout",
+      "history": [
+        {
+          "t": "2026-12-17",
+          "p": 0.05
+        }
+      ]
     },
     "8153": {
       "id": 8153,
@@ -230,7 +334,13 @@
       "medianGold": 0.02,
       "baseline7dGold": 0.01,
       "median30dGold": 0.01,
-      "pricingNote": "min buyout"
+      "pricingNote": "min buyout",
+      "history": [
+        {
+          "t": "2026-12-17",
+          "p": 0.01
+        }
+      ]
     },
     "8167": {
       "id": 8167,
@@ -241,7 +351,13 @@
       "medianGold": 0.06,
       "baseline7dGold": 0.07,
       "median30dGold": 0.07,
-      "pricingNote": "min buyout"
+      "pricingNote": "min buyout",
+      "history": [
+        {
+          "t": "2026-12-17",
+          "p": 0.05
+        }
+      ]
     },
     "8170": {
       "id": 8170,
@@ -252,7 +368,13 @@
       "medianGold": 0.12,
       "baseline7dGold": 0.14,
       "median30dGold": 0.17,
-      "pricingNote": "min buyout"
+      "pricingNote": "min buyout",
+      "history": [
+        {
+          "t": "2026-12-17",
+          "p": 0.11
+        }
+      ]
     },
     "12717": {
       "id": 12717,
@@ -263,7 +385,13 @@
       "medianGold": 193,
       "baseline7dGold": 212.26,
       "median30dGold": 355,
-      "pricingNote": "min buyout"
+      "pricingNote": "min buyout",
+      "history": [
+        {
+          "t": "2026-12-17",
+          "p": 184
+        }
+      ]
     },
     "12803": {
       "id": 12803,
@@ -274,7 +402,13 @@
       "medianGold": 5.69,
       "baseline7dGold": 5.8,
       "median30dGold": 2.05,
-      "pricingNote": "min buyout"
+      "pricingNote": "min buyout",
+      "history": [
+        {
+          "t": "2026-12-17",
+          "p": 5.25
+        }
+      ]
     },
     "12804": {
       "id": 12804,
@@ -285,7 +419,13 @@
       "medianGold": 0.65,
       "baseline7dGold": 0.42,
       "median30dGold": 0.97,
-      "pricingNote": "min buyout"
+      "pricingNote": "min buyout",
+      "history": [
+        {
+          "t": "2026-12-17",
+          "p": 0.5
+        }
+      ]
     },
     "12809": {
       "id": 12809,
@@ -296,7 +436,13 @@
       "medianGold": 4.51,
       "baseline7dGold": 6.86,
       "median30dGold": 3.17,
-      "pricingNote": "min buyout"
+      "pricingNote": "min buyout",
+      "history": [
+        {
+          "t": "2026-12-17",
+          "p": 4.26
+        }
+      ]
     },
     "12820": {
       "id": 12820,
@@ -307,7 +453,13 @@
       "medianGold": 1.3,
       "baseline7dGold": 1,
       "median30dGold": 0.6,
-      "pricingNote": "min buyout"
+      "pricingNote": "min buyout",
+      "history": [
+        {
+          "t": "2026-12-17",
+          "p": 0.8
+        }
+      ]
     },
     "13444": {
       "id": 13444,
@@ -318,7 +470,13 @@
       "medianGold": 1.71,
       "baseline7dGold": 1.9,
       "median30dGold": 1.19,
-      "pricingNote": "min buyout"
+      "pricingNote": "min buyout",
+      "history": [
+        {
+          "t": "2026-12-17",
+          "p": 1.69
+        }
+      ]
     },
     "13499": {
       "id": 13499,
@@ -329,7 +487,13 @@
       "medianGold": 6.5,
       "baseline7dGold": 6,
       "median30dGold": 10.98,
-      "pricingNote": "min buyout"
+      "pricingNote": "min buyout",
+      "history": [
+        {
+          "t": "2026-12-17",
+          "p": 5.5
+        }
+      ]
     },
     "13926": {
       "id": 13926,
@@ -340,7 +504,13 @@
       "medianGold": 1.69,
       "baseline7dGold": 1.43,
       "median30dGold": 1.4,
-      "pricingNote": "min buyout"
+      "pricingNote": "min buyout",
+      "history": [
+        {
+          "t": "2026-12-17",
+          "p": 1.09
+        }
+      ]
     },
     "14047": {
       "id": 14047,
@@ -351,7 +521,13 @@
       "medianGold": 0.05,
       "baseline7dGold": 0.05,
       "median30dGold": 0.05,
-      "pricingNote": "min buyout"
+      "pricingNote": "min buyout",
+      "history": [
+        {
+          "t": "2026-12-17",
+          "p": 0.05
+        }
+      ]
     },
     "14227": {
       "id": 14227,
@@ -362,7 +538,13 @@
       "medianGold": 0.92,
       "baseline7dGold": 0.82,
       "median30dGold": 0.9,
-      "pricingNote": "min buyout"
+      "pricingNote": "min buyout",
+      "history": [
+        {
+          "t": "2026-12-17",
+          "p": 0.92
+        }
+      ]
     },
     "14256": {
       "id": 14256,
@@ -373,7 +555,13 @@
       "medianGold": 0.63,
       "baseline7dGold": 0.64,
       "median30dGold": 0.67,
-      "pricingNote": "min buyout"
+      "pricingNote": "min buyout",
+      "history": [
+        {
+          "t": "2026-12-17",
+          "p": 0.59
+        }
+      ]
     },
     "14551": {
       "id": 14551,
@@ -384,7 +572,13 @@
       "medianGold": 14.99,
       "baseline7dGold": 13.9,
       "median30dGold": 15.98,
-      "pricingNote": "min buyout"
+      "pricingNote": "min buyout",
+      "history": [
+        {
+          "t": "2026-12-17",
+          "p": 13.55
+        }
+      ]
     },
     "14554": {
       "id": 14554,
@@ -395,7 +589,13 @@
       "medianGold": 179,
       "baseline7dGold": 149.98,
       "median30dGold": 179,
-      "pricingNote": "min buyout"
+      "pricingNote": "min buyout",
+      "history": [
+        {
+          "t": "2026-12-17",
+          "p": 179
+        }
+      ]
     },
     "14555": {
       "id": 14555,
@@ -406,7 +606,13 @@
       "medianGold": 500,
       "baseline7dGold": 550.4,
       "median30dGold": 650.82,
-      "pricingNote": "min buyout"
+      "pricingNote": "min buyout",
+      "history": [
+        {
+          "t": "2026-12-17",
+          "p": 489
+        }
+      ]
     },
     "14557": {
       "id": 14557,
@@ -417,7 +623,13 @@
       "medianGold": 635,
       "baseline7dGold": 746,
       "median30dGold": 699.99,
-      "pricingNote": "min buyout"
+      "pricingNote": "min buyout",
+      "history": [
+        {
+          "t": "2026-12-17",
+          "p": 634
+        }
+      ]
     },
     "15408": {
       "id": 15408,
@@ -428,7 +640,13 @@
       "medianGold": 0.18,
       "baseline7dGold": 0.17,
       "median30dGold": 0.19,
-      "pricingNote": "min buyout"
+      "pricingNote": "min buyout",
+      "history": [
+        {
+          "t": "2026-12-17",
+          "p": 0.17
+        }
+      ]
     },
     "15415": {
       "id": 15415,
@@ -439,7 +657,13 @@
       "medianGold": 0.09,
       "baseline7dGold": 0.07,
       "median30dGold": 0.08,
-      "pricingNote": "min buyout"
+      "pricingNote": "min buyout",
+      "history": [
+        {
+          "t": "2026-12-17",
+          "p": 0.07
+        }
+      ]
     },
     "15417": {
       "id": 15417,
@@ -450,7 +674,13 @@
       "medianGold": 1.01,
       "baseline7dGold": 1.07,
       "median30dGold": 0.68,
-      "pricingNote": "min buyout"
+      "pricingNote": "min buyout",
+      "history": [
+        {
+          "t": "2026-12-17",
+          "p": 0.95
+        }
+      ]
     },
     "16214": {
       "id": 16214,
@@ -461,7 +691,13 @@
       "medianGold": 39,
       "baseline7dGold": 45,
       "median30dGold": 43.56,
-      "pricingNote": "min buyout"
+      "pricingNote": "min buyout",
+      "history": [
+        {
+          "t": "2026-12-17",
+          "p": 36.99
+        }
+      ]
     },
     "16246": {
       "id": 16246,
@@ -472,7 +708,13 @@
       "medianGold": 130,
       "baseline7dGold": 125,
       "median30dGold": 100,
-      "pricingNote": "min buyout"
+      "pricingNote": "min buyout",
+      "history": [
+        {
+          "t": "2026-12-17",
+          "p": 120
+        }
+      ]
     },
     "16252": {
       "id": 16252,
@@ -483,7 +725,13 @@
       "medianGold": 420.97,
       "baseline7dGold": 417,
       "median30dGold": 371,
-      "pricingNote": "min buyout"
+      "pricingNote": "min buyout",
+      "history": [
+        {
+          "t": "2026-12-17",
+          "p": 420.97
+        }
+      ]
     },
     "18562": {
       "id": 18562,
@@ -494,7 +742,8 @@
       "medianGold": null,
       "baseline7dGold": null,
       "median30dGold": null,
-      "pricingNote": "Not present in the source item index; prior price values retained"
+      "pricingNote": "Not present in the source item index; prior price values retained",
+      "history": []
     },
     "19933": {
       "id": 19933,
@@ -505,7 +754,13 @@
       "medianGold": 0.16,
       "baseline7dGold": 0.24,
       "median30dGold": 0.18,
-      "pricingNote": "min buyout"
+      "pricingNote": "min buyout",
+      "history": [
+        {
+          "t": "2026-12-17",
+          "p": 0.13
+        }
+      ]
     },
     "22389": {
       "id": 22389,
@@ -516,7 +771,13 @@
       "medianGold": 89,
       "baseline7dGold": 90.5,
       "median30dGold": 109.38,
-      "pricingNote": "min buyout"
+      "pricingNote": "min buyout",
+      "history": [
+        {
+          "t": "2026-12-17",
+          "p": 85
+        }
+      ]
     },
     "22390": {
       "id": 22390,
@@ -527,7 +788,13 @@
       "medianGold": 29,
       "baseline7dGold": 42.99,
       "median30dGold": 55,
-      "pricingNote": "min buyout"
+      "pricingNote": "min buyout",
+      "history": [
+        {
+          "t": "2026-12-17",
+          "p": 23
+        }
+      ]
     },
     "248824": {
       "id": 248824,
@@ -538,7 +805,13 @@
       "medianGold": 2.04,
       "baseline7dGold": 3.31,
       "median30dGold": 3.29,
-      "pricingNote": "min buyout"
+      "pricingNote": "min buyout",
+      "history": [
+        {
+          "t": "2026-12-17",
+          "p": 1.8
+        }
+      ]
     },
     "284871": {
       "id": 284871,
@@ -549,7 +822,13 @@
       "medianGold": 7.06,
       "baseline7dGold": 9.21,
       "median30dGold": 10,
-      "pricingNote": "min buyout"
+      "pricingNote": "min buyout",
+      "history": [
+        {
+          "t": "2026-12-17",
+          "p": 4.85
+        }
+      ]
     }
   }
 }

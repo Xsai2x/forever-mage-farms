@@ -5,15 +5,18 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: update-prices
+  cancel-in-progress: false
 jobs:
   update-prices:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: 20
-      - run: if [ -f scripts/update-prices.mjs ]; then node scripts/update-prices.mjs; else node update-prices.mjs; fi
+          node-version: 24
+      - run: node scripts/update-prices.mjs
       - name: Commit refreshed market snapshot
         run: |
           if git diff --quiet -- prices.json; then echo "No price changes"; exit 0; fi
@@ -22,4 +25,3 @@ jobs:
           git add prices.json
           git commit -m "Update AH market prices"
           git push
-

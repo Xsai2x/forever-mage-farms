@@ -1,7 +1,7 @@
 name: Update WoW Forever AH prices
 on:
   schedule:
-    - cron: "0 6 * * *"
+    - cron: "17 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
@@ -13,7 +13,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: node scripts/update-prices.mjs
+      - run: if [ -f scripts/update-prices.mjs ]; then node scripts/update-prices.mjs; else node update-prices.mjs; fi
       - name: Commit refreshed market snapshot
         run: |
           if git diff --quiet -- prices.json; then echo "No price changes"; exit 0; fi
@@ -22,3 +22,4 @@ jobs:
           git add prices.json
           git commit -m "Update AH market prices"
           git push
+

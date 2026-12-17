@@ -6,8 +6,8 @@
     "ruleset": "normal",
     "faction": "alliance"
   },
-  "capturedAt": "2026-12-17T12:02:35Z",
-  "generatedAt": "2026-12-17T12:57:37.815Z",
+  "capturedAt": "2026-12-17T16:02:46Z",
+  "generatedAt": "2026-12-17T17:14:00Z",
   "source": "wow.gg live EU Normal Alliance market",
   "units": "gold",
   "ahpriceStatus": "not configured; wow.gg 7d median fallback",
@@ -827,6 +827,91 @@
         {
           "t": "2026-12-17",
           "p": 4.85
+        }
+      ]
+    },
+    "8391": {
+      "id": 8391,
+      "name": "Snickerfang Jowl",
+      "quantity": 3849,
+      "liveGold": 0.02,
+      "minBuyoutGold": 0.02,
+      "medianGold": 0.09,
+      "baseline7dGold": 0.09,
+      "median30dGold": 0.09,
+      "pricingNote": "min buyout",
+      "history": [
+        {
+          "t": "2026-12-17",
+          "p": 0.02
+        }
+      ]
+    },
+    "8392": {
+      "id": 8392,
+      "name": "Blasted Boar Lung",
+      "quantity": 1561,
+      "liveGold": 0.3,
+      "minBuyoutGold": 0.3,
+      "medianGold": 0.46,
+      "baseline7dGold": 1.55,
+      "median30dGold": 0.69,
+      "pricingNote": "min buyout",
+      "history": [
+        {
+          "t": "2026-12-17",
+          "p": 0.3
+        }
+      ]
+    },
+    "8393": {
+      "id": 8393,
+      "name": "Scorpok Pincer",
+      "quantity": 2389,
+      "liveGold": 0.5,
+      "minBuyoutGold": 0.5,
+      "medianGold": 0.67,
+      "baseline7dGold": 0.92,
+      "median30dGold": 0.7,
+      "pricingNote": "min buyout",
+      "history": [
+        {
+          "t": "2026-12-17",
+          "p": 0.5
+        }
+      ]
+    },
+    "8394": {
+      "id": 8394,
+      "name": "Basilisk Brain",
+      "quantity": 777,
+      "liveGold": 0.61,
+      "minBuyoutGold": 0.61,
+      "medianGold": 0.8,
+      "baseline7dGold": 2.0,
+      "median30dGold": 1.18,
+      "pricingNote": "min buyout",
+      "history": [
+        {
+          "t": "2026-12-17",
+          "p": 0.61
+        }
+      ]
+    },
+    "8396": {
+      "id": 8396,
+      "name": "Vulture Gizzard",
+      "quantity": 152,
+      "liveGold": 2.99,
+      "minBuyoutGold": 2.99,
+      "medianGold": 2.99,
+      "baseline7dGold": 2.2,
+      "median30dGold": 2.23,
+      "pricingNote": "min buyout",
+      "history": [
+        {
+          "t": "2026-12-17",
+          "p": 2.99
         }
       ]
     }

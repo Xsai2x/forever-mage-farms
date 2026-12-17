@@ -642,7 +642,7 @@
         "Formula: Enchant Bracer - Superior Strength":["Formula: Enchant Bracer - Superior Strength"],
         "Wool Cloth":["Wool"], "Silk Cloth":["Silk"], "Linen Cloth":["Linen"], "Rugged Leather":["Rugged Leather","Rugged"], "Thick Leather":["Thick Leather","Thick"]
       };
-      for(const {it} of rows){const aliases=lootAliases[it.name]||[it.name];if(!aliases.some(alias=>normalizedLoot.includes(alias.toLocaleLowerCase().replace(/[^a-z0-9]+/g,''))))throw new Error(`Mapped item ${it.name} is not in ${title} Top Loot & Mats`);}
+      for(const {id,it} of rows){const aliases=lootAliases[it.name]||[it.name];const explicitlyListed=aliases.some(alias=>normalizedLoot.includes(alias.toLocaleLowerCase().replace(/[^a-z0-9]+/g,'')));const genericWorldBoE=EPIC_BOE_ITEM_IDS.has(Number(id))&&/world\s+boe|boe\s+epic|lvl\s*\d+\s*[–-]\s*\d+\s*boe/i.test(text);if(!explicitlyListed&&!genericWorldBoE)throw new Error(`Mapped item ${it.name} is not in ${title} Top Loot & Mats`);}
       document.getElementById('priceModalTitle').textContent=title;
       const when=priceData.capturedAt?new Date(priceData.capturedAt).toLocaleString()+' UTC':'date unavailable';
       document.getElementById('priceModalSub').textContent=`Current item prices · ${priceData.market?.label||'EU Normal Alliance'} · Updated ${when}`;

@@ -234,6 +234,8 @@
     .solo-difficulty.easy { color:#7bd782; border-color:rgba(76,175,80,.4); background:rgba(76,175,80,.12); }
     .solo-difficulty.medium { color:#f0bd68; border-color:rgba(230,162,60,.42); background:rgba(230,162,60,.12); }
     .solo-difficulty.hard { color:#ff8585; border-color:rgba(224,82,82,.45); background:rgba(224,82,82,.13); }
+    .solo-difficulty.very-high{color:#ff9b62;border-color:rgba(255,120,70,.5);background:rgba(220,76,45,.16)}.solo-difficulty.extreme{color:#ff6b6b;border-color:rgba(255,72,72,.65);background:rgba(165,35,45,.24)}
+    .loot-mat{color:#4ade80;font-weight:600}.loot-rare{color:#60a5fa;font-weight:650}.loot-epic{color:#c084fc;font-weight:750}.loot-icon{display:inline-block;margin-right:.15rem}.loot-secondary{color:#a3aab5}.jackpot-generic{display:block;color:#c084fc;font-size:.69rem;line-height:1.25}.travel-icon{font-size:.9rem;vertical-align:middle}.rating-wrap{min-width:0}.rating-num{font-variant-numeric:tabular-nums}.farm-table .loot-list{font-size:.72rem;line-height:1.28}.farm-table .loot-list>span{display:block;margin-bottom:.12rem}
 
     .contest-low { color: var(--success); font-weight: 600; }
     .contest-mod { color: var(--warn); font-weight: 600; }
@@ -468,7 +470,6 @@
       <div class="filter-group">
         <button class="btn" id="btnLowContest" onclick="toggleFilter('lowContest', this)">🟢 Low Competition</button>
         <button class="btn" id="btnSkinning" onclick="toggleFilter('skinning', this)">🔪 Skinning Profit</button>
-        <button class="btn" id="btnFavs" onclick="toggleFilter('favs', this)">★ Favorites</button>
         <button class="btn surge-btn" id="btnHotPrices" onclick="toggleFilter('hotPrices', this)">🔥 Hot Prices <span id="hotPriceCount">(0)</span></button>
         <button class="btn btn-reset" onclick="resetFilters()">Reset</button>
       </div>
@@ -499,24 +500,21 @@
     <div class="table-wrap">
       <table class="farm-table">
         <colgroup>
-          <col style="width:3%"><col style="width:6%"><col style="width:7%"><col style="width:8%">
-          <col style="width:8%"><col style="width:13%"><col style="width:8%"><col style="width:12%">
-          <col style="width:12%"><col style="width:10%"><col style="width:5%"><col style="width:8%">
+          <col style="width:7%"><col style="width:7%"><col style="width:8%"><col style="width:8%"><col style="width:13%"><col style="width:9%"><col style="width:15%"><col style="width:14%"><col style="width:10%"><col style="width:4%"><col style="width:5%">
         </colgroup>
         <thead>
           <tr>
-            <th onclick="sortBy('fav')" title="Sort by Favorites">★</th>
             <th onclick="sortBy('rating')">Rating <span class="sort-ind" id="sort-rating">▼</span></th>
             <th onclick="sortBy('type')">Type <span class="sort-ind" id="sort-type"></span></th>
             <th onclick="sortBy('zone')">Zone <span class="sort-ind" id="sort-zone"></span></th>
             <th onclick="sortBy('spot')">Location <span class="sort-ind" id="sort-spot"></span></th>
             <th onclick="sortBy('mobs')">Target Mobs <span class="sort-ind" id="sort-mobs"></span></th>
             <th onclick="sortBy('levelMin')">Level / Solo Difficulty <span class="sort-ind" id="sort-levelMin"></span></th>
-            <th>Top Loot & Mats</th>
-            <th onclick="sortBy('marketValue')" style="cursor:pointer">Loot Value &amp; Jackpots <span class="sort-ind" id="sort-marketValue"></span></th>
+            <th>Steady Mats &amp; Gold</th>
+            <th onclick="sortBy('marketValue')" style="cursor:pointer">Jackpots &amp; Prices <span class="sort-ind" id="sort-marketValue"></span></th>
             <th>Spawns & Mage Notes</th>
             <th onclick="sortBy('contestScore')">Contested? <span class="sort-ind" id="sort-contestScore"></span></th>
-            <th>FP & Inn Distance</th>
+            <th>Travel</th>
           </tr>
         </thead>
         <tbody id="farmBody"></tbody>
@@ -576,7 +574,7 @@
     function allFarmedItemRecords(){const records=new Map();for(const [mode,list] of [['open',farms],['inst',instancedFarms]])for(const farm of list)for(const rawId of farm.priceItemIds||[]){const id=String(rawId),it=priceData.items[id];if(!it)continue;let entry=records.get(id);if(!entry){entry={id,item:it,farms:[]};records.set(id,entry);}if(!entry.farms.some(x=>x.farm===farm))entry.farms.push({mode,farm});}return [...records.values()];}
     function allFarmTrend(it){const cur=Number(it.minBuyoutGold),base=Number(it.baseline7dGold);if(!Number.isFinite(cur)||cur<=0||!Number.isFinite(base)||base<=0)return {pct:null,cls:'steady',label:'No baseline',delta:null};const delta=cur-base,pct=delta/base*100;if(pct>3)return {pct,cls:'up',label:`+${Math.round(pct)}%`,delta};if(pct< -3)return {pct,cls:'down',label:`${Math.round(pct)}%`,delta};return {pct,cls:'steady',label:'Stable',delta};}
     function renderAllFarmedItems(){const body=document.getElementById('allFarmedItemsBody');if(!body||typeof farms==='undefined'||typeof instancedFarms==='undefined')return;const records=allFarmedItemRecords(),count=document.getElementById('allItemsCount'),summary=document.getElementById('allItemsSummary');if(count)count.textContent=records.length;if(summary)summary.textContent=`${records.length} unique tracked drops · ${[...farms,...instancedFarms].filter(f=>(f.priceItemIds||[]).length).length} routes · Open-world + solo instances`;const q=(document.getElementById('allItemsSearch')?.value||'').toLowerCase().trim(),category=document.getElementById('allItemsCategory')?.value||'all',sort=document.getElementById('allItemsSort')?.value||allFarmItemsSort;allFarmItemsSort=sort;const rows=records.map(r=>({...r,category:farmItemCategory(r.item.name),trend:allFarmTrend(r.item),current:Number(r.item.minBuyoutGold),supply:Number(r.item.quantity)||0})).filter(r=>(category==='all'||r.category.key===category)&&(!q||`${r.item.name} ${r.farms.map(x=>`${x.farm.spot||x.farm.name} ${x.farm.zone}`).join(' ')}`.toLowerCase().includes(q)));const valid=v=>Number.isFinite(v)&&v>0;rows.sort((a,b)=>{const ap=valid(a.current),bp=valid(b.current);if(sort==='price-desc'||sort==='price-asc'){if(ap!==bp)return ap?-1:1;if(!ap)return a.item.name.localeCompare(b.item.name);return (sort==='price-desc'?-1:1)*(a.current-b.current)||a.item.name.localeCompare(b.item.name);}if(sort==='trend'){if(a.trend.pct===null)return b.trend.pct===null?a.item.name.localeCompare(b.item.name):1;if(b.trend.pct===null)return -1;return b.trend.pct-a.trend.pct||a.item.name.localeCompare(b.item.name);}if(sort==='supply')return b.supply-a.supply||a.item.name.localeCompare(b.item.name);return a.item.name.localeCompare(b.item.name);});if(!rows.length){body.innerHTML='<tr><td colspan="5" class="all-items-empty">No farmed items match this search or category.</td></tr>';return;}body.innerHTML=rows.map(r=>{const it=r.item,t=r.trend,qty=Number(it.quantity)||0,listing=it.auctions??it.listings??it.auctionCount,alias=`https://www.wowhead.com/forever/item=${encodeURIComponent(r.id)}`,farmLinks=r.farms.map(({mode,farm})=>{const label=farm.spot||farm.name,where=farm.zone?`${label} · ${farm.zone}`:label,call=`event.preventDefault();jumpToTrackedFarm(${JSON.stringify(mode)},${JSON.stringify(String(farm.id||farm.name))})`;return `<a class="all-item-farm" href="#" title="${escapeHTML(where)}" onclick="${escapeHTML(call)}">${escapeHTML(label)}</a>`;}).join('');const baseline=formatUnitPrice(it.baseline7dGold);const delta=t.delta===null?'':`<small class="all-item-baseline">Δ ${t.delta>=0?'+':''}${t.delta.toFixed(2)}g vs 7d</small>`;const qtyText=`${qty.toLocaleString()} qty${listing!==undefined&&listing!==null?` · ${Number(listing).toLocaleString()} listings`:''}`;return `<tr data-item-id="${escapeHTML(r.id)}" data-current="${valid(r.current)?r.current:''}"><td><span class="all-item-name"><a href="${alias}" target="_blank" rel="noopener noreferrer">${escapeHTML(it.name)}</a></span><span class="all-item-category">${escapeHTML(r.category.label)}</span></td><td class="all-item-price">${formatUnitPrice(it.minBuyoutGold)}</td><td>${baseline}<span class="item-trend ${t.cls}">${t.label}</span>${delta}</td><td class="all-item-qty">${qtyText}</td><td><div class="all-item-farms">${farmLinks}</div></td></tr>`;}).join('');}
-    function jumpToTrackedFarm(mode,key){if(mode==='inst'){filters={lowContest:false,skinning:false,favs:false,hotPrices:false};selectedItemFilter=null;document.getElementById('searchInput').value='';['btnLowContest','btnSkinning','btnFavs','btnHotPrices'].forEach(id=>document.getElementById(id)?.classList.remove('active'));showFarmMode('instanced');setTimeout(()=>{const f=instancedFarms.find(x=>String(x.id||x.name)===String(key)),el=[...document.querySelectorAll('.instance-card')].find(x=>x.dataset.instanceName===f?.name);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('farm-highlight');setTimeout(()=>el.classList.remove('farm-highlight'),3500);}},80);return;}const index=farms.findIndex(x=>String(x.id||x.name)===String(key));if(index>=0)jumpToFarm('open',index);}
+    function jumpToTrackedFarm(mode,key){if(mode==='inst'){filters={lowContest:false,skinning:false,favs:false,hotPrices:false};selectedItemFilter=null;document.getElementById('searchInput').value='';['btnLowContest','btnSkinning','btnHotPrices'].forEach(id=>document.getElementById(id)?.classList.remove('active'));showFarmMode('instanced');setTimeout(()=>{const f=instancedFarms.find(x=>String(x.id||x.name)===String(key)),el=[...document.querySelectorAll('.instance-card')].find(x=>x.dataset.instanceName===f?.name);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('farm-highlight');setTimeout(()=>el.classList.remove('farm-highlight'),3500);}},80);return;}const index=farms.findIndex(x=>String(x.id||x.name)===String(key));if(index>=0)jumpToFarm('open',index);}
     function getFarmPriceSignal(f){
       const tracked=(f.priceItemIds||[]).filter(id=>!EPIC_BOE_ITEM_IDS.has(Number(id))).map(id=>priceData.items[String(id)]).filter(it=>it&&Number.isFinite(Number(it.minBuyoutGold))&&Number(it.minBuyoutGold)>0&&Number.isFinite(Number(it.baseline7dGold))&&Number(it.baseline7dGold)>0).map(it=>({name:it.name,current:Number(it.minBuyoutGold),median:Number(it.baseline7dGold),delta:Number(it.minBuyoutGold)-Number(it.baseline7dGold),pct:(Number(it.minBuyoutGold)-Number(it.baseline7dGold))/Number(it.baseline7dGold)*100,quantity:Number(it.quantity)||0}));
       const movers=tracked.filter(it=>it.delta>0).sort((a,b)=>b.delta-a.delta);
@@ -595,7 +593,7 @@
     }
     function getFarmBoeJackpotSignal(f){
       const meaningful=(f.priceItemIds||[]).filter(id=>EPIC_BOE_ITEM_IDS.has(Number(id))).map(id=>priceData.items[String(id)]).filter(it=>it&&Number.isFinite(Number(it.minBuyoutGold))&&Number(it.minBuyoutGold)>0&&Number.isFinite(Number(it.baseline7dGold))&&Number(it.baseline7dGold)>0).map(it=>({name:it.name,current:Number(it.minBuyoutGold),median:Number(it.baseline7dGold),delta:Number(it.minBuyoutGold)-Number(it.baseline7dGold),pct:(Number(it.minBuyoutGold)-Number(it.baseline7dGold))/Number(it.baseline7dGold)*100,totalQuantity:Number(it.quantity)||0})).filter(it=>it.delta>0&&((it.pct>=8&&it.delta>=.25)||(it.pct>=12&&it.delta>=.05)||(it.pct>=1&&it.delta>=5))).sort((a,b)=>b.pct-a.pct);
-      return {items:meaningful.slice(0,3),thinItems:meaningful.filter(it=>it.totalQuantity>0&&it.totalQuantity<=2)};
+      const qualifying=meaningful.filter(it=>it.current>40);return {items:qualifying.slice(0,3),thinItems:qualifying.filter(it=>it.totalQuantity>0&&it.totalQuantity<=2)};
     }
     function renderBoeJackpotSignal(f){
       const signal=getFarmBoeJackpotSignal(f),items=signal.items;if(!items.length)return '';
@@ -603,12 +601,18 @@
       const label=items.length===1?'🟣 BoE Up: ':'🟣 BoEs Up: ';
       return `<span class="boe-jackpot-signal" title="${escapeHTML(title)}">${label}${items.map(it=>`${escapeHTML(it.name)} <span class="boe-jackpot-percent">+${Math.round(it.pct)}%</span>${it.totalQuantity>0&&it.totalQuantity<=2?' <span>⚠ low supply</span>':''}`).join(' · ')}</span>`;
     }
+    function steadyLootMarkup(f){
+      const box=document.createElement('div');box.innerHTML=f.loot||'';const steady=[];
+      for(const node of [...box.children]){const text=(node.textContent||'').trim();const jackpot=node.classList.contains('loot-epic')||/(world\s+boe|boe\s+epic|world boes|plans?:|formula:|recipe:)/i.test(text);if(jackpot)continue;decorateLootNode(node);steady.push(node.outerHTML);}
+      return steady.length?steady.join(''):'<span class="loot-mat loot-secondary">Steady drops vary by route.</span>';
+    }
+    function genericJackpotMarkup(f){const box=document.createElement('div');box.innerHTML=f.loot||'';return [...box.children].filter(n=>/world\s+boe|boe\s+epic|world boes/i.test(n.textContent||'')).map(n=>`<span class="jackpot-generic">🟣 ${escapeHTML(n.textContent.trim())}</span>`).join('');}
+    function decorateLootNode(node){const text=(node.textContent||'').trim();if(!node.querySelector('.loot-icon')){let icon='📦';if(/cloth|silk/i.test(text))icon='🧶';else if(/leather|hide|scale/i.test(text))icon='🟩';else if(/essence|pearl|stone|rune|crystal/i.test(text))icon='💎';else if(/elemental|fire|wind|earth|water/i.test(text))icon='🔥';else if(/gold|silver|vendor|trash|coin/i.test(text))icon='🪙';else if(/meat|jowl|lung|pincer|brain|gizzard|blood|bone|beast/i.test(text))icon='🦴';else if(/potion|consumable|firewater/i.test(text))icon='🧪';else if(/quest|text/i.test(text))icon='📜';node.innerHTML=`<span class="loot-icon" aria-hidden="true">${icon}</span> ${node.innerHTML}`;}if(/cloth|leather|hide|scale|silk|essence|elemental|quest|rune|stone|pearl|mojo/i.test(text))node.classList.add('loot-mat');return node;}
     function renderJackpotItems(f){
       const ids=(f.priceItemIds||[]).map(String);
-      const picks=ids.map(id=>({id,it:priceData.items[id]})).filter(x=>x.it&&(EPIC_BOE_ITEM_IDS.has(Number(x.id))||/^(formula:|recipe:|plans:)/i.test(x.it.name||'')));
-      if(!picks.length)return '<span class="jackpot-none">—</span>';
+      const picks=ids.map(id=>({id,it:priceData.items[id]})).filter(x=>{if(!x.it||!(EPIC_BOE_ITEM_IDS.has(Number(x.id))||/^(formula:|recipe:|plans:)/i.test(x.it.name||'')))return false;const live=Number(x.it.minBuyoutGold),cached=Number(x.it.baseline7dGold);const current=Number.isFinite(live)&&live>0?live:cached;return Number.isFinite(current)&&current>40;});
       const trends=getFarmBoeJackpotSignal(f),trendIds=new Map(trends.items.map(x=>[x.name,x]));
-      return picks.map(({id,it})=>{const epic=EPIC_BOE_ITEM_IDS.has(Number(id)),current=Number(it.minBuyoutGold),available=Number.isFinite(current)&&current>0,trend=trendIds.get(it.name),href=`https://www.wowhead.com/forever/item=${encodeURIComponent(id)}`;return `<div class="jackpot-item ${epic?'epic':'recipe'}"><a class="jackpot-name" href="${href}" target="_blank" rel="noopener noreferrer" title="Open ${escapeHTML(it.name)} on Wowhead Forever">${epic?'🟣':'📜'} ${escapeHTML(it.name)}</a><span class="jackpot-price ${available?'':'missing'}">${available?`${current.toFixed(2)}g`:'No current listing'}</span>${trend?`<span class="jackpot-trend" title="${trend.current.toFixed(2)}g vs ${trend.median.toFixed(2)}g 7-day median">${trend.pct>=20?'🔥':'📈'} +${Math.round(trend.pct)}%</span>`:''}</div>`;}).join('');
+      const individual=picks.map(({id,it})=>{const epic=EPIC_BOE_ITEM_IDS.has(Number(id)),current=Number(it.minBuyoutGold),available=Number.isFinite(current)&&current>0,trend=trendIds.get(it.name),href=`https://www.wowhead.com/forever/item=${encodeURIComponent(id)}`;return `<div class="jackpot-item ${epic?'epic':'recipe'}"><a class="jackpot-name" href="${href}" target="_blank" rel="noopener noreferrer" title="Open ${escapeHTML(it.name)} on Wowhead Forever">${epic?'🟣':'📜'} ${escapeHTML(it.name)}</a><span class="jackpot-price ${available?'':'missing'}">${available?`${current.toFixed(2)}g`:'No current listing'}</span>${trend?`<span class="jackpot-trend" title="${trend.current.toFixed(2)}g vs ${trend.median.toFixed(2)}g 7-day median">${trend.pct>=20?'🔥':'📈'} +${Math.round(trend.pct)}%</span>`:''}</div>`;}).join('');const generic=genericJackpotMarkup(f);return generic+individual||'<span class="jackpot-none">—</span>';
     }
     function escapeHTML(value){return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
     function renderSurgeBadge(signal){
@@ -642,13 +646,13 @@
         "Formula: Enchant Bracer - Superior Strength":["Formula: Enchant Bracer - Superior Strength"],
         "Wool Cloth":["Wool"], "Silk Cloth":["Silk"], "Linen Cloth":["Linen"], "Rugged Leather":["Rugged Leather","Rugged"], "Thick Leather":["Thick Leather","Thick"]
       };
-      for(const {id,it} of rows){const aliases=lootAliases[it.name]||[it.name];const explicitlyListed=aliases.some(alias=>normalizedLoot.includes(alias.toLocaleLowerCase().replace(/[^a-z0-9]+/g,'')));const genericWorldBoE=EPIC_BOE_ITEM_IDS.has(Number(id))&&/world\s+boe|boe\s+epic|lvl\s*\d+\s*[–-]\s*\d+\s*boe/i.test(text);if(!explicitlyListed&&!genericWorldBoE)throw new Error(`Mapped item ${it.name} is not in ${title} Top Loot & Mats`);}
+      for(const {id,it} of rows){const aliases=lootAliases[it.name]||[it.name];const explicitlyListed=aliases.some(alias=>normalizedLoot.includes(alias.toLocaleLowerCase().replace(/[^a-z0-9]+/g,'')));const genericWorldBoE=EPIC_BOE_ITEM_IDS.has(Number(id))&&/world\s+boe|boe\s+epic|lvl\s*\d+\s*[–-]\s*\d+\s*boe/i.test(text);if(!explicitlyListed&&!genericWorldBoE)throw new Error(`Mapped item ${it.name} is not in ${title} tracked loot`);}
       document.getElementById('priceModalTitle').textContent=title;
       const when=priceData.capturedAt?new Date(priceData.capturedAt).toLocaleString()+' UTC':'date unavailable';
       document.getElementById('priceModalSub').textContent=`Current item prices · ${priceData.market?.label||'EU Normal Alliance'} · Updated ${when}`;
       const body=document.getElementById('priceModalBody');
-      if(!rows.length){body.innerHTML='<div class="price-empty">No individually priced auction-house items are named in this farm’s Top Loot & Mats.</div>';}
-      else body.innerHTML=`<div class="price-table-wrap"><table class="item-price-table"><colgroup><col style="width:40%"><col style="width:21%"><col style="width:21%"><col style="width:18%"></colgroup><thead><tr><th>Item from Top Loot &amp; Mats</th><th>Current AH*</th><th>7-day median</th><th>Trend</th></tr></thead><tbody>${rows.map(({id,it})=>{const live=it.minBuyoutGold,avg=it.baseline7dGold;let change=null,cls='steady',label='Steady';if(live!==null&&live!==undefined&&avg!==null&&avg!==undefined&&Number.isFinite(Number(live))&&Number(live)>0&&Number.isFinite(Number(avg))&&Number(avg)>0){change=(Number(live)-Number(avg))/Number(avg)*100;label=`${change>0?'+':''}${Math.round(change)}%`;cls=change>3?'up':change< -3?'down':'steady';}const qty=Number(it.quantity)||0,low=qty>0&&qty<=3&&change!==null&&change>=15,median30=Number(it.median30dGold)||0,now=Number(live)||0;const decision=median30>=.25&&now>=median30*1.15&&qty>0?'<span class="sell-tag sell-now">Sell Now</span>':median30>=.25&&now<=median30*.82?'<span class="sell-tag hold-bank">Hold / Bank</span>':'';const history=Array.isArray(it.history)?it.history:[];let vals=history.length>=2?history.map(x=>Number(typeof x==='number'?x:x.p)): [Number(it.median30dGold),Number(it.baseline7dGold),Number(live)];vals=vals.filter(x=>Number.isFinite(x)&&x>0);const spark=vals.length>=2?renderSparkline(vals,history.length>=2?'14 daily snapshots':'30d · 7d · Now'):'';return `<tr><td><span class="item-name">${escapeHTML(it.name)}</span><span class="supply-note ${low?'thin':''}">${qty?`${qty.toLocaleString()} listed${low?' · ⚠ Thin':''}`:'No active listings'}</span>${spark}</td><td>${formatUnitPrice(live)}${decision}</td><td>${formatUnitPrice(avg)}</td><td><span class="item-trend ${cls}">${label}</span></td></tr>`;}).join('')}</tbody></table></div><p class="price-footnote">*Current AH is the snapshot’s min buyout. 7-day median is a separate reference; trend compares these item prices only.</p>`;
+      if(!rows.length){body.innerHTML='<div class="price-empty">No individually priced auction-house items are named in this farm’s tracked drops.</div>';}
+      else body.innerHTML=`<div class="price-table-wrap"><table class="item-price-table"><colgroup><col style="width:40%"><col style="width:21%"><col style="width:21%"><col style="width:18%"></colgroup><thead><tr><th>Tracked jackpot item</th><th>Current AH*</th><th>7-day median</th><th>Trend</th></tr></thead><tbody>${rows.map(({id,it})=>{const live=it.minBuyoutGold,avg=it.baseline7dGold;let change=null,cls='steady',label='Steady';if(live!==null&&live!==undefined&&avg!==null&&avg!==undefined&&Number.isFinite(Number(live))&&Number(live)>0&&Number.isFinite(Number(avg))&&Number(avg)>0){change=(Number(live)-Number(avg))/Number(avg)*100;label=`${change>0?'+':''}${Math.round(change)}%`;cls=change>3?'up':change< -3?'down':'steady';}const qty=Number(it.quantity)||0,low=qty>0&&qty<=3&&change!==null&&change>=15,median30=Number(it.median30dGold)||0,now=Number(live)||0;const decision=median30>=.25&&now>=median30*1.15&&qty>0?'<span class="sell-tag sell-now">Sell Now</span>':median30>=.25&&now<=median30*.82?'<span class="sell-tag hold-bank">Hold / Bank</span>':'';const history=Array.isArray(it.history)?it.history:[];let vals=history.length>=2?history.map(x=>Number(typeof x==='number'?x:x.p)): [Number(it.median30dGold),Number(it.baseline7dGold),Number(live)];vals=vals.filter(x=>Number.isFinite(x)&&x>0);const spark=vals.length>=2?renderSparkline(vals,history.length>=2?'14 daily snapshots':'30d · 7d · Now'):'';return `<tr><td><span class="item-name">${escapeHTML(it.name)}</span><span class="supply-note ${low?'thin':''}">${qty?`${qty.toLocaleString()} listed${low?' · ⚠ Thin':''}`:'No active listings'}</span>${spark}</td><td>${formatUnitPrice(live)}${decision}</td><td>${formatUnitPrice(avg)}</td><td><span class="item-trend ${cls}">${label}</span></td></tr>`;}).join('')}</tbody></table></div><p class="price-footnote">*Current AH is the snapshot’s min buyout. 7-day median is a separate reference; trend compares these item prices only.</p>`;
       document.getElementById('priceModal').classList.remove('hidden');document.body.classList.add('modal-open');document.querySelector('#priceModal .close-btn').focus();
     }
     function renderSparkline(values,label){if(values.length<2)return '';const w=92,h=18,pad=2,lo=Math.min(...values),hi=Math.max(...values),span=hi-lo||1;const pts=values.map((v,i)=>`${pad+i*(w-2*pad)/(values.length-1)},${h-pad-(v-lo)*(h-2*pad)/span}`).join(' ');return `<svg class="item-spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" role="img" aria-label="${label}"><polyline points="${pts}" fill="none" stroke="#c89b3c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${w-pad}" cy="${h-pad-(values.at(-1)-lo)*(h-2*pad)/span}" r="2" fill="#f0cf78"/></svg><span class="spark-label">${label}</span>`;}
@@ -663,7 +667,7 @@
     function parseGph(s){const nums=[...String(s).matchAll(/(\d+(?:\.\d+)?)/g)].map(x=>Number(x[1]));return nums.length?nums.reduce((a,b)=>a+b,0)/nums.length:0;}
     function getRecSignal(f){return getFarmPriceSignal(f);}
     function renderRecommendations(){const el=document.getElementById('recommendations');if(!el)return;const choices=farms.map(f=>{const sig=getRecSignal(f);let score=(Number(f.rating)||0)*3;const gph=Number(f.steadyGold)||0;score+=Math.min(gph,160)*.035;if(picker.time==='30m'){if(getSoloDifficulty(f).label==='Easy')score+=7;}else score+=Math.min(gph,200)*.055;if(picker.mood==='steady'){if(/raw gold|cloth|elemental|leather|vendor|herb|consistent/i.test(`${f.loot} ${f.goldNote||''}`))score+=7;if(/BoE|formula|epic|recipe|rare/i.test(f.loot||''))score-=1;}else if(/crusader|formula|BoE|epic|recipe|rare|jackpot/i.test(`${f.loot} ${f.jackpot||''}`))score+=10;if(picker.pop==='peak'){const contest=Number(f.contestScore)||0;score+=contest<=1.5?8:-Math.max(0,contest-1)*4;}if(sig.tier)score+=sig.thinSpike?-2:sig.tier==='hot'?7:4;const lead=sig.lead;return {f,sig,score,gph,lead};}).sort((a,b)=>b.score-a.score).slice(0,3);el.innerHTML=choices.map((x,i)=>`<article class="pick-card" onclick="jumpToFarm('open',${farms.indexOf(x.f)})"><span class="pick-rank">#${i+1} ${i===0?'BEST PICK':'PICK'}</span><strong>${escapeHTML(x.f.spot)} · ${escapeHTML(x.f.zone)}</strong><span class="pick-meta">Open-World · Live drops & jackpot items${x.sig.tier?` · ${x.sig.thinSpike?'⚠ THIN SPIKE':x.sig.tier==='hot'?'🔥 HOT':'▲ RISING'}`:''}</span><span class="pick-why">${x.lead&&!x.sig.thinSpike?`${escapeHTML(x.lead.name)} <span class="pick-percent ${x.sig.tier==='hot'?'hot':''}">+${Math.round(x.lead.pct)}%</span> · `:''}${picker.time==='30m'?'Chill solo setup':'Deep sustained route'} · ${picker.pop==='peak'?'low-competition open-world spot':'all open-world routes'}${picker.mood==='jackpot'&&getFarmBoeJackpotSignal(x.f).items.length?` · ${renderBoeJackpotSignal(x.f)}`:''}</span></article>`).join('');}
-    function jumpToFarm(mode,index){filters={lowContest:false,skinning:false,favs:false,hotPrices:false};selectedItemFilter=null;document.getElementById("searchInput").value="";["btnLowContest","btnSkinning","btnFavs","btnHotPrices"].forEach(id=>document.getElementById(id).classList.remove("active"));showFarmMode(mode==='inst'?'instanced':'open');setTimeout(()=>{const farm=mode==='inst'?instancedFarms[index]:farms[index];let el;if(mode==='inst')el=[...document.querySelectorAll('.instance-card')].find(x=>x.dataset.instanceName===farm?.name);else el=[...document.querySelectorAll('#farmBody tr')].find(x=>farm&&x.textContent.includes(farm.spot));if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('farm-highlight');setTimeout(()=>el.classList.remove('farm-highlight'),3500);}},80);}
+    function jumpToFarm(mode,index){filters={lowContest:false,skinning:false,favs:false,hotPrices:false};selectedItemFilter=null;document.getElementById("searchInput").value="";["btnLowContest","btnSkinning","btnHotPrices"].forEach(id=>document.getElementById(id).classList.remove("active"));showFarmMode(mode==='inst'?'instanced':'open');setTimeout(()=>{const farm=mode==='inst'?instancedFarms[index]:farms[index];let el;if(mode==='inst')el=[...document.querySelectorAll('.instance-card')].find(x=>x.dataset.instanceName===farm?.name);else el=[...document.querySelectorAll('#farmBody tr')].find(x=>farm&&x.textContent.includes(farm.spot));if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('farm-highlight');setTimeout(()=>el.classList.remove('farm-highlight'),3500);}},80);}
     function closePriceModal(){document.getElementById('priceModal').classList.add('hidden');document.body.classList.remove('modal-open');}
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('priceModal').classList.contains('hidden'))closePriceModal();});
     // Position the sortable header directly below the sticky controls/banner.
@@ -679,1181 +683,1173 @@
     window.addEventListener("resize", syncStickyTableHeaderOffset, { passive: true });
 
     const farms = [
-      {
-            "id": "vilebranch-shadowcaster",
-            "priceItemIds": [
-                  16214,
-                  4338,
-                  8153,
-                  1520
-            ],
-            "rating": 7.5,
-            "type": "Elites",
-            "zone": "The Hinterlands",
-            "spot": "Jintha’Alor — Third Terrace",
-            "mobs": "Vilebranch Shadowcasters (Elite)",
-            "levelMin": 47,
-            "levelMax": 48,
-            "skinning": false,
-            "steadyGold": 15,
-            "killsPerHour": 35,
-            "formulaDropRate": 0.0098,
-            "formulaValue": 47,
-            "jackpot": "Very High",
-            "loot": "<span class=\"loot-rare\">📜 Formula: Enchant Bracer - Greater Intellect (47g)</span><span class=\"loot-mat\">🧶 Mageweave, Wildvine, Troll Sweat</span>",
-            "spawns": "9–10 spawns • ~15 min respawn",
-            "mageNote": "Shadow Bolt & Shrink; Sheep/kite 1 at a time (~35 kills/hr).",
-            "contest": "Moderate",
-            "contestClass": "contest-mod",
-            "contestScore": 2,
-            "fp": "Revantusk Village (~20 map units)",
-            "inn": "Revantusk Village (Horde)",
-            "vendor": "Revantusk Village — Horde Inn, Vendor & Repair; Aerie Peak is the Alliance hub.",
-            "x": 65,
-            "y": 71,
-            "rx": 8,
-            "ry": 8,
-            "fpX": 82,
-            "fpY": 82,
-            "fpName": "Revantusk"
-      },
-      {
-            "id": "tyrs-hand",
-            "priceItemIds": [
-                  14047,
-                  14555,
-                  14554,
-                  14557,
-                  12717
-            ],
-            "rating": 9,
-            "type": "Elites",
-            "zone": "Eastern Plaguelands",
-            "spot": "Tyr's Hand",
-            "mobs": "Scarlet Archmages (5,490–5,847 HP), Praetorians, Wardens",
-            "levelMin": 55,
-            "levelMax": 58,
-            "skinning": false,
-            "steadyGold": 45,
-            "jackpot": "Very High",
-            "loot": "<span class=\"loot-epic\">🟣 Lion Horn, Alcor's, Cloudkeeper</span><span class=\"loot-rare\">📜 Lionheart Plans</span><span class=\"loot-mat\">🧶 Runecloth, Raw Silver</span>",
-            "spawns": "40+ mobs • ~5–6 min",
-            "mageNote": "Watch for Archmage Fireballs & Spellbinder silences.",
-            "contest": "Very High",
-            "contestClass": "contest-high",
-            "contestScore": 4,
-            "fp": "Light's Hope Chapel (~3.5 min ride)",
-            "inn": "No Inn in EPL (Scrolls: WPL/UC/IF)",
-            "vendor": "Light's Hope Chapel (~3.5 min ride) — Neutral Vendor & Repair.",
-            "x": 82,
-            "y": 80,
-            "rx": 9,
-            "ry": 9,
-            "fpX": 81,
-            "fpY": 59,
-            "fpName": "Light's Hope"
-      },
-      {
-            "id": "tainted-scar",
-            "priceItemIds": [
-                  14047,
-                  14554,
-                  14555
-            ],
-            "rating": 8.9,
-            "type": "Elites",
-            "zone": "Blasted Lands",
-            "spot": "The Tainted Scar",
-            "mobs": "Felguard Elites, Dreadlords, Doomguard Commander",
-            "levelMin": 58,
-            "levelMax": 60,
-            "skinning": false,
-            "steadyGold": 30,
-            "jackpot": "Very High",
-            "loot": "<span class=\"loot-epic\">🟣 World BoE Epics (56–60)</span><span class=\"loot-mat\">🧶 Runecloth · Demonic Runes (BoP)</span>",
-            "spawns": "20–25 mobs • ~5–6 min",
-            "mageNote": "Dreadlords sleep/fear; kite with Frostbolt & Nova.",
-            "contest": "Low",
-            "contestClass": "contest-low",
-            "contestScore": 1,
-            "fp": "Nethergarde Keep (~2 min ride)",
-            "inn": "No Inn (Mage Portal to Blasted Lands)",
-            "vendor": "Nethergarde Keep (~2 min ride) — Alliance Vendor & Repair.",
-            "x": 33,
-            "y": 48,
-            "rx": 10,
-            "ry": 11,
-            "fpX": 65,
-            "fpY": 24,
-            "fpName": "Nethergarde"
-      },
-      {
-            "id": "mazthoril",
-            "priceItemIds": [
-                  15415,
-                  8170,
-                  14551,
-                  14554
-            ],
-            "rating": 7.1,
-            "type": "Elites",
-            "zone": "Winterspring",
-            "spot": "Mazthoril",
-            "mobs": "Cobalt Mageweavers, Cobalt Scalebanes, Cobalt Wyrmkin",
-            "levelMin": 58,
-            "levelMax": 60,
-            "skinning": true,
-            "steadyGold": 28,
-            "jackpot": "Moderate",
-            "loot": "<span class=\"loot-rare\">📜 World BoE drops (occasional)</span><span class=\"loot-mat\">🧶 Blue Dragonscale, Rugged Leather <span class=\"skin-tag\">Skin</span></span>",
-            "spawns": "25–30 mobs • ~5–6 min",
-            "mageNote": "With the unavailable class-quest drop removed, treat this as a modest skinning/material route (~25–35g/hr); scales and leather are the reliable loot, while Plans/BoEs are rare upside.",
-            "contest": "Moderate",
-            "contestClass": "contest-mod",
-            "contestScore": 2,
-            "fp": "Everlook (~3 min ride)",
-            "inn": "Everlook Inn (~3 min ride)",
-            "vendor": "Everlook (~3 min ride) — Neutral Vendor & Repair.",
-            "x": 58,
-            "y": 63,
-            "rx": 8,
-            "ry": 9,
-            "fpX": 62,
-            "fpY": 36,
-            "fpName": "Everlook"
-      },
-      {
-            "id": "darkwhisper",
-            "priceItemIds": [
-                  14047,
-                  14256,
-                  14551
-            ],
-            "rating": 7.2,
-            "type": "Elites",
-            "zone": "Winterspring",
-            "spot": "Darkwhisper Gorge",
-            "mobs": "Hederine Slayers, Initiates, Manastalkers",
-            "levelMin": 60,
-            "levelMax": 60,
-            "skinning": false,
-            "steadyGold": 30,
-            "jackpot": "Moderate",
-            "loot": "<span class=\"loot-rare\">📜 Persuader / Sageblade Plans · World BoE drops (occasional)</span><span class=\"loot-mat\">🧶 Runecloth, Felcloth · Demonic Runes (BoP)</span>",
-            "spawns": "25–30 mobs • ~5–6 min",
-            "mageNote": "Without the former class-quest jackpot, this is a modest Felcloth/Runecloth route (~25–35g/hr); Demonic Runes are BoP and Plans/BoEs are rare upside, not baseline income.",
-            "contest": "Low / Mod",
-            "contestClass": "contest-mod",
-            "contestScore": 1.5,
-            "fp": "Everlook (~4.5 min ride)",
-            "inn": "Everlook Inn (~4.5 min ride)",
-            "vendor": "Everlook (~4.5 min ride) — Neutral Vendor & Repair.",
-            "x": 59,
-            "y": 80,
-            "rx": 9,
-            "ry": 11,
-            "fpX": 62,
-            "fpY": 36,
-            "fpName": "Everlook"
-      },
-      {
-            "id": "lost-rigger",
-            "priceItemIds": [
-                  14551,
-                  871,
-                  4338
-            ],
-            "rating": 8.2,
-            "type": "AoE",
-            "zone": "Tanaris",
-            "spot": "Lost Rigger Cove",
-            "mobs": "Southsea Pirates, Swashbucklers",
-            "levelMin": 43,
-            "levelMax": 46,
-            "skinning": false,
-            "steadyGold": 35,
-            "jackpot": "High",
-            "loot": "<span class=\"loot-epic\">🟣 Edgemaster's, Flurry Axe</span><span class=\"loot-mat\">🧶 Mageweave Cloth, Raw Silver</span>",
-            "spawns": "35+ mobs • Fast Respawn",
-            "mageNote": "Great Blizzard AoE; watch for netted/gunner mobs.",
-            "contest": "Moderate",
-            "contestClass": "contest-mod",
-            "contestScore": 2,
-            "fp": "Gadgetzan (~3.5 min ride)",
-            "inn": "Gadgetzan Inn (~3.5 min ride)",
-            "vendor": "Gadgetzan (~3.5 min ride) — Neutral Vendor & Repair.",
-            "x": 73,
-            "y": 46,
-            "rx": 8,
-            "ry": 8,
-            "fpX": 51,
-            "fpY": 29,
-            "fpName": "Gadgetzan"
-      },
-      {
-            "id": "twilight-camps",
-            "priceItemIds": [
-                  14047,
-                  14554,
-                  14555
-            ],
-            "rating": 8.2,
-            "type": "Single Target",
-            "zone": "Silithus",
-            "spot": "Twilight Camps",
-            "mobs": "Twilight Avengers, Geolords, Flamereavers",
-            "levelMin": 56,
-            "levelMax": 60,
-            "skinning": false,
-            "steadyGold": 55,
-            "jackpot": "High",
-            "loot": "<span class=\"loot-mat\">📜 Encrypted Twilight Texts (quest turn-ins)</span><span class=\"loot-epic\">🟣 World BoE Epics (56–60)</span><span class=\"loot-mat\">🧶 Runecloth, Cultist Sets</span>",
-            "spawns": "40+ mobs • Fast Respawn",
-            "mageNote": "Casters & healers; Counterspell & Sheep when needed.",
-            "contest": "Mod / High",
-            "contestClass": "contest-high",
-            "contestScore": 3,
-            "fp": "Cenarion Hold (~1.5 min ride)",
-            "inn": "Cenarion Hold Inn (~1.5 min ride)",
-            "vendor": "Cenarion Hold (~1.5 min ride) — Neutral Vendor & Repair.",
-            "x": 28,
-            "y": 34,
-            "rx": 12,
-            "ry": 12,
-            "fpX": 50,
-            "fpY": 36,
-            "fpName": "Cenarion Hold"
-      },
-      {
-            "id": "ungoro-devilsaurs",
-            "priceItemIds": [
-                  15417,
-                  14551
-            ],
-            "rating": 8.1,
-            "type": "Single Target",
-            "zone": "Un'Goro Crater",
-            "spot": "Devilsaur Patrols",
-            "mobs": "Devilsaur, Ironhide, Tyrant Devilsaur",
-            "levelMin": 54,
-            "levelMax": 56,
-            "skinning": true,
-            "steadyGold": 65,
-            "jackpot": "Moderate",
-            "loot": "<span class=\"loot-rare\">🦖 Devilsaur Leather (300 Skin) <span class=\"skin-tag\">Skin</span></span><span class=\"loot-epic\">🟣 World BoE Epics (52–56)</span>",
-            "spawns": "8–10 patrols • ~8–10 min",
-            "mageNote": "Immune to Fear/Polymorph; kite with Frostbolt & Blink.",
-            "contest": "High",
-            "contestClass": "contest-high",
-            "contestScore": 3.5,
-            "fp": "Marshal's Refuge (~2 min ride)",
-            "inn": "No Inn in Un'Goro",
-            "vendor": "Marshal's Refuge (~2 min ride) — Neutral Vendor & Repair.",
-            "x": 45,
-            "y": 55,
-            "rx": 22,
-            "ry": 22,
-            "fpX": 45,
-            "fpY": 6,
-            "fpName": "Marshal's Refuge"
-      },
-      {
-            "id": "legashi-satyrs",
-            "priceItemIds": [
-                  14256,
-                  14047,
-                  14551
-            ],
-            "rating": 8,
-            "type": "Single Target",
-            "zone": "Azshara",
-            "spot": "Legashi Encampment",
-            "mobs": "Legashi Satyrs, Hellcallers, Rogues",
-            "levelMin": 51,
-            "levelMax": 54,
-            "skinning": false,
-            "steadyGold": 45,
-            "jackpot": "High",
-            "loot": "<span class=\"loot-mat\">🧶 Felcloth, Runecloth</span><span class=\"loot-epic\">🟣 World BoE Epics (51–55)</span><span class=\"loot-mat\">💎 Demonic Runes (BoP)</span>",
-            "spawns": "25+ mobs • ~4–5 min",
-            "mageNote": "Very chill; Hellcallers summon Imps—burst them fast.",
-            "contest": "Low",
-            "contestClass": "contest-low",
-            "contestScore": 1,
-            "fp": "Talrendis Point (~3.5 min ride)",
-            "inn": "No Inn in Azshara",
-            "vendor": "Talrendis Point (~3.5 min ride) — Alliance Vendor & Repair.",
-            "x": 52,
-            "y": 19,
-            "rx": 9,
-            "ry": 9,
-            "fpX": 11,
-            "fpY": 77,
-            "fpName": "Talrendis Point"
-      },
-      {
-            "id": "frostsaber-rock",
-            "priceItemIds": [
-                  8170,
-                  4304,
-                  14554
-            ],
-            "rating": 7.9,
-            "type": "Single Target",
-            "zone": "Winterspring",
-            "spot": "Frostsaber Rock",
-            "mobs": "Frostsaber Stalkers, Pride Watchers, Huntresses",
-            "levelMin": 55,
-            "levelMax": 60,
-            "skinning": true,
-            "steadyGold": 50,
-            "jackpot": "High",
-            "loot": "<span class=\"loot-mat\">🧶 Rugged Leather, Thick Leather <span class=\"skin-tag\">Skin</span></span><span class=\"loot-epic\">🟣 World BoE Epics (55–60)</span>",
-            "spawns": "30+ mobs • ~4–5 min",
-            "mageNote": "Pure melee cats; super easy Frostbolt kiting.",
-            "contest": "Moderate",
-            "contestClass": "contest-mod",
-            "contestScore": 2,
-            "fp": "Everlook (~4 min ride)",
-            "inn": "Everlook Inn (~4 min ride)",
-            "vendor": "Everlook (~4 min ride) — Neutral Vendor & Repair.",
-            "x": 49,
-            "y": 14,
-            "rx": 10,
-            "ry": 8,
-            "fpX": 62,
-            "fpY": 36,
-            "fpName": "Everlook"
-      },
-      {
-            "id": "plague-lurkers",
-            "priceItemIds": [
-                  14227,
-                  14551
-            ],
-            "rating": 7.8,
-            "type": "Single Target",
-            "zone": "Western Plaguelands",
-            "spot": "Northridge / Dalson's",
-            "mobs": "Plague Lurkers, Venomous Spiders",
-            "levelMin": 54,
-            "levelMax": 55,
-            "skinning": false,
-            "steadyGold": 48,
-            "jackpot": "Moderate",
-            "loot": "<span class=\"loot-rare\">🕸️ Ironweb Spider Silk (~14%)</span><span class=\"loot-epic\">🟣 World BoE Epics (52–56)</span>",
-            "spawns": "20–25 mobs • ~4–5 min",
-            "mageNote": "Apply poison; easy single-target Frostbolt kills.",
-            "contest": "Low",
-            "contestClass": "contest-low",
-            "contestScore": 1,
-            "fp": "Chillwind Camp (~3 min ride)",
-            "inn": "No Inn in WPL (Scrolls: IF/SW)",
-            "vendor": "Chillwind Camp (~3 min ride) — Alliance Vendor & Repair.",
-            "x": 48,
-            "y": 35,
-            "rx": 10,
-            "ry": 10,
-            "fpX": 43,
-            "fpY": 85,
-            "fpName": "Chillwind Camp"
-      },
-      {
-            "id": "jaedenar",
-            "priceItemIds": [
-                  14047,
-                  14551
-            ],
-            "rating": 7.7,
-            "type": "Single Target",
-            "zone": "Felwood",
-            "spot": "Jaedenar (Outside)",
-            "mobs": "Jaedenar Cultists, Enforcers, Adepts",
-            "levelMin": 50,
-            "levelMax": 53,
-            "skinning": false,
-            "steadyGold": 40,
-            "jackpot": "High",
-            "loot": "<span class=\"loot-mat\">🧶 Runecloth</span><span class=\"loot-epic\">🟣 World BoE Epics (50–54)</span>",
-            "spawns": "30+ mobs • ~4–5 min",
-            "mageNote": "Adepts heal; Counterspell or burst them down.",
-            "contest": "Low",
-            "contestClass": "contest-low",
-            "contestScore": 1,
-            "fp": "Talonbranch Glade (~2.5 min ride)",
-            "inn": "No Inn in Felwood",
-            "vendor": "Talonbranch Glade (~2.5 min ride) — Alliance Vendor.",
-            "x": 36,
-            "y": 58,
-            "rx": 8,
-            "ry": 9,
-            "fpX": 62,
-            "fpY": 24,
-            "fpName": "Talonbranch"
-      },
-      {
-            "id": "gahrron",
-            "priceItemIds": [
-                  14047,
-                  14554
-            ],
-            "rating": 7.5,
-            "type": "AoE",
-            "zone": "Western Plaguelands",
-            "spot": "Gahrron's Withering",
-            "mobs": "Skeletal Flayers, Rotting Cadavers",
-            "levelMin": 55,
-            "levelMax": 57,
-            "skinning": false,
-            "steadyGold": 35,
-            "jackpot": "High",
-            "loot": "<span class=\"loot-mat\">🧶 Runecloth, Scourgestones</span><span class=\"loot-epic\">🟣 World BoE Epics (55–58)</span>",
-            "spawns": "30+ mobs • ~4–5 min",
-            "mageNote": "Good AoE alternative when Sorrow Hill is packed.",
-            "contest": "Moderate",
-            "contestClass": "contest-mod",
-            "contestScore": 2,
-            "fp": "Chillwind Camp (~4 min ride)",
-            "inn": "No Inn in WPL",
-            "vendor": "Chillwind Camp (~4 min ride) — Alliance Vendor & Repair.",
-            "x": 63,
-            "y": 58,
-            "rx": 7,
-            "ry": 7,
-            "fpX": 43,
-            "fpY": 85,
-            "fpName": "Chillwind Camp"
-      },
-      {
-            "id": "owl-wing",
-            "priceItemIds": [
-                  14554
-            ],
-            "rating": 7,
-            "type": "Single Target",
-            "zone": "Winterspring",
-            "spot": "Owl Wing Thicket",
-            "mobs": "Raging Owlbeasts, Crazed Owlbeasts, Berserk Owlbeasts",
-            "levelMin": 56,
-            "levelMax": 59,
-            "skinning": false,
-            "steadyGold": 22,
-            "jackpot": "High",
-            "loot": "<span class=\"loot-epic\">🟣 World BoE Epics (55–60)</span><span class=\"loot-mat\">💰 Vendor Trash</span>",
-            "spawns": "25–30 mobs • ~4–5 min",
-            "mageNote": "Cast Moonfire & Rejuvenation; Counterspell heals.",
-            "contest": "Low",
-            "contestClass": "contest-low",
-            "contestScore": 1,
-            "fp": "Everlook (~3.5 min ride)",
-            "inn": "Everlook Inn (~3.5 min ride)",
-            "vendor": "Everlook (~3.5 min ride) — Neutral Vendor & Repair.",
-            "x": 65,
-            "y": 60,
-            "rx": 8,
-            "ry": 8,
-            "fpX": 62,
-            "fpY": 36,
-            "fpName": "Everlook"
-      },
-      {
-            "id": "dust-stormers",
-            "priceItemIds": [
-                  7069,
-                  7081,
-                  14554
-            ],
-            "rating": 8.2,
-            "type": "Single Target",
-            "zone": "Silithus",
-            "spot": "Northwest Loop",
-            "mobs": "Dust Stormers",
-            "levelMin": 55,
-            "levelMax": 57,
-            "skinning": false,
-            "steadyGold": 67,
-            "jackpot": "High",
-            "loot": "<span class=\"loot-epic\">🟣 World BoE Epics (55–57)</span><span class=\"loot-mat\">⚡ Elemental Air / Breath of Wind</span>",
-            "spawns": "20–25 mobs • ~5 min",
-            "mageNote": "Not Frost immune. Casts Lightning Cloud AoE—kite & burst single target.",
-            "contest": "Moderate",
-            "contestClass": "contest-mod",
-            "contestScore": 2,
-            "fp": "Cenarion Hold (~2 min ride)",
-            "inn": "Cenarion Hold Inn (~2 min ride)",
-            "vendor": "Cenarion Hold (~2 min ride) — Neutral Vendor & Repair.",
-            "x": 26,
-            "y": 22,
-            "rx": 10,
-            "ry": 10,
-            "fpX": 50,
-            "fpY": 36,
-            "fpName": "Cenarion Hold"
-      },
-      {
-            "id": "zul-mashar",
-            "priceItemIds": [
-                  12804,
-                  14047,
-                  14554
-            ],
-            "rating": 9,
-            "type": "Single Target",
-            "zone": "Eastern Plaguelands",
-            "spot": "Zul'Mashar (NE)",
-            "mobs": "Mossflayer Shadowhunters, Cannibals, Scouts",
-            "levelMin": 57,
-            "levelMax": 59,
-            "skinning": false,
-            "steadyGold": 75,
-            "jackpot": "Very High",
-            "loot": "<span class=\"loot-epic\">🟣 World BoE Epics (55–60)</span><span class=\"loot-mat\">🟢 Powerful Mojo (~1.6g+) • 🧵 Runecloth • 📦 Chests</span>",
-            "spawns": "35+ mobs • ~5 min",
-            "mageNote": "Pull Cannibals 1-by-1 (Hex); slow Scouts so they don't flee; skip center undead.",
-            "contest": "High",
-            "contestClass": "contest-high",
-            "contestScore": 3,
-            "fp": "Light's Hope Chapel (~3 min ride)",
-            "inn": "Light's Hope Chapel (~3 min ride)",
-            "vendor": "Light's Hope Chapel (~3 min ride) — Neutral Vendor & Repair.",
-            "x": 64,
-            "y": 20,
-            "rx": 10,
-            "ry": 10,
-            "fpX": 81,
-            "fpY": 59,
-            "fpName": "Light's Hope"
-      },
-      {
-            "id": "felguard-sentries",
-            "priceItemIds": [
-                  14256,
-                  14047,
-                  14554
-            ],
-            "rating": 7.6,
-            "type": "Single Target",
-            "zone": "Blasted Lands",
-            "spot": "North of Dark Portal",
-            "mobs": "Felguard Sentries",
-            "levelMin": 55,
-            "levelMax": 57,
-            "skinning": false,
-            "steadyGold": 45,
-            "jackpot": "High",
-            "loot": "<span class=\"loot-epic\">🟣 World BoE Epics (55–57)</span><span class=\"loot-mat\">🟣 Felcloth • 🧵 Runecloth • 💰 Vendor Trash</span>",
-            "spawns": "20–25 mobs • ~5 min",
-            "mageNote": "Low-downtime single-target farm; easy kiting.",
-            "contest": "Low",
-            "contestClass": "contest-low",
-            "contestScore": 1,
-            "fp": "Nethergarde Keep (~2.5 min ride)",
-            "inn": "Nethergarde Keep (~2.5 min ride)",
-            "vendor": "Nethergarde Keep (~2.5 min ride) — Alliance Vendor & Repair.",
-            "x": 54,
-            "y": 46,
-            "rx": 8,
-            "ry": 8,
-            "fpX": 65,
-            "fpY": 24,
-            "fpName": "Nethergarde Keep"
-      },
-      {
-            "id": "felguard-sentinels",
-            "priceItemIds": [
-                  14256,
-                  14047,
-                  284871,
-            ],
-            "rating": 8.4,
-            "type": "Single Target",
-            "zone": "Mount Hyjal",
-            "spot": "Felblood Scar (South)",
-            "mobs": "Felguard Sentinels",
-            "levelMin": 58,
-            "levelMax": 60,
-            "skinning": true,
-            "steadyGold": 65,
-            "jackpot": "Very High",
-            "loot": "<span class=\"loot-rare\">📜 Recipe: Transmute Legionite</span><span class=\"loot-mat\">🟣 Felcloth • 🧵 Runecloth</span>",
-            "spawns": "30+ mobs • ~5 min",
-            "mageNote": "Skin nearby Defiling Hounds for extra Felhide.",
-            "contest": "Moderate",
-            "contestClass": "contest-mod",
-            "contestScore": 2,
-            "fp": "Everlook (Winterspring, ~5 min ride)",
-            "inn": "Everlook Inn (~5 min ride)",
-            "vendor": "Everlook (~5 min ride) — Neutral Vendor & Repair.",
-            "x": 45,
-            "y": 73,
-            "rx": 10,
-            "ry": 10,
-            "fpX": 62,
-            "fpY": 36,
-            "fpName": "Everlook"
-      },
-      {
-            "id": "jadefire-run",
-            "priceItemIds": [
-                  14551
-            ],
-            "rating": 7.8,
-            "type": "Single Target",
-            "zone": "Felwood",
-            "spot": "Jadefire Run",
-            "mobs": "Jadefire Satyrs",
-            "levelMin": 48,
-            "levelMax": 54,
-            "skinning": false,
-            "steadyGold": 42,
-            "jackpot": "High",
-            "loot": "<span class=\"loot-mat\">Vendor trash</span><span class=\"loot-epic\">World BoEs</span>",
-            "spawns": "Jadefire Run camp loop",
-            "mageNote": "Single-target route through the satyr camps.",
-            "contest": "Low",
-            "contestClass": "contest-low",
-            "contestScore": 1,
-            "fp": "Talonbranch",
-            "inn": "No Inn in Felwood",
-            "vendor": "Talonbranch Glade — Vendor & Repair.",
-            "x": 41,
-            "y": 17,
-            "rx": 10,
-            "ry": 9,
-            "fpX": 62,
-            "fpY": 24,
-            "fpName": "Talonbranch"
-      },
-      {
-            "id": "corins-crossing",
-            "priceItemIds": [
-                  14047,
-                  14554
-            ],
-            "rating": 8.1,
-            "type": "Single Target",
-            "zone": "Eastern Plaguelands",
-            "spot": "Corin's Crossing / Plaguewood",
-            "mobs": "Carrion Grub, Dark Caster, Gibbering Ghoul (3,644–3,758 HP), Living Decay, Vile Tutor, Dark Summoner",
-            "levelMin": 54,
-            "levelMax": 58,
-            "skinning": false,
-            "steadyGold": 50,
-            "jackpot": "High",
-            "loot": "<span class=\"loot-mat\">Runecloth, Scourgestones</span><span class=\"loot-epic\">World BoEs</span>",
-            "spawns": "Corin's Crossing / Plaguewood circuit",
-            "mageNote": "Single-target route; watch for clustered undead pulls.",
-            "contest": "Moderate",
-            "contestClass": "contest-mod",
-            "contestScore": 2,
-            "fp": "Light's Hope",
-            "inn": "Light's Hope Chapel",
-            "vendor": "Light's Hope Chapel — Neutral Vendor & Repair.",
-            "x": 55,
-            "y": 65,
-            "rx": 10,
-            "ry": 9,
-            "fpX": 81,
-            "fpY": 59,
-            "fpName": "Light's Hope"
-      },
-      {
-            "id": "firetail-scorpids",
-            "priceItemIds": [
-                  15408,
-                  8170,
-                  19933
-            ],
-            "rating": 8,
-            "type": "Single Target",
-            "zone": "Burning Steppes",
-            "spot": "Southwest (Firetail Scorpids)",
-            "mobs": "Firetail Scorpids",
-            "levelMin": 56,
-            "levelMax": 57,
-            "skinning": true,
-            "steadyGold": 55,
-            "jackpot": "Low",
-            "loot": "<span class=\"loot-mat\">Heavy Scorpid Scales, Rugged Leather, Glowing Scorpid Blood (~36s/kill with 285+ Skinning)</span>",
-            "spawns": "Firetail Scorpid camp loop",
-            "mageNote": "Skinning 285+ adds value; keep pulls to single targets.",
-            "contest": "Low",
-            "contestClass": "contest-low",
-            "contestScore": 1,
-            "fp": "Morgan's Vigil (~3 min ride)",
-            "inn": "No Inn in Burning Steppes",
-            "vendor": "Morgan's Vigil — Vendor & Repair.",
-            "x": 38,
-            "y": 62,
-            "rx": 10,
-            "ry": 9,
-            "fpX": 84,
-            "fpY": 68,
-            "fpName": "Morgan's Vigil"
-      },
-      {
-            "id": "surf-glider-turtles",
-            "priceItemIds": [
-                  7973,
-                  13926,
-                  7971,
-                  8167,
-                  4304,
-                  8170
-            ],
-            "rating": 7.7,
-            "type": "Single Target",
-            "zone": "Tanaris",
-            "spot": "South & East Coast (Surf Gliders)",
-            "mobs": "Surf Glider (Turtles)",
-            "levelMin": 47,
-            "levelMax": 50,
-            "skinning": true,
-            "steadyGold": 50,
-            "jackpot": "Moderate",
-            "loot": "<span class=\"loot-rare\">🦪 Big-mouth Clams (Golden/Black Pearls)</span><span class=\"loot-mat\">🐢 Turtle Scale, Thick/Rugged Leather <span class=\"skin-tag\">Skin</span></span>",
-            "spawns": "South & East beaches • fast loop",
-            "mageNote": "~50g/hr with Skinning (250+); ~20–30g/hr without. Easy Frostbolt kills.",
-            "contest": "Low",
-            "contestClass": "contest-low",
-            "contestScore": 1,
-            "fp": "Gadgetzan (~4 min ride)",
-            "inn": "Gadgetzan Inn (~4 min ride)",
-            "vendor": "Gadgetzan (~4 min ride) — Neutral Vendor & Repair.",
-            "x": 68,
-            "y": 80,
-            "rx": 10,
-            "ry": 10,
-            "fpX": 51,
-            "fpY": 29,
-            "fpName": "Gadgetzan"
-      },
-      {
-            "id": "ungoro-fire-plume",
-            "priceItemIds": [
-                  7078,
-                  7068,
-                  7077
-            ],
-            "rating": 7.9,
-            "type": "Single Target",
-            "zone": "Un'Goro Crater",
-            "spot": "Fire Plume Ridge",
-            "mobs": "Living Blaze, Scorching Elemental",
-            "levelMin": 53,
-            "levelMax": 55,
-            "skinning": false,
-            "steadyGold": 55,
-            "jackpot": "Low",
-            "loot": "<span class=\"loot-rare\">🔥 Essence of Fire (~5%)</span><span class=\"loot-mat\">Elemental Fire (~12%) · Heart of Fire (~12%)</span>",
-            "spawns": "Center volcano slopes • ~4–5 min",
-            "mageNote": "Fire elementals take full Frost damage; great single-target farm.",
-            "contest": "Moderate",
-            "contestClass": "contest-mod",
-            "contestScore": 2,
-            "fp": "Marshal's Refuge (~2 min ride)",
-            "inn": "No Inn in Un'Goro",
-            "vendor": "Marshal's Refuge (~2 min ride) — Neutral Vendor & Repair.",
-            "x": 50,
-            "y": 50,
-            "rx": 10,
-            "ry": 10,
-            "fpX": 45,
-            "fpY": 6,
-            "fpName": "Marshal's Refuge"
-      },
-      {
-            "id": "silithus-stonelash-scorpids",
-            "priceItemIds": [
-                  15408,
-                  8170,
-                  19933
-            ],
-            "rating": 7.8,
-            "type": "Single Target",
-            "zone": "Silithus",
-            "spot": "South-Central (Stonelash Scorpids)",
-            "mobs": "Stonelash Flayer, Pincer, Rock Stalker",
-            "levelMin": 54,
-            "levelMax": 57,
-            "skinning": true,
-            "steadyGold": 55,
-            "jackpot": "Low",
-            "loot": "<span class=\"loot-rare\">💎 Pristine Scale · Glowing Scorpid Blood (17%)</span><span class=\"loot-mat\">Heavy Scorpid Scale (40%), Rugged Leather <span class=\"skin-tag\">Skin</span></span>",
-            "spawns": "Open desert loop • high density",
-            "mageNote": "Requires Skinning; very low competition and easy kiting.",
-            "contest": "Low",
-            "contestClass": "contest-low",
-            "contestScore": 1,
-            "fp": "Cenarion Hold (~2 min ride)",
-            "inn": "Cenarion Hold Inn (~2 min ride)",
-            "vendor": "Cenarion Hold (~2 min ride) — Neutral Vendor & Repair.",
-            "x": 41.8,
-            "y": 64.5,
-            "rx": 10,
-            "ry": 10,
-            "fpX": 50,
-            "fpY": 36,
-            "fpName": "Cenarion Hold"
-      },
-      {
-            "id": "silithus-desert-rumblers",
-            "priceItemIds": [
-                  7076,
-                  7067,
-                  7912,
-                  8150
-            ],
-            "rating": 7.7,
-            "type": "Single Target",
-            "zone": "Silithus",
-            "spot": "The Crystal Vale (NW)",
-            "mobs": "Desert Rumbler (Earth Elementals)",
-            "levelMin": 55,
-            "levelMax": 57,
-            "skinning": false,
-            "steadyGold": 50,
-            "jackpot": "Low",
-            "loot": "<span class=\"loot-rare\">🪨 Essence of Earth (~4%)</span><span class=\"loot-mat\">Elemental Earth (~9–10%) · Solid Stone · Deeprock Salt</span>",
-            "spawns": "NW Crystal Vale • ~5 min",
-            "mageNote": "~50g/hr single target; no professions required.",
-            "contest": "Moderate",
-            "contestClass": "contest-mod",
-            "contestScore": 2,
-            "fp": "Cenarion Hold (~2.5 min ride)",
-            "inn": "Cenarion Hold Inn (~2.5 min ride)",
-            "vendor": "Cenarion Hold (~2.5 min ride) — Neutral Vendor & Repair.",
-            "x": 24,
-            "y": 18,
-            "rx": 10,
-            "ry": 10,
-            "fpX": 50,
-            "fpY": 36,
-            "fpName": "Cenarion Hold"
-      },
-      {
-            "id": "winterspring-winterfall-furbolgs",
-            "priceItemIds": [
-                  12820,
-                  14047
-            ],
-            "rating": 7.5,
-            "type": "Single Target",
-            "zone": "Winterspring",
-            "spot": "Winterfall Village",
-            "mobs": "Winterfall Furbolgs",
-            "levelMin": 54,
-            "levelMax": 57,
-            "skinning": false,
-            "steadyGold": 40,
-            "jackpot": "Low",
-            "loot": "<span class=\"loot-rare\">🧪 Winterfall Firewater (~10%)</span><span class=\"loot-mat\">🧶 Runecloth · Timbermaw Rep</span>",
-            "spawns": "Winterfall Village • ~5 min respawn",
-            "mageNote": "Easy single-target kills; good dual gold + Timbermaw/Wintersaber rep.",
-            "contest": "Moderate",
-            "contestClass": "contest-mod",
-            "contestScore": 2,
-            "fp": "Everlook (~1.5 min ride)",
-            "inn": "Everlook Inn (~1.5 min ride)",
-            "vendor": "Everlook (~1.5 min ride) — Neutral Vendor & Repair.",
-            "x": 67,
-            "y": 37,
-            "rx": 9,
-            "ry": 9,
-            "fpX": 62,
-            "fpY": 36,
-            "fpName": "Everlook"
-      },
-      {
-            "id": "fungal-vale",
-            "priceItemIds": [
-                  13499,
-                  14047,
-                  14554
-            ],
-            "rating": 7.7,
-            "type": "Single Target",
-            "zone": "Eastern Plaguelands",
-            "spot": "Fungal Vale",
-            "mobs": "Dark Summoners, Dark Adepts, Shadow Mages, Abominations",
-            "levelMin": 57,
-            "levelMax": 60,
-            "skinning": false,
-            "steadyGold": 27,
-            "jackpot": "High",
-            "loot": "<span class=\"loot-rare\">Recipe: Greater Shadow Protection Potion</span><span class=\"loot-mat\">Runecloth, 3 Chest Spawns</span><span class=\"loot-epic\">Lvl 55–60 BoEs</span>",
-            "spawns": "Fungal Vale circuit · 3 chest spawns",
-            "mageNote": "Watch the caster groups and avoid overpulling Abominations.",
-            "contest": "Moderate",
-            "contestClass": "contest-mod",
-            "contestScore": 2,
-            "fp": "Light's Hope Chapel (~4 min ride)",
-            "inn": "No Inn in EPL",
-            "vendor": "Light's Hope Chapel — Neutral Vendor & Repair.",
-            "x": 35,
-            "y": 40,
-            "rx": 10,
-            "ry": 9,
-            "fpX": 81,
-            "fpY": 59,
-            "fpName": "Light's Hope"
-      },
-      {
-            "id": "scarlet-spellbinder",
-            "priceItemIds": [
-                  16252,
-                  14047
-            ],
-            "rating": 6.9,
-            "type": "Single Target",
-            "zone": "Western Plaguelands",
-            "spot": "Hearthglen — Scarlet Spellbinder route",
-            "mobs": "Scarlet Spellbinders (2,631–2,714 HP)",
-            "levelMin": 57,
-            "levelMax": 58,
-            "skinning": false,
-            "steadyGold": 4,
-            "killsPerHour": 35,
-            "formulaDropRate": 0.0019,
-            "formulaValue": 412,
-            "jackpot": "Very High",
-            "loot": "<span class=\"loot-rare\">📜 Formula: Enchant Weapon - Crusader (412g)</span><span class=\"loot-mat\">🧶 Runecloth, Vendor Trash</span>",
-            "spawns": "~9 sparse spawns • ~5–7 min",
-            "mageNote": "Counterspell/LoS casts; pull 1 at a time (~35 kills/hr).",
-            "contest": "High",
-            "contestClass": "contest-high",
-            "contestScore": 3.5,
-            "fp": "Chillwind Camp (~5 min ride)",
-            "inn": "No Inn in WPL",
-            "vendor": "Chillwind Camp or Light's Hope Chapel — Vendor & Repair.",
-            "x": 54.3,
-            "y": 35.5,
-            "rx": 8,
-            "ry": 8,
-            "fpX": 43,
-            "fpY": 85,
-            "fpName": "Chillwind Camp"
-      },
-      {
-            "id": "deadwind-warlock",
-            "priceItemIds": [
-                  16246,
-                  14047
-],
-            "rating": 6.8,
-            "type": "Single Target",
-            "zone": "Deadwind Pass",
-            "spot": "Southeast Deadwind Ogre camp",
-            "mobs": "Deadwind Warlocks",
-            "levelMin": 57,
-            "levelMax": 58,
-            "skinning": false,
-            "steadyGold": 8,
-            "killsPerHour": 25,
-            "formulaDropRate": 0.008,
-            "formulaValue": 119,
-            "jackpot": "Very High",
-            "loot": "<span class=\"loot-rare\">📜 Formula: Enchant Bracer - Superior Strength (119g)</span><span class=\"loot-mat\">🧶 Runecloth</span>",
-            "spawns": "~5 spawns • ~10 min respawn",
-            "mageNote": "Counterspell Shadow Bolt/Immolate; kite 1 at a time (~25 kills/hr).",
-            "contest": "Moderate",
-            "contestClass": "contest-mod",
-            "contestScore": 2,
-            "fp": "Darkshire / Stonard (long ride)",
-            "inn": "No local Inn (Portal: Blasted Lands)",
-            "vendor": "Darkshire (Alliance) or Stonard (Horde) — Vendor & Repair.",
-            "x": 62.8,
-            "y": 75.6,
-            "rx": 7,
-            "ry": 7,
-            "fpX": 65,
-            "fpY": 24,
-            "fpName": "Darkshire / Stonard"
-      },
-      {
-            "id": "blasted-lands-beasts",
-            "priceItemIds": [
-                  8394,
-                  8396,
-                  8393,
-                  8391,
-                  8392
-            ],
-            "showPriceBreakdown": true,
-            "rating": 8,
-            "type": "Single Target",
-            "zone": "Blasted Lands",
-            "spot": "Beasts (all except Felhounds)",
-            "mobs": "Ashmane Boar, Redstone Basilisk, Black Slayer, Scorpok Stinger, Snickerfang Hyena",
-            "levelMin": 46,
-            "levelMax": 55,
-            "skinning": false,
-            "steadyGold": 68,
-            "jackpot": "Moderate",
-            "loot": "<span class=\"loot-mat\">Basilisk Brain · Vulture Gizzard · Scorpok Pincer · Snickerfang Jowl · Blasted Boar Lung</span>",
-            "spawns": "Claim one spawn cluster; compete across multiple layers",
-            "mageNote": "~40–75g/hr; tested ~68–70g/hr uncontested. Very consistent demand around raid times (~5 PM+ server), but heavily farmed across layers.",
-            "contest": "High",
-            "contestClass": "contest-high",
-            "contestScore": 3,
-            "fp": "Nethergarde Keep",
-            "inn": "No Inn (Mage Portal to Blasted Lands)",
-            "vendor": "Nethergarde Keep — Vendor & Repair.",
-            "x": 48,
-            "y": 48,
-            "rx": 12,
-            "ry": 12,
-            "fpX": 65,
-            "fpY": 24,
-            "fpName": "Nethergarde"
-      },
-      {
-            "id": "felwood-warpwood-cave",
-            "priceItemIds": [
-                  12803
-            ],
-            "rating": 8,
-            "type": "Single Target",
-            "zone": "Felwood",
-            "spot": "Northern Cave — Warpwood Saplings / Moss Flayers / Shredders",
-            "mobs": "Warpwood Saplings, Warpwood Moss Flayers, Warpwood Shredders",
-            "levelMin": 52,
-            "levelMax": 55,
-            "skinning": false,
-            "steadyGold": 60,
-            "jackpot": "Moderate",
-            "loot": "<span class=\"loot-mat\">Living Essence (~7/hr tested) · Vendor loot · Herbs / ore (70g/hr with Mining)</span>",
-            "spawns": "Northern cave circuit",
-            "mageNote": "~50–70g/hr (up to ~70g/hr with Mining). Easier and higher drop rate than Mount Hyjal's Tainted Grovewalkers.",
-            "contest": "Moderate",
-            "contestClass": "contest-mod",
-            "contestScore": 2,
-            "fp": "Talonbranch Glade",
-            "inn": "No Inn in Felwood",
-            "vendor": "Talonbranch Glade — Vendor & Repair.",
-            "x": 60,
-            "y": 12,
-            "rx": 8,
-            "ry": 8,
-            "fpX": 62,
-            "fpY": 24,
-            "fpName": "Talonbranch"
-      },
-      {
-            "id": "felwood-toxic-horrors",
-            "priceItemIds": [
-                  7080
-            ],
-            "rating": 7.8,
-            "type": "Single Target",
-            "zone": "Felwood",
-            "spot": "Irontree Woods (Toxic Horrors)",
-            "mobs": "Toxic Horrors",
-            "levelMin": 53,
-            "levelMax": 54,
-            "skinning": false,
-            "steadyGold": 50,
-            "jackpot": "High",
-            "loot": "<span class=\"loot-rare\">Essence of Water (18% drop rate)</span>",
-            "spawns": "Irontree Woods loop",
-            "mageNote": "50+g/hr, up to 100g+/hr uncontested. Extremely contested / PvP hotspot at peak hours; best late at night. Shadow-nerf reports exist.",
-            "contest": "Very High",
-            "contestClass": "contest-high",
-            "contestScore": 4,
-            "fp": "Talonbranch Glade",
-            "inn": "No Inn in Felwood",
-            "vendor": "Talonbranch Glade — Vendor & Repair.",
-            "x": 54,
-            "y": 18,
-            "rx": 8,
-            "ry": 8,
-            "fpX": 62,
-            "fpY": 24,
-            "fpName": "Talonbranch"
-      },
-      {
-            "id": "felwood-entropic-beasts",
-            "priceItemIds": [
-                  7068,
-                  7077,
-                  7078
-            ],
-            "rating": 7.6,
-            "type": "Single Target",
-            "zone": "Felwood",
-            "spot": "Entropic Beasts & Entropic Horrors",
-            "mobs": "Entropic Beasts, Entropic Horrors",
-            "levelMin": 52,
-            "levelMax": 54,
-            "skinning": false,
-            "steadyGold": 40,
-            "jackpot": "Moderate",
-            "loot": "<span class=\"loot-mat\">Elemental Fire (18%) · Heart of Fire (18%) · Essence of Fire (6%)</span>",
-            "spawns": "Felwood fire-elemental circuit",
-            "mageNote": "~30–50g/hr; very low competition and a chill single-target farm.",
-            "contest": "Low",
-            "contestClass": "contest-low",
-            "contestScore": 1,
-            "fp": "Talonbranch Glade",
-            "inn": "No Inn in Felwood",
-            "vendor": "Talonbranch Glade — Vendor & Repair.",
-            "x": 38,
-            "y": 58,
-            "rx": 8,
-            "ry": 8,
-            "fpX": 62,
-            "fpY": 24,
-            "fpName": "Talonbranch"
-      },
-      {
-            "id": "noxious-glade",
-            "priceItemIds": [
-                  14047,
-                  14554
-],
-            "rating": 7.9,
-            "type": "Single Target",
-            "zone": "Eastern Plaguelands",
-            "spot": "Noxious Glade",
-            "mobs": "Death Singers, Diseased Flayers, Dread Weavers",
-            "levelMin": 57,
-            "levelMax": 60,
-            "skinning": false,
-            "steadyGold": 30,
-            "jackpot": "High",
-            "loot": "<span class=\"loot-rare\">Recipe: Greater Shadow Protection Potion</span><span class=\"loot-mat\">Runecloth, 3–4 Chest Spawns</span><span class=\"loot-epic\">Lvl 55–60 BoEs</span>",
-            "spawns": "Noxious Glade circuit · 3–4 chest spawns",
-            "mageNote": "Single-target route through the undead groups; mind Dread Weavers.",
-            "contest": "Low",
-            "contestClass": "contest-low",
-            "contestScore": 1,
-            "fp": "Light's Hope Chapel (~2 min ride)",
-            "inn": "No Inn in EPL",
-            "vendor": "Light's Hope Chapel — Neutral Vendor & Repair.",
-            "x": 75,
-            "y": 42,
-            "rx": 10,
-            "ry": 9,
-            "fpX": 81,
-            "fpY": 59,
-            "fpName": "Light's Hope"
-      }
+  {
+    "id": "vilebranch-shadowcaster",
+    "priceItemIds": [
+      16214,
+      4338,
+      8153,
+      1520
+    ],
+    "rating": 7.5,
+    "type": "Elites",
+    "zone": "The Hinterlands",
+    "spot": "Jintha’Alor, Third Terrace",
+    "mobs": "Vilebranch Shadowcasters (Elite)",
+    "levelMin": 47,
+    "levelMax": 48,
+    "skinning": false,
+    "steadyGold": 15,
+    "killsPerHour": 35,
+    "formulaDropRate": 0.0098,
+    "formulaValue": 47,
+    "jackpot": "Very High",
+    "loot": "<span class=\"loot-rare\">📜 Formula: Enchant Bracer - Greater Intellect (47g)</span><span class=\"loot-mat\">🧶 Mageweave, Wildvine, Troll Sweat</span>",
+    "spawns": "9–10 spawns • ~15 min respawn",
+    "mageNote": "Shadow Bolt & Shrink; Sheep/kite 1 at a time (~35 kills/hr).",
+    "contest": "Moderate",
+    "contestClass": "contest-mod",
+    "contestScore": 2,
+    "fp": "Revantusk Village (~20 map units)",
+    "inn": "Revantusk Village (Horde)",
+    "vendor": "Revantusk Village — Horde Inn, Vendor & Repair; Aerie Peak is the Alliance hub.",
+    "x": 65,
+    "y": 71,
+    "rx": 8,
+    "ry": 8,
+    "fpX": 82,
+    "fpY": 82,
+    "fpName": "Revantusk"
+  },
+  {
+    "id": "tyrs-hand",
+    "priceItemIds": [
+      14047,
+      14555,
+      14554,
+      14557,
+      12717
+    ],
+    "rating": 8.6,
+    "type": "Elites",
+    "zone": "Eastern Plaguelands",
+    "spot": "Tyr's Hand",
+    "mobs": "Scarlet Archmages (5,490–5,847 HP), Praetorians, Wardens",
+    "levelMin": 55,
+    "levelMax": 58,
+    "skinning": false,
+    "steadyGold": 45,
+    "jackpot": "Very High",
+    "loot": "<span class=\"loot-epic\">🟣 Lion Horn, Alcor's, Cloudkeeper</span><span class=\"loot-rare\">📜 Lionheart Plans</span><span class=\"loot-mat\">🧶 Runecloth, Raw Silver</span>",
+    "spawns": "40+ mobs • ~5–6 min",
+    "mageNote": "Watch for Archmage Fireballs & Spellbinder silences.",
+    "contest": "Very High",
+    "contestClass": "contest-high",
+    "contestScore": 4,
+    "fp": "Light's Hope Chapel (~3.5 min ride)",
+    "inn": "No Inn in EPL (Scrolls: WPL/UC/IF)",
+    "vendor": "Light's Hope Chapel (~3.5 min ride) — Neutral Vendor & Repair.",
+    "x": 82,
+    "y": 80,
+    "rx": 9,
+    "ry": 9,
+    "fpX": 81,
+    "fpY": 59,
+    "fpName": "Light's Hope"
+  },
+  {
+    "id": "tainted-scar",
+    "priceItemIds": [
+      14047,
+      14554,
+      14555
+    ],
+    "rating": 6.4,
+    "type": "Elites",
+    "zone": "Blasted Lands",
+    "spot": "The Tainted Scar",
+    "mobs": "Felguard Elites, Dreadlords, Doomguard Commander",
+    "levelMin": 58,
+    "levelMax": 60,
+    "skinning": false,
+    "steadyGold": 30,
+    "jackpot": "Very High",
+    "loot": "<span class=\"loot-epic\">🟣 World BoE Epics (56–60)</span><span class=\"loot-mat\">🧶 Runecloth · Demonic Runes (BoP)</span>",
+    "spawns": "20–25 mobs • ~5–6 min",
+    "mageNote": "Dreadlords sleep/fear; kite with Frostbolt & Nova.",
+    "contest": "Low",
+    "contestClass": "contest-low",
+    "contestScore": 1,
+    "fp": "Nethergarde Keep (~2 min ride)",
+    "inn": "No Inn (Mage Portal to Blasted Lands)",
+    "vendor": "Nethergarde Keep (~2 min ride) — Alliance Vendor & Repair.",
+    "x": 33,
+    "y": 48,
+    "rx": 10,
+    "ry": 11,
+    "fpX": 65,
+    "fpY": 24,
+    "fpName": "Nethergarde"
+  },
+  {
+    "id": "mazthoril",
+    "priceItemIds": [
+      15415,
+      8170,
+      14551,
+      14554
+    ],
+    "rating": 6.7,
+    "type": "Elites",
+    "zone": "Winterspring",
+    "spot": "Mazthoril",
+    "mobs": "Cobalt Mageweavers, Cobalt Scalebanes, Cobalt Wyrmkin",
+    "levelMin": 58,
+    "levelMax": 60,
+    "skinning": true,
+    "steadyGold": 28,
+    "jackpot": "Moderate",
+    "loot": "<span class=\"loot-rare\">📜 World BoE drops (occasional)</span><span class=\"loot-mat\">🧶 Blue Dragonscale, Rugged Leather <span class=\"skin-tag\">Skin</span></span>",
+    "spawns": "25–30 mobs • ~5–6 min",
+    "mageNote": "With the unavailable class-quest drop removed, treat this as a modest skinning/material route (~25–35g/hr); scales and leather are the reliable loot, while Plans/BoEs are rare upside.",
+    "contest": "Moderate",
+    "contestClass": "contest-mod",
+    "contestScore": 2,
+    "fp": "Everlook (~3 min ride)",
+    "inn": "Everlook Inn (~3 min ride)",
+    "vendor": "Everlook (~3 min ride) — Neutral Vendor & Repair.",
+    "x": 58,
+    "y": 63,
+    "rx": 8,
+    "ry": 9,
+    "fpX": 62,
+    "fpY": 36,
+    "fpName": "Everlook"
+  },
+  {
+    "id": "darkwhisper",
+    "priceItemIds": [
+      14047,
+      14256,
+      14551
+    ],
+    "rating": 7.9,
+    "type": "Elites",
+    "zone": "Winterspring",
+    "spot": "Darkwhisper Gorge",
+    "mobs": "Hederine Slayers, Initiates, Manastalkers",
+    "levelMin": 60,
+    "levelMax": 60,
+    "skinning": false,
+    "steadyGold": 30,
+    "jackpot": "Moderate",
+    "loot": "<span class=\"loot-rare\">📜 Persuader / Sageblade Plans · World BoE drops (occasional)</span><span class=\"loot-mat\">🧶 Runecloth, Felcloth · Demonic Runes (BoP)</span>",
+    "spawns": "25–30 mobs • ~5–6 min",
+    "mageNote": "Without the former class-quest jackpot, this is a modest Felcloth/Runecloth route (~25–35g/hr); Demonic Runes are BoP and Plans/BoEs are rare upside, not baseline income.",
+    "contest": "Low / Mod",
+    "contestClass": "contest-mod",
+    "contestScore": 1.5,
+    "fp": "Everlook (~4.5 min ride)",
+    "inn": "Everlook Inn (~4.5 min ride)",
+    "vendor": "Everlook (~4.5 min ride) — Neutral Vendor & Repair.",
+    "x": 59,
+    "y": 80,
+    "rx": 9,
+    "ry": 11,
+    "fpX": 62,
+    "fpY": 36,
+    "fpName": "Everlook"
+  },
+  {
+    "id": "lost-rigger",
+    "priceItemIds": [
+      14551,
+      871,
+      4338
+    ],
+    "rating": 8.7,
+    "type": "AoE",
+    "zone": "Tanaris",
+    "spot": "Lost Rigger Cove",
+    "mobs": "Southsea Pirates, Swashbucklers",
+    "levelMin": 43,
+    "levelMax": 46,
+    "skinning": false,
+    "steadyGold": 35,
+    "jackpot": "High",
+    "loot": "<span class=\"loot-epic\">🟣 Edgemaster's, Flurry Axe</span><span class=\"loot-mat\">🧶 Mageweave Cloth, Raw Silver</span>",
+    "spawns": "35+ mobs • Fast Respawn",
+    "mageNote": "Great Blizzard AoE; watch for netted/gunner mobs.",
+    "contest": "Moderate",
+    "contestClass": "contest-mod",
+    "contestScore": 2,
+    "fp": "Gadgetzan (~3.5 min ride)",
+    "inn": "Gadgetzan Inn (~3.5 min ride)",
+    "vendor": "Gadgetzan (~3.5 min ride) — Neutral Vendor & Repair.",
+    "x": 73,
+    "y": 46,
+    "rx": 8,
+    "ry": 8,
+    "fpX": 51,
+    "fpY": 29,
+    "fpName": "Gadgetzan"
+  },
+  {
+    "id": "twilight-camps",
+    "priceItemIds": [
+      14047,
+      14554,
+      14555
+    ],
+    "rating": 8.3,
+    "type": "Single Target",
+    "zone": "Silithus",
+    "spot": "Twilight Camps",
+    "mobs": "Twilight Avengers, Geolords, Flamereavers",
+    "levelMin": 56,
+    "levelMax": 60,
+    "skinning": false,
+    "steadyGold": 55,
+    "jackpot": "High",
+    "loot": "<span class=\"loot-mat\">📜 Encrypted Twilight Texts (quest turn-ins)</span><span class=\"loot-epic\">🟣 World BoE Epics (56–60)</span><span class=\"loot-mat\">🧶 Runecloth, Cultist Sets</span>",
+    "spawns": "40+ mobs • Fast Respawn",
+    "mageNote": "Casters & healers; Counterspell & Sheep when needed.",
+    "contest": "Mod / High",
+    "contestClass": "contest-high",
+    "contestScore": 3,
+    "fp": "Cenarion Hold (~1.5 min ride)",
+    "inn": "Cenarion Hold Inn (~1.5 min ride)",
+    "vendor": "Cenarion Hold (~1.5 min ride) — Neutral Vendor & Repair.",
+    "x": 28,
+    "y": 34,
+    "rx": 12,
+    "ry": 12,
+    "fpX": 50,
+    "fpY": 36,
+    "fpName": "Cenarion Hold"
+  },
+  {
+    "id": "ungoro-devilsaurs",
+    "priceItemIds": [
+      15417,
+      14551
+    ],
+    "rating": 7.7,
+    "type": "Single Target",
+    "zone": "Un'Goro Crater",
+    "spot": "Devilsaur Patrols",
+    "mobs": "Devilsaur, Ironhide, Tyrant Devilsaur",
+    "levelMin": 54,
+    "levelMax": 56,
+    "skinning": true,
+    "steadyGold": 65,
+    "jackpot": "Moderate",
+    "loot": "<span class=\"loot-rare\">🦖 Devilsaur Leather (300 Skin) <span class=\"skin-tag\">Skin</span></span><span class=\"loot-epic\">🟣 World BoE Epics (52–56)</span>",
+    "spawns": "8–10 patrols • ~8–10 min",
+    "mageNote": "Immune to Fear/Polymorph; kite with Frostbolt & Blink.",
+    "contest": "High",
+    "contestClass": "contest-high",
+    "contestScore": 3.5,
+    "fp": "Marshal's Refuge (~2 min ride)",
+    "inn": "No Inn in Un'Goro",
+    "vendor": "Marshal's Refuge (~2 min ride) — Neutral Vendor & Repair.",
+    "x": 45,
+    "y": 55,
+    "rx": 22,
+    "ry": 22,
+    "fpX": 45,
+    "fpY": 6,
+    "fpName": "Marshal's Refuge"
+  },
+  {
+    "id": "legashi-satyrs",
+    "priceItemIds": [
+      14256,
+      14047,
+      14551
+    ],
+    "rating": 7.6,
+    "type": "Single Target",
+    "zone": "Azshara",
+    "spot": "Legashi Encampment",
+    "mobs": "Legashi Satyrs, Hellcallers, Rogues",
+    "levelMin": 51,
+    "levelMax": 54,
+    "skinning": false,
+    "steadyGold": 45,
+    "jackpot": "High",
+    "loot": "<span class=\"loot-mat\">🧶 Felcloth, Runecloth</span><span class=\"loot-epic\">🟣 World BoE Epics (51–55)</span><span class=\"loot-mat\">💎 Demonic Runes (BoP)</span>",
+    "spawns": "25+ mobs • ~4–5 min",
+    "mageNote": "Very chill; Hellcallers summon Imps—burst them fast.",
+    "contest": "Low",
+    "contestClass": "contest-low",
+    "contestScore": 1,
+    "fp": "Talrendis Point (~3.5 min ride)",
+    "inn": "No Inn in Azshara",
+    "vendor": "Talrendis Point (~3.5 min ride) — Alliance Vendor & Repair.",
+    "x": 52,
+    "y": 19,
+    "rx": 9,
+    "ry": 9,
+    "fpX": 11,
+    "fpY": 77,
+    "fpName": "Talrendis Point"
+  },
+  {
+    "id": "frostsaber-rock",
+    "priceItemIds": [
+      8170,
+      4304,
+      14554
+    ],
+    "rating": 7.4,
+    "type": "Single Target",
+    "zone": "Winterspring",
+    "spot": "Frostsaber Rock",
+    "mobs": "Frostsaber Stalkers, Pride Watchers, Huntresses",
+    "levelMin": 55,
+    "levelMax": 60,
+    "skinning": true,
+    "steadyGold": 50,
+    "jackpot": "High",
+    "loot": "<span class=\"loot-mat\">🧶 Rugged Leather, Thick Leather <span class=\"skin-tag\">Skin</span></span><span class=\"loot-epic\">🟣 World BoE Epics (55–60)</span>",
+    "spawns": "30+ mobs • ~4–5 min",
+    "mageNote": "Pure melee cats; super easy Frostbolt kiting.",
+    "contest": "Moderate",
+    "contestClass": "contest-mod",
+    "contestScore": 2,
+    "fp": "Everlook (~4 min ride)",
+    "inn": "Everlook Inn (~4 min ride)",
+    "vendor": "Everlook (~4 min ride) — Neutral Vendor & Repair.",
+    "x": 49,
+    "y": 14,
+    "rx": 10,
+    "ry": 8,
+    "fpX": 62,
+    "fpY": 36,
+    "fpName": "Everlook"
+  },
+  {
+    "id": "plague-lurkers",
+    "priceItemIds": [
+      14227,
+      14551
+    ],
+    "rating": 7.1,
+    "type": "Single Target",
+    "zone": "Western Plaguelands",
+    "spot": "Northridge / Dalson's",
+    "mobs": "Plague Lurkers, Venomous Spiders",
+    "levelMin": 54,
+    "levelMax": 55,
+    "skinning": false,
+    "steadyGold": 48,
+    "jackpot": "Moderate",
+    "loot": "<span class=\"loot-rare\">🕸️ Ironweb Spider Silk (~14%)</span><span class=\"loot-epic\">🟣 World BoE Epics (52–56)</span>",
+    "spawns": "20–25 mobs • ~4–5 min",
+    "mageNote": "Apply poison; easy single-target Frostbolt kills.",
+    "contest": "Low",
+    "contestClass": "contest-low",
+    "contestScore": 1,
+    "fp": "Chillwind Camp (~3 min ride)",
+    "inn": "No Inn in WPL (Scrolls: IF/SW)",
+    "vendor": "Chillwind Camp (~3 min ride) — Alliance Vendor & Repair.",
+    "x": 48,
+    "y": 35,
+    "rx": 10,
+    "ry": 10,
+    "fpX": 43,
+    "fpY": 85,
+    "fpName": "Chillwind Camp"
+  },
+  {
+    "id": "jaedenar",
+    "priceItemIds": [
+      14047,
+      14551
+    ],
+    "rating": 7.2,
+    "type": "Single Target",
+    "zone": "Felwood",
+    "spot": "Jaedenar",
+    "mobs": "Jaedenar Cultists, Enforcers, Adepts",
+    "levelMin": 50,
+    "levelMax": 53,
+    "skinning": false,
+    "steadyGold": 40,
+    "jackpot": "High",
+    "loot": "<span class=\"loot-mat\">🧶 Runecloth</span><span class=\"loot-epic\">🟣 World BoE Epics (50–54)</span>",
+    "spawns": "30+ mobs • ~4–5 min",
+    "mageNote": "Adepts heal; Counterspell or burst them down.",
+    "contest": "Low",
+    "contestClass": "contest-low",
+    "contestScore": 1,
+    "fp": "Talonbranch Glade (~2.5 min ride)",
+    "inn": "No Inn in Felwood",
+    "vendor": "Talonbranch Glade (~2.5 min ride) — Alliance Vendor.",
+    "x": 36,
+    "y": 58,
+    "rx": 8,
+    "ry": 9,
+    "fpX": 62,
+    "fpY": 24,
+    "fpName": "Talonbranch"
+  },
+  {
+    "id": "gahrron",
+    "priceItemIds": [
+      14047,
+      14554
+    ],
+    "rating": 6.5,
+    "type": "AoE",
+    "zone": "Western Plaguelands",
+    "spot": "Gahrron's Withering",
+    "mobs": "Skeletal Flayers, Rotting Cadavers",
+    "levelMin": 55,
+    "levelMax": 57,
+    "skinning": false,
+    "steadyGold": 35,
+    "jackpot": "High",
+    "loot": "<span class=\"loot-mat\">🧶 Runecloth, Scourgestones</span><span class=\"loot-epic\">🟣 World BoE Epics (55–58)</span>",
+    "spawns": "30+ mobs • ~4–5 min",
+    "mageNote": "Good AoE alternative when Sorrow Hill is packed.",
+    "contest": "Moderate",
+    "contestClass": "contest-mod",
+    "contestScore": 2,
+    "fp": "Chillwind Camp (~4 min ride)",
+    "inn": "No Inn in WPL",
+    "vendor": "Chillwind Camp (~4 min ride) — Alliance Vendor & Repair.",
+    "x": 63,
+    "y": 58,
+    "rx": 7,
+    "ry": 7,
+    "fpX": 43,
+    "fpY": 85,
+    "fpName": "Chillwind Camp"
+  },
+  {
+    "id": "owl-wing",
+    "priceItemIds": [
+      14554
+    ],
+    "rating": 8.1,
+    "type": "Single Target",
+    "zone": "Winterspring",
+    "spot": "Owl Wing Thicket",
+    "mobs": "Raging Owlbeasts, Crazed Owlbeasts, Berserk Owlbeasts",
+    "levelMin": 56,
+    "levelMax": 59,
+    "skinning": false,
+    "steadyGold": 22,
+    "jackpot": "High",
+    "loot": "<span class=\"loot-epic\">🟣 World BoE Epics (55–60)</span><span class=\"loot-mat\">💰 Vendor Trash</span>",
+    "spawns": "25–30 mobs • ~4–5 min",
+    "mageNote": "Cast Moonfire & Rejuvenation; Counterspell heals.",
+    "contest": "Low",
+    "contestClass": "contest-low",
+    "contestScore": 1,
+    "fp": "Everlook (~3.5 min ride)",
+    "inn": "Everlook Inn (~3.5 min ride)",
+    "vendor": "Everlook (~3.5 min ride) — Neutral Vendor & Repair.",
+    "x": 65,
+    "y": 60,
+    "rx": 8,
+    "ry": 8,
+    "fpX": 62,
+    "fpY": 36,
+    "fpName": "Everlook"
+  },
+  {
+    "id": "dust-stormers",
+    "priceItemIds": [
+      7069,
+      7081,
+      14554
+    ],
+    "rating": 8.5,
+    "type": "Single Target",
+    "zone": "Silithus",
+    "spot": "Northwest Loop",
+    "mobs": "Dust Stormers",
+    "levelMin": 55,
+    "levelMax": 57,
+    "skinning": false,
+    "steadyGold": 67,
+    "jackpot": "High",
+    "loot": "<span class=\"loot-epic\">🟣 World BoE Epics (55–57)</span><span class=\"loot-mat\">⚡ Elemental Air / Breath of Wind</span>",
+    "spawns": "20–25 mobs • ~5 min",
+    "mageNote": "Not Frost immune. Casts Lightning Cloud AoE—kite & burst single target.",
+    "contest": "Moderate",
+    "contestClass": "contest-mod",
+    "contestScore": 2,
+    "fp": "Cenarion Hold (~2 min ride)",
+    "inn": "Cenarion Hold Inn (~2 min ride)",
+    "vendor": "Cenarion Hold (~2 min ride) — Neutral Vendor & Repair.",
+    "x": 26,
+    "y": 22,
+    "rx": 10,
+    "ry": 10,
+    "fpX": 50,
+    "fpY": 36,
+    "fpName": "Cenarion Hold"
+  },
+  {
+    "id": "zul-mashar",
+    "priceItemIds": [
+      12804,
+      14047,
+      14554
+    ],
+    "rating": 7.6,
+    "type": "Single Target",
+    "zone": "Eastern Plaguelands",
+    "spot": "Zul’Mashara",
+    "mobs": "Mossflayer Shadowhunters, Cannibals, Scouts",
+    "levelMin": 57,
+    "levelMax": 59,
+    "skinning": false,
+    "steadyGold": 75,
+    "jackpot": "Very High",
+    "loot": "<span class=\"loot-epic\">🟣 World BoE Epics (55–60)</span><span class=\"loot-mat\">🟢 Powerful Mojo (~1.6g+) • 🧵 Runecloth • 📦 Chests</span>",
+    "spawns": "35+ mobs • ~5 min",
+    "mageNote": "Pull Cannibals 1-by-1 (Hex); slow Scouts so they don't flee; skip center undead.",
+    "contest": "High",
+    "contestClass": "contest-high",
+    "contestScore": 3,
+    "fp": "Light's Hope Chapel (~3 min ride)",
+    "inn": "Light's Hope Chapel (~3 min ride)",
+    "vendor": "Light's Hope Chapel (~3 min ride) — Neutral Vendor & Repair.",
+    "x": 64,
+    "y": 20,
+    "rx": 10,
+    "ry": 10,
+    "fpX": 81,
+    "fpY": 59,
+    "fpName": "Light's Hope"
+  },
+  {
+    "id": "felguard-sentries",
+    "priceItemIds": [
+      14256,
+      14047,
+      14554
+    ],
+    "rating": 8.0,
+    "type": "Single Target",
+    "zone": "Blasted Lands",
+    "spot": "Dark Portal (North)",
+    "mobs": "Felguard Sentries",
+    "levelMin": 55,
+    "levelMax": 57,
+    "skinning": false,
+    "steadyGold": 45,
+    "jackpot": "High",
+    "loot": "<span class=\"loot-epic\">🟣 World BoE Epics (55–57)</span><span class=\"loot-mat\">🟣 Felcloth • 🧵 Runecloth • 💰 Vendor Trash</span>",
+    "spawns": "20–25 mobs • ~5 min",
+    "mageNote": "Low-downtime single-target farm; easy kiting.",
+    "contest": "Low",
+    "contestClass": "contest-low",
+    "contestScore": 1,
+    "fp": "Nethergarde Keep (~2.5 min ride)",
+    "inn": "Nethergarde Keep (~2.5 min ride)",
+    "vendor": "Nethergarde Keep (~2.5 min ride) — Alliance Vendor & Repair.",
+    "x": 54,
+    "y": 46,
+    "rx": 8,
+    "ry": 8,
+    "fpX": 65,
+    "fpY": 24,
+    "fpName": "Nethergarde Keep"
+  },
+  {
+    "id": "felguard-sentinels",
+    "priceItemIds": [
+      14256,
+      14047,
+      284871
+    ],
+    "rating": 8.2,
+    "type": "Single Target",
+    "zone": "Mount Hyjal",
+    "spot": "Felblood Scar (South)",
+    "mobs": "Felguard Sentinels",
+    "levelMin": 58,
+    "levelMax": 60,
+    "skinning": true,
+    "steadyGold": 65,
+    "jackpot": "Very High",
+    "loot": "<span class=\"loot-rare\">📜 Recipe: Transmute Legionite</span><span class=\"loot-mat\">🟣 Felcloth • 🧵 Runecloth</span>",
+    "spawns": "30+ mobs • ~5 min",
+    "mageNote": "Skin nearby Defiling Hounds for extra Felhide.",
+    "contest": "Moderate",
+    "contestClass": "contest-mod",
+    "contestScore": 2,
+    "fp": "Everlook (Winterspring, ~5 min ride)",
+    "inn": "Everlook Inn (~5 min ride)",
+    "vendor": "Everlook (~5 min ride) — Neutral Vendor & Repair.",
+    "x": 45,
+    "y": 73,
+    "rx": 10,
+    "ry": 10,
+    "fpX": 62,
+    "fpY": 36,
+    "fpName": "Everlook"
+  },
+  {
+    "id": "jadefire-run",
+    "priceItemIds": [
+      14551
+    ],
+    "rating": 8.2,
+    "type": "Single Target",
+    "zone": "Felwood",
+    "spot": "Jadefire Run",
+    "mobs": "Jadefire Satyrs",
+    "levelMin": 48,
+    "levelMax": 54,
+    "skinning": false,
+    "steadyGold": 42,
+    "jackpot": "High",
+    "loot": "<span class=\"loot-mat\">Vendor trash</span><span class=\"loot-epic\">World BoEs</span>",
+    "spawns": "Jadefire Run camp loop",
+    "mageNote": "Single-target route through the satyr camps.",
+    "contest": "Low",
+    "contestClass": "contest-low",
+    "contestScore": 1,
+    "fp": "Talonbranch",
+    "inn": "No Inn in Felwood",
+    "vendor": "Talonbranch Glade — Vendor & Repair.",
+    "x": 41,
+    "y": 17,
+    "rx": 10,
+    "ry": 9,
+    "fpX": 62,
+    "fpY": 24,
+    "fpName": "Talonbranch"
+  },
+  {
+    "id": "corins-crossing",
+    "priceItemIds": [
+      14047,
+      14554
+    ],
+    "rating": 8.6,
+    "type": "Single Target",
+    "zone": "Eastern Plaguelands",
+    "spot": "Corin's Crossing / Plaguewood",
+    "mobs": "Carrion Grub, Dark Caster, Gibbering Ghoul (3,644–3,758 HP), Living Decay, Vile Tutor, Dark Summoner",
+    "levelMin": 54,
+    "levelMax": 58,
+    "skinning": false,
+    "steadyGold": 50,
+    "jackpot": "High",
+    "loot": "<span class=\"loot-mat\">Runecloth, Scourgestones</span><span class=\"loot-epic\">World BoEs</span>",
+    "spawns": "Corin's Crossing / Plaguewood circuit",
+    "mageNote": "Single-target route; watch for clustered undead pulls.",
+    "contest": "Moderate",
+    "contestClass": "contest-mod",
+    "contestScore": 2,
+    "fp": "Light's Hope",
+    "inn": "Light's Hope Chapel",
+    "vendor": "Light's Hope Chapel — Neutral Vendor & Repair.",
+    "x": 55,
+    "y": 65,
+    "rx": 10,
+    "ry": 9,
+    "fpX": 81,
+    "fpY": 59,
+    "fpName": "Light's Hope"
+  },
+  {
+    "id": "firetail-scorpids",
+    "priceItemIds": [
+      15408,
+      8170,
+      19933
+    ],
+    "rating": 7.5,
+    "type": "Single Target",
+    "zone": "Burning Steppes",
+    "spot": "Southwest",
+    "mobs": "Firetail Scorpids",
+    "levelMin": 56,
+    "levelMax": 57,
+    "skinning": true,
+    "steadyGold": 55,
+    "jackpot": "Low",
+    "loot": "<span class=\"loot-mat\">Heavy Scorpid Scales, Rugged Leather, Glowing Scorpid Blood (~36s/kill with 285+ Skinning)</span>",
+    "spawns": "Firetail Scorpid camp loop",
+    "mageNote": "Skinning 285+ adds value; keep pulls to single targets.",
+    "contest": "Low",
+    "contestClass": "contest-low",
+    "contestScore": 1,
+    "fp": "Morgan's Vigil (~3 min ride)",
+    "inn": "No Inn in Burning Steppes",
+    "vendor": "Morgan's Vigil — Vendor & Repair.",
+    "x": 38,
+    "y": 62,
+    "rx": 10,
+    "ry": 9,
+    "fpX": 84,
+    "fpY": 68,
+    "fpName": "Morgan's Vigil"
+  },
+  {
+    "id": "surf-glider-turtles",
+    "priceItemIds": [
+      7973,
+      13926,
+      7971,
+      8167,
+      4304,
+      8170
+    ],
+    "rating": 7.9,
+    "type": "Single Target",
+    "zone": "Tanaris",
+    "spot": "South & East Coast",
+    "mobs": "Surf Glider (Turtles)",
+    "levelMin": 47,
+    "levelMax": 50,
+    "skinning": true,
+    "steadyGold": 50,
+    "jackpot": "Moderate",
+    "loot": "<span class=\"loot-rare\">🦪 Big-mouth Clams (Golden/Black Pearls)</span><span class=\"loot-mat\">🐢 Turtle Scale, Thick/Rugged Leather <span class=\"skin-tag\">Skin</span></span>",
+    "spawns": "South & East beaches • fast loop",
+    "mageNote": "~50g/hr with Skinning (250+); ~20–30g/hr without. Easy Frostbolt kills.",
+    "contest": "Low",
+    "contestClass": "contest-low",
+    "contestScore": 1,
+    "fp": "Gadgetzan (~4 min ride)",
+    "inn": "Gadgetzan Inn (~4 min ride)",
+    "vendor": "Gadgetzan (~4 min ride) — Neutral Vendor & Repair.",
+    "x": 68,
+    "y": 80,
+    "rx": 10,
+    "ry": 10,
+    "fpX": 51,
+    "fpY": 29,
+    "fpName": "Gadgetzan"
+  },
+  {
+    "id": "ungoro-fire-plume",
+    "priceItemIds": [
+      7078,
+      7068,
+      7077
+    ],
+    "rating": 7.8,
+    "type": "Single Target",
+    "zone": "Un'Goro Crater",
+    "spot": "Fire Plume Ridge",
+    "mobs": "Living Blaze, Scorching Elemental",
+    "levelMin": 53,
+    "levelMax": 55,
+    "skinning": false,
+    "steadyGold": 55,
+    "jackpot": "Low",
+    "loot": "<span class=\"loot-rare\">🔥 Essence of Fire (~5%)</span><span class=\"loot-mat\">Elemental Fire (~12%) · Heart of Fire (~12%)</span>",
+    "spawns": "Center volcano slopes • ~4–5 min",
+    "mageNote": "Fire elementals take full Frost damage; great single-target farm.",
+    "contest": "Moderate",
+    "contestClass": "contest-mod",
+    "contestScore": 2,
+    "fp": "Marshal's Refuge (~2 min ride)",
+    "inn": "No Inn in Un'Goro",
+    "vendor": "Marshal's Refuge (~2 min ride) — Neutral Vendor & Repair.",
+    "x": 50,
+    "y": 50,
+    "rx": 10,
+    "ry": 10,
+    "fpX": 45,
+    "fpY": 6,
+    "fpName": "Marshal's Refuge"
+  },
+  {
+    "id": "silithus-stonelash-scorpids",
+    "priceItemIds": [
+      15408,
+      8170,
+      19933
+    ],
+    "rating": 7.4,
+    "type": "Single Target",
+    "zone": "Silithus",
+    "spot": "South-Central",
+    "mobs": "Stonelash Flayer, Pincer, Rock Stalker",
+    "levelMin": 54,
+    "levelMax": 57,
+    "skinning": true,
+    "steadyGold": 55,
+    "jackpot": "Low",
+    "loot": "<span class=\"loot-rare\">💎 Pristine Scale · Glowing Scorpid Blood (17%)</span><span class=\"loot-mat\">Heavy Scorpid Scale (40%), Rugged Leather <span class=\"skin-tag\">Skin</span></span>",
+    "spawns": "Open desert loop • high density",
+    "mageNote": "Requires Skinning; very low competition and easy kiting.",
+    "contest": "Low",
+    "contestClass": "contest-low",
+    "contestScore": 1,
+    "fp": "Cenarion Hold (~2 min ride)",
+    "inn": "Cenarion Hold Inn (~2 min ride)",
+    "vendor": "Cenarion Hold (~2 min ride) — Neutral Vendor & Repair.",
+    "x": 41.8,
+    "y": 64.5,
+    "rx": 10,
+    "ry": 10,
+    "fpX": 50,
+    "fpY": 36,
+    "fpName": "Cenarion Hold"
+  },
+  {
+    "id": "silithus-desert-rumblers",
+    "priceItemIds": [
+      7076,
+      7067,
+      7912,
+      8150
+    ],
+    "rating": 7.2,
+    "type": "Single Target",
+    "zone": "Silithus",
+    "spot": "The Crystal Vale",
+    "mobs": "Desert Rumbler (Earth Elementals)",
+    "levelMin": 55,
+    "levelMax": 57,
+    "skinning": false,
+    "steadyGold": 50,
+    "jackpot": "Low",
+    "loot": "<span class=\"loot-rare\">🪨 Essence of Earth (~4%)</span><span class=\"loot-mat\">Elemental Earth (~9–10%) · Solid Stone · Deeprock Salt</span>",
+    "spawns": "NW Crystal Vale • ~5 min",
+    "mageNote": "~50g/hr single target; no professions required.",
+    "contest": "Moderate",
+    "contestClass": "contest-mod",
+    "contestScore": 2,
+    "fp": "Cenarion Hold (~2.5 min ride)",
+    "inn": "Cenarion Hold Inn (~2.5 min ride)",
+    "vendor": "Cenarion Hold (~2.5 min ride) — Neutral Vendor & Repair.",
+    "x": 24,
+    "y": 18,
+    "rx": 10,
+    "ry": 10,
+    "fpX": 50,
+    "fpY": 36,
+    "fpName": "Cenarion Hold"
+  },
+  {
+    "id": "winterspring-winterfall-furbolgs",
+    "priceItemIds": [
+      12820,
+      14047
+    ],
+    "rating": 7.1,
+    "type": "Single Target",
+    "zone": "Winterspring",
+    "spot": "Winterfall Village",
+    "mobs": "Winterfall Furbolgs",
+    "levelMin": 54,
+    "levelMax": 57,
+    "skinning": false,
+    "steadyGold": 40,
+    "jackpot": "Low",
+    "loot": "<span class=\"loot-rare\">🧪 Winterfall Firewater (~10%)</span><span class=\"loot-mat\">🧶 Runecloth · Timbermaw Rep</span>",
+    "spawns": "Winterfall Village • ~5 min respawn",
+    "mageNote": "Easy single-target kills; good dual gold + Timbermaw/Wintersaber rep.",
+    "contest": "Moderate",
+    "contestClass": "contest-mod",
+    "contestScore": 2,
+    "fp": "Everlook (~1.5 min ride)",
+    "inn": "Everlook Inn (~1.5 min ride)",
+    "vendor": "Everlook (~1.5 min ride) — Neutral Vendor & Repair.",
+    "x": 67,
+    "y": 37,
+    "rx": 9,
+    "ry": 9,
+    "fpX": 62,
+    "fpY": 36,
+    "fpName": "Everlook"
+  },
+  {
+    "id": "fungal-vale",
+    "priceItemIds": [
+      13499,
+      14047,
+      14554
+    ],
+    "rating": 8.4,
+    "type": "Single Target",
+    "zone": "Eastern Plaguelands",
+    "spot": "Fungal Vale",
+    "mobs": "Dark Summoners, Dark Adepts, Shadow Mages, Abominations",
+    "levelMin": 57,
+    "levelMax": 60,
+    "skinning": false,
+    "steadyGold": 27,
+    "jackpot": "High",
+    "loot": "<span class=\"loot-rare\">Recipe: Greater Shadow Protection Potion</span><span class=\"loot-mat\">Runecloth, 3 Chest Spawns</span><span class=\"loot-epic\">Lvl 55–60 BoEs</span>",
+    "spawns": "Fungal Vale circuit · 3 chest spawns",
+    "mageNote": "Watch the caster groups and avoid overpulling Abominations.",
+    "contest": "Moderate",
+    "contestClass": "contest-mod",
+    "contestScore": 2,
+    "fp": "Light's Hope Chapel (~4 min ride)",
+    "inn": "No Inn in EPL",
+    "vendor": "Light's Hope Chapel — Neutral Vendor & Repair.",
+    "x": 35,
+    "y": 40,
+    "rx": 10,
+    "ry": 9,
+    "fpX": 81,
+    "fpY": 59,
+    "fpName": "Light's Hope"
+  },
+  {
+    "id": "scarlet-spellbinder",
+    "priceItemIds": [
+      16252,
+      14047
+    ],
+    "rating": 8.2,
+    "type": "Single Target",
+    "zone": "Western Plaguelands",
+    "spot": "Hearthglen",
+    "mobs": "Scarlet Spellbinders (2,631–2,714 HP)",
+    "levelMin": 57,
+    "levelMax": 58,
+    "skinning": false,
+    "steadyGold": 4,
+    "killsPerHour": 35,
+    "formulaDropRate": 0.0019,
+    "formulaValue": 412,
+    "jackpot": "Very High",
+    "loot": "<span class=\"loot-rare\">📜 Formula: Enchant Weapon - Crusader (412g)</span><span class=\"loot-mat\">🧶 Runecloth, Vendor Trash</span>",
+    "spawns": "~9 sparse spawns • ~5–7 min",
+    "mageNote": "Counterspell/LoS casts; pull 1 at a time (~35 kills/hr).",
+    "contest": "High",
+    "contestClass": "contest-high",
+    "contestScore": 3.5,
+    "fp": "Chillwind Camp (~5 min ride)",
+    "inn": "No Inn in WPL",
+    "vendor": "Chillwind Camp or Light's Hope Chapel — Vendor & Repair.",
+    "x": 54.3,
+    "y": 35.5,
+    "rx": 8,
+    "ry": 8,
+    "fpX": 43,
+    "fpY": 85,
+    "fpName": "Chillwind Camp"
+  },
+  {
+    "id": "deadwind-warlock",
+    "priceItemIds": [
+      16246,
+      14047
+    ],
+    "rating": 7.7,
+    "type": "Single Target",
+    "zone": "Deadwind Pass",
+    "spot": "Southeast Ogre Camp",
+    "mobs": "Deadwind Warlocks",
+    "levelMin": 57,
+    "levelMax": 58,
+    "skinning": false,
+    "steadyGold": 8,
+    "killsPerHour": 25,
+    "formulaDropRate": 0.008,
+    "formulaValue": 119,
+    "jackpot": "Very High",
+    "loot": "<span class=\"loot-rare\">📜 Formula: Enchant Bracer - Superior Strength (119g)</span><span class=\"loot-mat\">🧶 Runecloth</span>",
+    "spawns": "~5 spawns • ~10 min respawn",
+    "mageNote": "Counterspell Shadow Bolt/Immolate; kite 1 at a time (~25 kills/hr).",
+    "contest": "Moderate",
+    "contestClass": "contest-mod",
+    "contestScore": 2,
+    "fp": "Darkshire / Stonard (long ride)",
+    "inn": "No local Inn (Portal: Blasted Lands)",
+    "vendor": "Darkshire (Alliance) or Stonard (Horde) — Vendor & Repair.",
+    "x": 62.8,
+    "y": 75.6,
+    "rx": 7,
+    "ry": 7,
+    "fpX": 65,
+    "fpY": 24,
+    "fpName": "Darkshire / Stonard"
+  },
+  {
+    "id": "blasted-lands-beasts",
+    "priceItemIds": [
+      8394,
+      8396,
+      8393,
+      8391,
+      8392
+    ],
+    "showPriceBreakdown": true,
+    "rating": 7.8,
+    "type": "Single Target",
+    "zone": "Blasted Lands",
+    "spot": "Blasted Lands",
+    "mobs": "Ashmane Boar, Redstone Basilisk, Black Slayer, Scorpok Stinger, Snickerfang Hyena",
+    "levelMin": 46,
+    "levelMax": 55,
+    "skinning": false,
+    "steadyGold": 68,
+    "jackpot": "Moderate",
+    "loot": "<span class=\"loot-mat\">Basilisk Brain · Vulture Gizzard · Scorpok Pincer · Snickerfang Jowl · Blasted Boar Lung</span>",
+    "spawns": "Claim one spawn cluster; compete across multiple layers",
+    "mageNote": "~40–75g/hr; tested ~68–70g/hr uncontested. Very consistent demand around raid times (~5 PM+ server), but heavily farmed across layers.",
+    "contest": "High",
+    "contestClass": "contest-high",
+    "contestScore": 3,
+    "fp": "Nethergarde Keep",
+    "inn": "No Inn (Mage Portal to Blasted Lands)",
+    "vendor": "Nethergarde Keep — Vendor & Repair.",
+    "x": 48,
+    "y": 48,
+    "rx": 12,
+    "ry": 12,
+    "fpX": 65,
+    "fpY": 24,
+    "fpName": "Nethergarde"
+  },
+  {
+    "id": "felwood-warpwood-cave",
+    "priceItemIds": [
+      12803
+    ],
+    "rating": 7.5,
+    "type": "Single Target",
+    "zone": "Felwood",
+    "spot": "Northern Cave",
+    "mobs": "Warpwood Saplings, Warpwood Moss Flayers, Warpwood Shredders",
+    "levelMin": 52,
+    "levelMax": 55,
+    "skinning": false,
+    "steadyGold": 60,
+    "jackpot": "Moderate",
+    "loot": "<span class=\"loot-mat\">Living Essence (~7/hr tested) · Vendor loot · Herbs / ore (70g/hr with Mining)</span>",
+    "spawns": "Northern cave circuit",
+    "mageNote": "~50–70g/hr (up to ~70g/hr with Mining). Easier and higher drop rate than Mount Hyjal's Tainted Grovewalkers.",
+    "contest": "Moderate",
+    "contestClass": "contest-mod",
+    "contestScore": 2,
+    "fp": "Talonbranch Glade",
+    "inn": "No Inn in Felwood",
+    "vendor": "Talonbranch Glade — Vendor & Repair.",
+    "x": 60,
+    "y": 12,
+    "rx": 8,
+    "ry": 8,
+    "fpX": 62,
+    "fpY": 24,
+    "fpName": "Talonbranch"
+  },
+  {
+    "id": "felwood-toxic-horrors",
+    "priceItemIds": [
+      7080
+    ],
+    "rating": 7.3,
+    "type": "Single Target",
+    "zone": "Felwood",
+    "spot": "Irontree Woods",
+    "mobs": "Toxic Horrors",
+    "levelMin": 53,
+    "levelMax": 54,
+    "skinning": false,
+    "steadyGold": 50,
+    "jackpot": "High",
+    "loot": "<span class=\"loot-rare\">Essence of Water (18% drop rate)</span>",
+    "spawns": "Irontree Woods loop",
+    "mageNote": "50+g/hr, up to 100g+/hr uncontested. Extremely contested / PvP hotspot at peak hours; best late at night. Shadow-nerf reports exist.",
+    "contest": "Very High",
+    "contestClass": "contest-high",
+    "contestScore": 4,
+    "fp": "Talonbranch Glade",
+    "inn": "No Inn in Felwood",
+    "vendor": "Talonbranch Glade — Vendor & Repair.",
+    "x": 54,
+    "y": 18,
+    "rx": 8,
+    "ry": 8,
+    "fpX": 62,
+    "fpY": 24,
+    "fpName": "Talonbranch"
+  },
+  {
+    "id": "felwood-entropic-beasts",
+    "priceItemIds": [
+      7068,
+      7077,
+      7078
+    ],
+    "rating": 7.7,
+    "type": "Single Target",
+    "zone": "Felwood",
+    "spot": "Deadwood Village",
+    "mobs": "Entropic Beasts, Entropic Horrors",
+    "levelMin": 52,
+    "levelMax": 54,
+    "skinning": false,
+    "steadyGold": 40,
+    "jackpot": "Moderate",
+    "loot": "<span class=\"loot-mat\">Elemental Fire (18%) · Heart of Fire (18%) · Essence of Fire (6%)</span>",
+    "spawns": "Felwood fire-elemental circuit",
+    "mageNote": "~30–50g/hr; very low competition and a chill single-target farm.",
+    "contest": "Low",
+    "contestClass": "contest-low",
+    "contestScore": 1,
+    "fp": "Talonbranch Glade",
+    "inn": "No Inn in Felwood",
+    "vendor": "Talonbranch Glade — Vendor & Repair.",
+    "x": 38,
+    "y": 58,
+    "rx": 8,
+    "ry": 8,
+    "fpX": 62,
+    "fpY": 24,
+    "fpName": "Talonbranch"
+  },
+  {
+    "id": "noxious-glade",
+    "priceItemIds": [
+      14047,
+      14554
+    ],
+    "rating": 7.9,
+    "type": "Single Target",
+    "zone": "Eastern Plaguelands",
+    "spot": "Noxious Glade",
+    "mobs": "Death Singers, Diseased Flayers, Dread Weavers",
+    "levelMin": 57,
+    "levelMax": 60,
+    "skinning": false,
+    "steadyGold": 30,
+    "jackpot": "High",
+    "loot": "<span class=\"loot-rare\">Recipe: Greater Shadow Protection Potion</span><span class=\"loot-mat\">Runecloth, 3–4 Chest Spawns</span><span class=\"loot-epic\">Lvl 55–60 BoEs</span>",
+    "spawns": "Noxious Glade circuit · 3–4 chest spawns",
+    "mageNote": "Single-target route through the undead groups; mind Dread Weavers.",
+    "contest": "Low",
+    "contestClass": "contest-low",
+    "contestScore": 1,
+    "fp": "Light's Hope Chapel (~2 min ride)",
+    "inn": "No Inn in EPL",
+    "vendor": "Light's Hope Chapel — Neutral Vendor & Repair.",
+    "x": 75,
+    "y": 42,
+    "rx": 10,
+    "ry": 9,
+    "fpX": 81,
+    "fpY": 59,
+    "fpName": "Light's Hope"
+  }
 ];
 
     let currentType = "All";
-    let filters = { lowContest: false, skinning: false, favs: false, hotPrices: false };
+    let filters = { lowContest: false, skinning: false, hotPrices: false };
     let sortKey = "rating";
     let sortDir = -1; // -1 desc, 1 asc
-    let favIds = JSON.parse(localStorage.getItem("wowForeverFavs") || "[]");
     let instanceFavIds=JSON.parse(localStorage.getItem("wowForeverInstanceFavs")||"[]");
     let instanceSort="rating";
-
-    function toggleFav(id) {
-      if (favIds.includes(id)) favIds = favIds.filter(x => x !== id);
-      else favIds.push(id);
-      localStorage.setItem("wowForeverFavs", JSON.stringify(favIds));
-      renderTable();
-    }
 
     function setTypeFilter(type, btn) {
       currentType = type;
@@ -1871,13 +1867,13 @@
 
     function resetFilters() {
       currentType = "All";
-      filters = { lowContest: false, skinning: false, favs: false, hotPrices: false };
+      filters = { lowContest: false, skinning: false, hotPrices: false };
       selectedItemFilter=null;
       document.getElementById("searchInput").value = "";
       document.querySelectorAll('[data-type]').forEach(button =>
         button.classList.toggle("active", button.dataset.type === "All")
       );
-      ["btnLowContest", "btnSkinning", "btnFavs", "btnHotPrices"].forEach(id =>
+      ["btnLowContest", "btnSkinning", "btnHotPrices"].forEach(id =>
         document.getElementById(id).classList.remove("active")
       );
       renderTable();
@@ -1889,7 +1885,7 @@
       if (sortKey === key) sortDir *= -1;
       else {
         sortKey = key;
-        sortDir = (key === "rating" || key === "steadyGold" || key === "fav") ? -1 : 1;
+        sortDir = (key === "rating" || key === "steadyGold") ? -1 : 1;
       }
       document.querySelectorAll(".sort-ind").forEach(el => el.textContent = "");
       const ind = document.getElementById(`sort-${key}`);
@@ -1908,27 +1904,13 @@
       return farm.steadyGold + jackpotEV;
     }
 
-    // Quick-read solo estimate across every open-world farm type.
+    // HP-based solo difficulty; includes Frost Mage viability and dangerous caster/CC mechanics.
     function getSoloDifficulty(farm) {
-      const maxLevel = Number(farm.levelMax);
-      let band;
-      let basis;
-      if (farm.type === "Elites") {
-        band = maxLevel >= 55 ? 2 : 1;
-        basis = maxLevel >= 55 ? "Elite level 55+" : "Lower-level elites";
-      } else if (farm.type === "AoE") {
-        band = maxLevel <= 48 ? 0 : maxLevel <= 57 ? 1 : 2;
-        basis = maxLevel <= 48 ? "AoE mobs level ≤48" : maxLevel <= 57 ? "AoE mobs level 49–57" : "AoE mobs level 58+";
-      } else {
-        band = maxLevel <= 54 ? 0 : maxLevel <= 57 ? 1 : 2;
-        basis = maxLevel <= 54 ? "Mob level ≤54" : maxLevel <= 57 ? "Mob level 55–57" : "Mob level 58+";
-      }
-      const mechanics = /caster|cast|heal|silence|fear|hex|immune|flee|lightning|mana burn|spell|shadow bolt|immolate|counterspell/i.test(farm.mageNote || "");
-      if (farm.type === "Single Target" && mechanics) band = Math.min(2, band + 1);
-      const labels = ["Easy", "Medium", "Hard"];
-      const classes = ["easy", "medium", "hard"];
-      const reason = `${basis}${farm.type === "Single Target" && mechanics ? "; dangerous caster/CC mechanic raises one band (capped at Hard)" : farm.type === "Single Target" ? "; no listed mechanic modifier" : ""}`;
-      return { label: labels[band], className: classes[band], reason };
+      const names=String(farm.mobs||'').split(/[,/·→&]+/).map(x=>x.trim().replace(/\s*\([^)]*\)/g,'')).filter(Boolean);
+      const hp=names.map(name=>{const id=MOB_IDS[name];return id?hpNumericRange(NPC_HP_BY_ID[id]).at(-1)||0:0;}).filter(Boolean);const maxHp=hp.length?Math.max(...hp):0;
+      const elite=farm.type==='Elites',mechanics=/caster|cast|heal|silence|fear|hex|immune|flee|lightning|mana burn|spell|shadow bolt|immolate|counterspell/i.test(farm.mageNote||'');let label,cls;
+      if(maxHp>=40000){label='Extreme';cls='extreme';}else if(maxHp>=15000){label='Very High';cls='very-high';}else if(maxHp>=7800){label='High';cls='hard';}else if(maxHp>=4000||mechanics){label='Medium';cls='medium';}else if(maxHp>0){label='Easy';cls='easy';}else if(elite){label='High';cls='hard';}else{label=Number(farm.levelMax)<=54?'Easy':'Medium';cls=label==='Easy'?'easy':'medium';}
+      const reason=`${maxHp?`Verified listed mob HP up to ${maxHp.toLocaleString()}`:'Mob HP not mapped'}${elite?'; elite route':''}${mechanics?'; caster/CC mechanic':''}; Frost Mage viability considered`;return {label,className:cls,reason};
     }
 
     const NPC_HP_BY_ID = {"1708":"1,548–2,066","1711":"1,615–1,911","1783":"2,980","1822":"2,980","1824":"3,398","2642":"4,329","4474":"3,293","4494":"2,714","5431":"2,769","5982":"2,578","5985":"2,769","5988":"2,980","5990":"2,578","5992":"2,673","6011":"3,398","6200":"2,466","6201":"3,189","6202":"2,232","6498":"7,842","6499":"8,097","6500":"7,842","6520":"2,634","6521":"3,398","7100":"3,189","7101":"3,293","7105":"2,769","7112":"2,158","7114":"3,189","7115":"2,158","7132":"3,293","7269":"1,821–2,179","7271":"10,957","7273":"19,118","7286":"5,338–5,483","7372":"2,714","7432":"4,120","7433":"3,997","7434":"4,120","7435":"8,097","7436":"8,352","7437":"6,030","7438":"3,758–3,876","7439":"2,915–3,006","7451":"3,644","7452":"3,758","7453":"3,101","7454":"3,997","7461":"12,816","7462":"18,312","7463":"18,312","7855":"2,138–2,218","7858":"2,138–2,218","8127":"6,830","8560":"3,876","8561":"3,997","8562":"3,198","8526":"2,550–2,631","8528":"2,799","8531":"3,644–3,758","8532":"3,758–3,997","8542":"3,758–3,997","8545":"3,997–4,120","8548":"2,914–3,006","8551":"2,550","8603":"3,398","8606":"3,644","8716":"51,800","8717":"56,592","9447":"6,078","9448":"6,681","9451":"5,847","9698":"3,758","9878":"3,082","9879":"3,293","11736":"3,644","11737":"3,876","11739":"3,876","11744":"3,529–3,758","11746":"3,644–3,876","11790":"5,505–5,704","11791":"5,360–5,839","11792":"5,173–5,549","11859":"4,518","12396":"50,300","11880":"3,758–3,997","11881":"3,875–4,120","15201":"4,120","13022":"1,265–1,883","8546":"3,876–3,997","8550":"2,799–2,884","257888":"6,934–7,214","258687":"6,934–7,214"};
@@ -1980,7 +1962,6 @@
         if (currentType !== "All" && f.type !== currentType) return false;
         if (filters.lowContest && f.contestScore > 1.5) return false;
         if (filters.skinning && !f.skinning) return false;
-        if (filters.favs && !favIds.includes(f.id)) return false;
         if(!matchesItem(f))return false;
         if (filters.hotPrices && !getFarmPriceSignal(f).tier) return false;
         if (q) {
@@ -2001,9 +1982,6 @@
         } else if (sortKey === "marketValue") {
           va = getFarmMarketSortValue(a);
           vb = getFarmMarketSortValue(b);
-        } else if (sortKey === "fav") {
-          va = favIds.includes(a.id) ? 1 : 0;
-          vb = favIds.includes(b.id) ? 1 : 0;
         } else {
           va = a[sortKey];
           vb = b[sortKey];
@@ -2015,12 +1993,11 @@
       if (!document.getElementById("openWorldPanel").hidden) document.getElementById("farmCount").textContent = `Showing ${list.length} / ${farms.length} farms`;
       const tbody = document.getElementById("farmBody");
       if (list.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="12" class="empty-state">No farms match your current filters.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="11" class="empty-state">No farms match your current filters.</td></tr>';
         return;
       }
       tbody.innerHTML = list.map(f => {
-        const isFav = favIds.includes(f.id);
-        const idx = farms.indexOf(f);
+          const idx = farms.indexOf(f);
         const barColor = f.rating >= 8.5 ? "#4caf50" : f.rating >= 7.8 ? "#56ccf2" : "#e6a23c";
         const pillClass = f.type === "AoE" ? "pill-aoe" : f.type === "Elites" ? "pill-elite" : "pill-st";
         const difficulty = getSoloDifficulty(f);
@@ -2030,11 +2007,10 @@
         const signal = getFarmPriceSignal(f);
         return `
           <tr class="${signal.tier ? `price-${signal.tier}` : ''}">
-            <td><button class="fav-btn ${isFav ? 'active' : ''}" onclick="toggleFav('${f.id}')" title="Pin to Favorites">★</button></td>
             <td>
               <div class="rating-wrap">
-                <span class="rating-num" style="color:${barColor}">${f.rating.toFixed(1)}</span>
-                <span class="rating-sub">/10</span>
+                <span class="rating-num" style="color:${barColor}">${Number.isInteger(f.rating)?f.rating.toFixed(0):f.rating.toFixed(1)}/10</span>
+                
                 <div class="bar-bg"><div class="bar-fill" style="width:${f.rating * 10}%; background:${barColor};"></div></div>
               </div>
             </td>
@@ -2049,7 +2025,7 @@
               <div style="white-space:nowrap;">${f.levelMin === f.levelMax ? f.levelMin : `${f.levelMin}–${f.levelMax}`}</div>
               ${difficulty ? `<span class="solo-difficulty ${difficulty.className}" title="${difficulty.reason}" aria-label="${f.type} solo difficulty: ${difficulty.label}. ${difficulty.reason}">${difficulty.label}</span>` : ""}
             </td>
-            <td><div class="loot-list">${f.loot}</div></td>
+            <td><div class="loot-list">${steadyLootMarkup(f)}</div></td>
             <td><div class="live-price-cell">${renderSurgeBadge(signal)}<div class="farm-jackpot">${renderJackpotItems(f)}</div>${((f.priceItemIds||[]).length||f.showPriceBreakdown) ? `<button class="loot-price-btn" onclick="openPriceBreakdown('${f.id}')" aria-label="See current item prices for ${f.spot}">◈ Breakdown <span>${(f.priceItemIds||[]).length}</span></button>` : '<span class="jackpot-none">No tracked market drops</span>'}</div></td>
             <td>
               <div>${f.spawns}</div>
@@ -2057,8 +2033,8 @@
             </td>
             <td><span class="${f.contestClass}">${f.contest}</span></td>
             <td style="font-size:0.78rem; color:var(--muted);">
-              <div><strong>FP:</strong> ${f.fp}</div>
-              <div><strong>Inn:</strong> ${f.inn}</div>
+              <div title="Flight Path"><span class="travel-icon" aria-label="Flight Path">🦅</span> ${f.fp}</div>
+              <div title="Inn"><span class="travel-icon" aria-label="Inn">🍺</span> ${f.inn}</div>
             </td>
           </tr>
         `;
@@ -2084,7 +2060,7 @@
         <text x="5" y="9" fill="#2b3242" font-size="4.8" font-family="Jost, sans-serif" font-weight="bold">${d.zone.toUpperCase()}</text>
         <ellipse cx="${d.x}" cy="${d.y}" rx="${d.rx}" ry="${d.ry}" fill="rgba(86, 204, 242, 0.14)" stroke="#56ccf2" stroke-width="0.8" stroke-dasharray="2,1.5" />
         <circle cx="${d.fpX}" cy="${d.fpY}" r="1.8" fill="#4caf50" />
-        <text x="${Math.min(d.fpX + 2.5, 68)}" y="${d.fpY + 1.2}" fill="#4caf50" font-size="3.4">FP: ${d.fpName}</text>
+        <text x="${Math.min(d.fpX + 2.5, 68)}" y="${d.fpY + 1.2}" fill="#4caf50" font-size="3.4">🦅 ${d.fpName}</text>
         <circle cx="${d.x}" cy="${d.y}" r="2.2" fill="#c89b3c" stroke="#0b0d11" stroke-width="0.6" />
         <text x="${Math.min(d.x + 3, 72)}" y="${d.y - 2.5}" fill="#c89b3c" font-size="3.6" font-weight="bold">[${d.x}, ${d.y}]</text>
       `;
@@ -2154,7 +2130,7 @@
           <button class="instance-fav ${instanceFavIds.includes(f.name)?'active':''}" onclick="toggleInstanceFav('${escapeHTML(f.name)}',event)" aria-label="Toggle ${escapeHTML(f.name)} favorite">${instanceFavIds.includes(f.name)?'★':'☆'}</button><div class="card-head"><div><h3>${f.name}</h3><div class="card-zone">${f.zone}</div>${signal.tier?`<div class="card-surge">${renderSurgeBadge(signal)}</div>`:''}</div><span class="card-icon" aria-hidden="true">${f.icon}</span></div>
           <div class="card-tags"><span class="card-tag level">${f.level}</span><span class="card-tag">${linkMobLabel(f.target)}</span><span class="card-tag ${f.diffClass}">${f.difficulty}</span></div>
           <div class="instance-gold"><strong>${f.gold}</strong><span>${f.goldNote}</span></div>
-          <div class="instance-rating"><span class="rating-num">${f.rating.toFixed(1)}</span><div class="bar-bg" aria-label="Farm rating ${f.rating} out of 10"><div class="bar-fill" style="width:${f.rating * 10}%;background:${f.rating >= 8.5 ? '#4caf50' : f.rating >= 7.8 ? '#56ccf2' : '#e6a23c'}"></div></div><span class="rating-caption">/10 route rating</span></div>
+          <div class="instance-rating"><span class="rating-num">${Number.isInteger(f.rating)?f.rating.toFixed(0):f.rating.toFixed(1)}/10</span><div class="bar-bg" aria-label="Farm rating ${f.rating} out of 10"><div class="bar-fill" style="width:${f.rating * 10}%;background:${f.rating >= 8.5 ? '#4caf50' : f.rating >= 7.8 ? '#56ccf2' : '#e6a23c'}"></div></div><span class="rating-caption">/10 route rating</span></div>
           <div class="card-detail card-loot"><span class="detail-label">Loot:</span> ${f.loot}${(f.priceItemIds||[]).length ? `<button class="loot-price-btn" data-farm-name="${f.name.replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}" onclick="openInstancePriceBreakdown(this.dataset.farmName)">◈ Item price breakdown <span>${f.priceItemIds.length}</span></button>` : ""}</div>
           <div class="card-detail card-caution"><strong>Route note:</strong> ${f.caution}</div>
           <div class="card-guides"><span class="card-guides-label">Video guides</span>${f.guides.map(g => { const query = encodeURIComponent(`${g.creator} ${g.title}`); const href = g.url || `https://www.youtube.com/results?search_query=${query}`; return `<a class="card-guide-link" href="${href}" target="_blank" rel="noopener noreferrer">${g.creator} — “${g.title}” ${g.views ? `<span class="card-guide-views">(${g.views})</span>` : ""}</a>`; }).join("")}</div>
@@ -2169,6 +2145,7 @@
   </script>
 
 
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8607d2a720d14b038279025b2b5a82e5","spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8607d2a720d14b038279025b2b5a82e5","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>

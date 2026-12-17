@@ -33,6 +33,7 @@
       color: var(--text);
       line-height: 1.45;
       padding: 0 1.25rem 1.5rem;
+      overflow-x: clip;
     }
 
     .container { max-width: 1620px; margin: 0 auto; }
@@ -126,10 +127,16 @@
       font-weight: 600;
     }
 
+    .btn-reset { border-color: rgba(224, 82, 82, 0.35); color: #e58a8a; }
+    .btn-reset:hover { border-color: var(--danger); color: #ffb3b3; }
+    .farm-count { margin-left: auto; font-size: 0.78rem; color: var(--muted); white-space: nowrap; }
+    .empty-state { text-align: center; padding: 2.25rem 1rem; color: var(--muted); font-size: 0.9rem; }
+
     /* Table */
     .table-wrap {
       /* Keep the table in the page scrollport so sticky headers track viewport scrolling. */
       overflow: visible;
+      overflow-x: clip;
       border: 1px solid var(--border);
       border-radius: 8px;
       background: var(--surface);
@@ -362,13 +369,21 @@
     .card-guide-link { display:block; margin-top:.28rem; color:#d9c58e; font-size:.72rem; line-height:1.4; text-decoration:none; }
     .card-guide-link:hover { color:var(--gold); text-decoration:underline; text-underline-offset:2px; }
     .card-guide-views { color:var(--muted); white-space:nowrap; }
+    @media(max-width:1100px) { th:last-child, td:last-child { display: none; } }
     @media(max-width:1050px) { .instance-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
     @media(max-width:640px) { body { padding:0 .65rem 1rem; } .top-banner { padding-top:1rem; } .instance-grid { grid-template-columns:1fr; } .mode-tabs { width:100%; } .mode-tab { flex:1; padding:.55rem .35rem; } .instance-intro { align-items:flex-start; flex-direction:column; } }
 
 
-    .surge-hot{background:rgba(225,93,42,.075)} .surge-pill{display:inline-block;padding:.18rem .42rem;border-radius:4px;font-size:.7rem;font-weight:700;white-space:nowrap}.surge-hot .surge-pill{color:#ff9a65;border:1px solid #a74b2e}.surge-up{color:#7edb9b;border:1px solid #397852}.surge-cold{color:#8aa4ff;border:1px solid #52649a}.surge-flat{color:var(--muted);border:1px solid var(--border)}
-    .gold-click{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}.price-footer{max-width:1620px;margin:1.5rem auto .5rem;color:var(--muted);font-size:.78rem;border-top:1px solid var(--border);padding-top:.8rem}.price-footer a{color:var(--frost)}
-    .price-modal-body{padding:1rem;max-height:65vh;overflow:auto}.price-modal-body table{width:100%;border-collapse:collapse}.price-modal-body th,.price-modal-body td{padding:.5rem;text-align:right;border-bottom:1px solid var(--border);font-size:.82rem}.price-modal-body th:first-child,.price-modal-body td:first-child{text-align:left}
+    .ah-freshness{margin-left:auto;white-space:nowrap;font-size:.73rem;letter-spacing:.015em}
+    .loot-price-btn{display:flex;align-items:center;gap:.45rem;margin-top:.55rem;padding:.34rem .62rem;border:1px solid rgba(200,155,60,.38);border-radius:6px;background:linear-gradient(135deg,rgba(200,155,60,.12),rgba(200,155,60,.035));color:#e8cc82;font-size:.75rem;font-weight:650;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+    .loot-price-btn:hover{background:rgba(200,155,60,.2);border-color:#c89b3c;transform:translateY(-1px)}.loot-price-btn span{color:#ab9980;font-size:.68rem;font-variant-numeric:tabular-nums}
+    body.modal-open{overflow:hidden}#priceModal{z-index:100;display:flex;align-items:center;justify-content:center;padding:1rem;background:rgba(3,5,8,.82);backdrop-filter:blur(7px)}#priceModal.hidden{display:none}
+    #priceModal .price-modal{width:min(860px,100%);max-height:min(88vh,780px);overflow:auto;padding:clamp(1rem,3vw,1.8rem);border:1px solid rgba(200,155,60,.34);border-radius:14px;background:radial-gradient(ellipse at 10% 0%,rgba(200,155,60,.11),transparent 38%),linear-gradient(155deg,#171a21,#11141a 60%);box-shadow:0 28px 90px rgba(0,0,0,.68),inset 0 1px rgba(255,255,255,.04)}
+    .price-modal-topline{display:flex;align-items:center;justify-content:space-between}.price-eyebrow{color:#c89b3c;font-size:.67rem;font-weight:800;letter-spacing:.19em}.price-modal .close-btn{width:36px;height:36px;border:1px solid var(--border);border-radius:8px;background:rgba(255,255,255,.035);font-size:1.45rem;line-height:1;color:#d6d8dc;cursor:pointer}.price-modal .close-btn:hover{color:#fff;border-color:#9e7a34;background:rgba(200,155,60,.1)}
+    #priceModalTitle{margin:.3rem 0 .16rem;color:#f1e7d0;font-family:Georgia,serif!important;font-size:clamp(1.3rem,3vw,1.8rem);font-weight:600;letter-spacing:.01em}.price-modal-sub{margin-bottom:1.2rem;color:#9ea5b3;font-size:.79rem}
+    .price-table-wrap{overflow-x:auto;border:1px solid #2b303a;border-radius:9px;background:rgba(7,9,13,.45)}.item-price-table{width:100%;min-width:590px;border-collapse:collapse;table-layout:auto}.item-price-table thead{display:table-header-group!important}.item-price-table tbody{display:table-row-group!important}.item-price-table th{position:static!important;top:auto!important;padding:.8rem .9rem;background:#20242c;color:#d3bb78;text-align:right;white-space:nowrap;font-size:.7rem;letter-spacing:.055em;text-transform:uppercase;border-bottom:1px solid #3a3427}.item-price-table th:first-child,.item-price-table td:first-child{text-align:left}.item-price-table td{padding:.8rem .9rem;border-bottom:1px solid rgba(255,255,255,.06);text-align:right;font-size:.83rem;font-variant-numeric:tabular-nums;white-space:nowrap}.item-price-table tr:last-child td{border-bottom:0}.item-price-table tbody tr:nth-child(even){background:rgba(255,255,255,.018)}.item-price-table tbody tr:hover{background:rgba(200,155,60,.055)}.item-name{display:block;color:#e7e8eb;font-weight:650;white-space:normal}.item-meta{display:block;margin-top:.15rem;color:#858d9b;font-size:.69rem}.gold-number{color:#edcf80;font-size:.9rem;font-weight:750;letter-spacing:.015em}.gold-number small{font-size:.68rem;color:#b9a36b}.price-missing{display:inline-block;max-width:130px;color:#9299a6;font-size:.72rem;white-space:normal;text-align:right}.item-trend{display:inline-block;min-width:3.4rem;padding:.25rem .48rem;border:1px solid transparent;border-radius:99px;text-align:center;font-size:.7rem;font-weight:750;font-variant-numeric:tabular-nums}.item-trend.up{color:#87d3a2;background:rgba(57,120,82,.13);border-color:rgba(81,150,104,.35)}.item-trend.down{color:#eda18d;background:rgba(152,68,48,.13);border-color:rgba(152,68,48,.32)}.item-trend.steady{color:#b2bac7;background:rgba(110,133,164,.09);border-color:rgba(110,133,164,.25)}
+    .price-footnote{margin:.85rem 0 0;color:#9299a6;font-size:.72rem;line-height:1.55}.price-modal-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.45rem;margin-top:1.2rem;padding-top:.8rem;border-top:1px solid rgba(255,255,255,.07);color:#737c8a;font-size:.68rem}.price-empty{padding:1.5rem 1rem;text-align:center;color:#aeb4c0;font-size:.86rem;line-height:1.5}
+    @media(max-width:640px){#priceModal{padding:.55rem}.price-modal-footer{flex-direction:column}.item-price-table td,.item-price-table th{padding:.7rem .65rem}.ah-freshness{font-size:.63rem}}
 
   </style>
 
@@ -384,7 +399,7 @@
         <h1>WoW Forever — Mage Farm Atlas</h1>
         <p class="subtitle">Frost Mage & Skinning • Open-world routes and no-boosting solo instances</p>
       </div>
-      <span class="badge gold" id="ahStatus">EU Normal · Alliance AH · embedded snapshot</span>
+      <span class="badge gold ah-freshness" id="ahStatus">EU Normal · Alliance AH · loading snapshot…</span>
     </header>
 
     <nav class="mode-tabs" role="tablist" aria-label="Farm category">
@@ -404,9 +419,9 @@
         <button class="btn" id="btnLowContest" onclick="toggleFilter('lowContest', this)">🟢 Low Competition</button>
         <button class="btn" id="btnSkinning" onclick="toggleFilter('skinning', this)">🔪 Skinning Profit</button>
         <button class="btn" id="btnFavs" onclick="toggleFilter('favs', this)">★ Favorites</button>
-        <button class="btn" id="btnWorth" onclick="toggleFilter('worth', this)">🔥 Worth It Today</button>
-        <button class="btn" onclick="sortBy('surge')">📈 Sort by Surge %</button>
+        <button class="btn btn-reset" onclick="resetFilters()">Reset</button>
       </div>
+      <span id="farmCount" class="farm-count"></span>
     </div>
     </div>
 
@@ -424,8 +439,7 @@
             <th onclick="sortBy('mobs')">Target Mobs <span class="sort-ind" id="sort-mobs"></span></th>
             <th onclick="sortBy('levelMin')">Level / Solo Difficulty <span class="sort-ind" id="sort-levelMin"></span></th>
             <th>Top Loot & Mats</th>
-            <th onclick="sortBy('steadyGold')">Live G/hr <span class="sort-ind" id="sort-steadyGold"></span></th>
-            <th>Market</th>
+            <th onclick="sortBy('steadyGold')">G/hr Split <span class="sort-ind" id="sort-steadyGold"></span></th>
             <th>Spawns & Mage Notes</th>
             <th onclick="sortBy('contestScore')">Contested? <span class="sort-ind" id="sort-contestScore"></span></th>
             <th>FP & Inn Distance</th>
@@ -439,7 +453,7 @@
     <section id="instancedPanel" role="tabpanel" aria-labelledby="instancedTab" hidden>
       <div class="instance-intro">
         <div><h2>Instanced Solo Mage Farms</h2><p>Solo routes for mage farming. No boosting: estimates are farm ranges, not guaranteed returns; auction prices and server population shift results.</p></div>
-        <span class="meta-stamp">Eight routes · Solo only</span>
+        <span class="meta-stamp">Ten routes · Solo only</span>
       </div>
       <div class="instance-grid" id="instanceGrid"></div>
     </section>
@@ -463,8 +477,39 @@
     </div>
   </div>
 
-  <div id="priceModal" class="modal-backdrop hidden" onclick="if(event.target===this) closePriceModal()"><div class="modal"><div class="modal-header"><div class="modal-title" id="priceModalTitle">Hourly value breakdown</div><button class="close-btn" onclick="closePriceModal()">&times;</button></div><div id="priceModalBody" class="price-modal-body"></div></div></div>
+  <div id="priceModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="priceModalTitle" onclick="if(event.target===this) closePriceModal()">
+    <section class="modal price-modal">
+      <div class="price-modal-topline"><span class="price-eyebrow">AUCTION HOUSE INTELLIGENCE</span><button class="close-btn" aria-label="Close price breakdown" onclick="closePriceModal()">×</button></div>
+      <h2 id="priceModalTitle">Item prices</h2><div id="priceModalSub" class="price-modal-sub"></div>
+      <div id="priceModalBody" class="price-modal-body"></div>
+      <div class="price-modal-footer"><span>EU Normal · Alliance AH</span><span>Item prices only — never used to calculate Estimated GPH</span></div>
+    </section>
+  </div>
   <script>
+    const priceData={"market":{"id":"forever.normal.alliance.eu","label":"EU Normal Alliance","region":"eu","ruleset":"normal","faction":"alliance"},"capturedAt":"2026-12-17T09:02:31Z","generatedAt":"2026-12-17T10:03:09.122Z","source":"wow.gg live EU Normal Alliance market","units":"gold","ahpriceStatus":"unavailable; wow.gg median fallback","items":{"1520":{"id":1520,"name":"Troll Sweat","quantity":127,"liveGold":0.01,"minBuyoutGold":0.01,"medianGold":0.01,"baseline7dGold":0.01,"median30dGold":0.01,"pricingNote":"min buyout"},"1529":{"id":1529,"name":"Jade","quantity":688,"liveGold":0.08,"minBuyoutGold":0.08,"medianGold":0.1,"baseline7dGold":0.13,"median30dGold":0.12,"pricingNote":"min buyout"},"1710":{"id":1710,"name":"Greater Healing Potion","quantity":540,"liveGold":0.02,"minBuyoutGold":0.02,"medianGold":0.03,"baseline7dGold":0.03,"median30dGold":0.03,"pricingNote":"min buyout"},"2447":{"id":2447,"name":"Peacebloom","quantity":16797,"liveGold":0.01,"minBuyoutGold":0.01,"medianGold":0.01,"baseline7dGold":0.01,"median30dGold":0.01,"pricingNote":"min buyout"},"2589":{"id":2589,"name":"Linen Cloth","quantity":26016,"liveGold":0,"minBuyoutGold":0,"medianGold":0,"baseline7dGold":0,"median30dGold":0,"pricingNote":"min buyout"},"2592":{"id":2592,"name":"Wool Cloth","quantity":9502,"liveGold":0.01,"minBuyoutGold":0.01,"medianGold":0.01,"baseline7dGold":0.01,"median30dGold":0.01,"pricingNote":"min buyout"},"2772":{"id":2772,"name":"Iron Ore","quantity":2552,"liveGold":0.04,"minBuyoutGold":0.04,"medianGold":0.04,"baseline7dGold":0.04,"median30dGold":0.04,"pricingNote":"min buyout"},"2775":{"id":2775,"name":"Silver Ore","quantity":1875,"liveGold":0.18,"minBuyoutGold":0.18,"medianGold":0.33,"baseline7dGold":0.1,"median30dGold":0.09,"pricingNote":"min buyout"},"3356":{"id":3356,"name":"Kingsblood","quantity":7505,"liveGold":0.03,"minBuyoutGold":0.03,"medianGold":0.04,"baseline7dGold":0.05,"median30dGold":0.02,"pricingNote":"min buyout"},"3357":{"id":3357,"name":"Liferoot","quantity":2938,"liveGold":0.06,"minBuyoutGold":0.06,"medianGold":0.06,"baseline7dGold":0.04,"median30dGold":0.04,"pricingNote":"min buyout"},"3820":{"id":3820,"name":"Stranglekelp","quantity":3867,"liveGold":0.02,"minBuyoutGold":0.02,"medianGold":0.03,"baseline7dGold":0.02,"median30dGold":0.02,"pricingNote":"min buyout"},"3821":{"id":3821,"name":"Goldthorn","quantity":1282,"liveGold":0.06,"minBuyoutGold":0.06,"medianGold":0.07,"baseline7dGold":0.07,"median30dGold":0.07,"pricingNote":"min buyout"},"4304":{"id":4304,"name":"Thick Leather","quantity":4628,"liveGold":0.05,"minBuyoutGold":0.05,"medianGold":0.05,"baseline7dGold":0.06,"median30dGold":0.07,"pricingNote":"min buyout"},"4306":{"id":4306,"name":"Silk Cloth","quantity":15145,"liveGold":0.02,"minBuyoutGold":0.02,"medianGold":0.02,"baseline7dGold":0.02,"median30dGold":0.02,"pricingNote":"min buyout"},"4338":{"id":4338,"name":"Mageweave Cloth","quantity":7916,"liveGold":0.05,"minBuyoutGold":0.05,"medianGold":0.05,"baseline7dGold":0.06,"median30dGold":0.06,"pricingNote":"min buyout"},"6037":{"id":6037,"name":"Truesilver Bar","quantity":916,"liveGold":0.2,"minBuyoutGold":0.2,"medianGold":0.21,"baseline7dGold":0.26,"median30dGold":0.2,"pricingNote":"min buyout"},"7067":{"id":7067,"name":"Elemental Earth","quantity":1169,"liveGold":0.73,"minBuyoutGold":0.73,"medianGold":0.9,"baseline7dGold":0.73,"median30dGold":0.48,"pricingNote":"min buyout"},"7068":{"id":7068,"name":"Elemental Fire","quantity":1430,"liveGold":0.22,"minBuyoutGold":0.22,"medianGold":0.35,"baseline7dGold":0.39,"median30dGold":0.56,"pricingNote":"min buyout"},"7076":{"id":7076,"name":"Essence of Earth","quantity":186,"liveGold":1.35,"minBuyoutGold":1.35,"medianGold":1.5,"baseline7dGold":1.84,"median30dGold":3.59,"pricingNote":"min buyout"},"7077":{"id":7077,"name":"Heart of Fire","quantity":931,"liveGold":0.75,"minBuyoutGold":0.75,"medianGold":0.83,"baseline7dGold":0.85,"median30dGold":0.93,"pricingNote":"min buyout"},"7078":{"id":7078,"name":"Essence of Fire","quantity":512,"liveGold":0.39,"minBuyoutGold":0.39,"medianGold":0.41,"baseline7dGold":0.5,"median30dGold":0.99,"pricingNote":"min buyout"},"7080":{"id":7080,"name":"Essence of Water","quantity":650,"liveGold":3.89,"minBuyoutGold":3.89,"medianGold":3.99,"baseline7dGold":3.99,"median30dGold":5.12,"pricingNote":"min buyout"},"7912":{"id":7912,"name":"Solid Stone","quantity":3869,"liveGold":0.01,"minBuyoutGold":0.01,"medianGold":0.02,"baseline7dGold":0.02,"median30dGold":0.02,"pricingNote":"min buyout"},"7971":{"id":7971,"name":"Black Pearl","quantity":404,"liveGold":0.11,"minBuyoutGold":0.11,"medianGold":0.12,"baseline7dGold":0.15,"median30dGold":0.14,"pricingNote":"min buyout"},"7972":{"id":7972,"name":"Ichor of Undeath","quantity":1064,"liveGold":0.04,"minBuyoutGold":0.04,"medianGold":0.04,"baseline7dGold":0.04,"median30dGold":0.04,"pricingNote":"min buyout"},"8153":{"id":8153,"name":"Wildvine","quantity":7225,"liveGold":0.01,"minBuyoutGold":0.01,"medianGold":0.01,"baseline7dGold":0.01,"median30dGold":0.01,"pricingNote":"min buyout"},"8154":{"id":8154,"name":"Scorpid Scale","quantity":115,"liveGold":0.31,"minBuyoutGold":0.4,"medianGold":0.75,"baseline7dGold":0.13,"median30dGold":0.15,"pricingNote":"protected blend of min buyout and 7d median"},"8167":{"id":8167,"name":"Turtle Scale","quantity":3210,"liveGold":0.06,"minBuyoutGold":0.06,"medianGold":0.06,"baseline7dGold":0.07,"median30dGold":0.07,"pricingNote":"min buyout"},"8170":{"id":8170,"name":"Rugged Leather","quantity":3641,"liveGold":0.12,"minBuyoutGold":0.12,"medianGold":0.12,"baseline7dGold":0.14,"median30dGold":0.17,"pricingNote":"min buyout"},"8831":{"id":8831,"name":"Purple Lotus","quantity":2228,"liveGold":0.09,"minBuyoutGold":0.09,"medianGold":0.09,"baseline7dGold":0.1,"median30dGold":0.09,"pricingNote":"min buyout"},"8838":{"id":8838,"name":"Sungrass","quantity":5823,"liveGold":0.18,"minBuyoutGold":0.18,"medianGold":0.21,"baseline7dGold":0.25,"median30dGold":0.19,"pricingNote":"min buyout"},"8839":{"id":8839,"name":"Blindweed","quantity":4471,"liveGold":0.48,"minBuyoutGold":0.48,"medianGold":0.5,"baseline7dGold":0.55,"median30dGold":0.25,"pricingNote":"min buyout"},"8845":{"id":8845,"name":"Ghost Mushroom","quantity":460,"liveGold":0.81,"minBuyoutGold":0.81,"medianGold":0.99,"baseline7dGold":0.67,"median30dGold":0.58,"pricingNote":"min buyout"},"8846":{"id":8846,"name":"Gromsblood","quantity":6072,"liveGold":0.61,"minBuyoutGold":0.61,"medianGold":0.7,"baseline7dGold":0.76,"median30dGold":0.43,"pricingNote":"min buyout"},"10620":{"id":10620,"name":"Thorium Ore","quantity":3190,"liveGold":0.2,"minBuyoutGold":0.2,"medianGold":0.2,"baseline7dGold":0.2,"median30dGold":0.19,"pricingNote":"min buyout"},"12363":{"id":12363,"name":"Arcane Crystal","quantity":219,"liveGold":10.81,"minBuyoutGold":10.81,"medianGold":11.49,"baseline7dGold":12,"median30dGold":13.64,"pricingNote":"min buyout"},"12364":{"id":12364,"name":"Huge Emerald","quantity":199,"liveGold":1.12,"minBuyoutGold":1.12,"medianGold":1.17,"baseline7dGold":1.21,"median30dGold":1.16,"pricingNote":"min buyout"},"12365":{"id":12365,"name":"Dense Stone","quantity":6713,"liveGold":0.04,"minBuyoutGold":0.04,"medianGold":0.05,"baseline7dGold":0.06,"median30dGold":0.04,"pricingNote":"min buyout"},"12803":{"id":12803,"name":"Living Essence","quantity":272,"liveGold":5,"minBuyoutGold":5,"medianGold":5.69,"baseline7dGold":5.8,"median30dGold":2,"pricingNote":"min buyout"},"12809":{"id":12809,"name":"Guardian Stone","quantity":143,"liveGold":4.5,"minBuyoutGold":4.5,"medianGold":4.55,"baseline7dGold":6.86,"median30dGold":3.17,"pricingNote":"min buyout"},"12820":{"id":12820,"name":"Winterfall Firewater","quantity":3785,"liveGold":0.8,"minBuyoutGold":0.8,"medianGold":1.3,"baseline7dGold":0.99,"median30dGold":0.6,"pricingNote":"min buyout"},"13463":{"id":13463,"name":"Dreamfoil","quantity":6317,"liveGold":0.75,"minBuyoutGold":0.75,"medianGold":0.76,"baseline7dGold":0.74,"median30dGold":0.38,"pricingNote":"min buyout"},"13464":{"id":13464,"name":"Golden Sansam","quantity":2828,"liveGold":0.2,"minBuyoutGold":0.2,"medianGold":0.22,"baseline7dGold":0.24,"median30dGold":0.16,"pricingNote":"min buyout"},"13467":{"id":13467,"name":"Icecap","quantity":1875,"liveGold":0.14,"minBuyoutGold":0.14,"medianGold":0.16,"baseline7dGold":0.17,"median30dGold":0.16,"pricingNote":"min buyout"},"13468":{"id":13468,"name":"Black Lotus","quantity":413,"liveGold":17.89,"minBuyoutGold":17.89,"medianGold":18.1,"baseline7dGold":15.45,"median30dGold":13.99,"pricingNote":"min buyout"},"13499":{"id":13499,"name":"Recipe: Greater Shadow Protection Potion","quantity":33,"liveGold":6.5,"minBuyoutGold":6.5,"medianGold":6.52,"baseline7dGold":6,"median30dGold":11.3,"pricingNote":"min buyout"},"13926":{"id":13926,"name":"Golden Pearl","quantity":394,"liveGold":1.2,"minBuyoutGold":1.2,"medianGold":1.7,"baseline7dGold":1.43,"median30dGold":1.4,"pricingNote":"min buyout"},"14047":{"id":14047,"name":"Runecloth","quantity":17442,"liveGold":0.05,"minBuyoutGold":0.05,"medianGold":0.05,"baseline7dGold":0.05,"median30dGold":0.05,"pricingNote":"min buyout"},"14256":{"id":14256,"name":"Felcloth","quantity":389,"liveGold":0.69,"minBuyoutGold":0.69,"medianGold":0.75,"baseline7dGold":0.64,"median30dGold":0.67,"pricingNote":"min buyout"},"15408":{"id":15408,"name":"Heavy Scorpid Scale","quantity":1728,"liveGold":0.15,"minBuyoutGold":0.15,"medianGold":0.18,"baseline7dGold":0.17,"median30dGold":0.2,"pricingNote":"min buyout"},"15412":{"id":15412,"name":"Green Dragonscale","quantity":1731,"liveGold":0.05,"minBuyoutGold":0.05,"medianGold":0.05,"baseline7dGold":0.05,"median30dGold":0.05,"pricingNote":"min buyout"},"15414":{"id":15414,"name":"Red Dragonscale","quantity":375,"liveGold":0.17,"minBuyoutGold":0.17,"medianGold":0.17,"baseline7dGold":0.18,"median30dGold":0.21,"pricingNote":"min buyout"},"15415":{"id":15415,"name":"Blue Dragonscale","quantity":416,"liveGold":0.09,"minBuyoutGold":0.09,"medianGold":0.09,"baseline7dGold":0.07,"median30dGold":0.08,"pricingNote":"min buyout"},"16214":{"id":16214,"name":"Formula: Enchant Bracer - Greater Intellect","quantity":13,"liveGold":39,"minBuyoutGold":39,"medianGold":42,"baseline7dGold":45,"median30dGold":43.56,"pricingNote":"min buyout"},"16246":{"id":16246,"name":"Formula: Enchant Bracer - Superior Strength","quantity":6,"liveGold":150,"minBuyoutGold":150,"medianGold":156,"baseline7dGold":125,"median30dGold":100,"pricingNote":"min buyout"},"16252":{"id":16252,"name":"Formula: Enchant Weapon - Crusader","quantity":10,"liveGold":420.97,"minBuyoutGold":420.97,"medianGold":420.97,"baseline7dGold":415,"median30dGold":371,"pricingNote":"min buyout"},"19933":{"id":19933,"name":"Glowing Scorpid Blood","quantity":545,"liveGold":0.12,"minBuyoutGold":0.12,"medianGold":0.14,"baseline7dGold":0.24,"median30dGold":0.18,"pricingNote":"min buyout"},"20520":{"id":20520,"name":"Dark Rune","quantity":588,"liveGold":1.3,"minBuyoutGold":1.3,"medianGold":1.4,"baseline7dGold":1.65,"median30dGold":1.8,"pricingNote":"min buyout"},"871":{"id":871,"name":"Flurry Axe","quantity":null,"liveGold":null,"minBuyoutGold":null,"medianGold":null,"baseline7dGold":null,"median30dGold":null,"pricingNote":"Awaiting next successful market refresh"},"14551":{"id":14551,"name":"Edgemaster's Handguards","quantity":null,"liveGold":null,"minBuyoutGold":null,"medianGold":null,"baseline7dGold":null,"median30dGold":null,"pricingNote":"Awaiting next successful market refresh"},"18705":{"id":18705,"name":"Mature Blue Dragon Sinew","quantity":null,"liveGold":null,"minBuyoutGold":null,"medianGold":null,"baseline7dGold":null,"median30dGold":null,"pricingNote":"Awaiting next successful market refresh"},"20404":{"id":20404,"name":"Encrypted Twilight Text","quantity":null,"liveGold":null,"minBuyoutGold":null,"medianGold":null,"baseline7dGold":null,"median30dGold":null,"pricingNote":"Awaiting next successful market refresh"},"7069":{"id":7069,"name":"Elemental Air","quantity":null,"liveGold":null,"minBuyoutGold":null,"medianGold":null,"baseline7dGold":null,"median30dGold":null,"pricingNote":"Awaiting next successful market refresh"},"7081":{"id":7081,"name":"Breath of Wind","quantity":null,"liveGold":null,"minBuyoutGold":null,"medianGold":null,"baseline7dGold":null,"median30dGold":null,"pricingNote":"Awaiting next successful market refresh"},"18562":{"id":18562,"name":"Core of Elements","quantity":null,"liveGold":null,"minBuyoutGold":null,"medianGold":null,"baseline7dGold":null,"median30dGold":null,"pricingNote":"Awaiting next successful market refresh"},"8150":{"id":8150,"name":"Deeprock Salt","quantity":null,"liveGold":null,"minBuyoutGold":null,"medianGold":null,"baseline7dGold":null,"median30dGold":null,"pricingNote":"Awaiting next successful market refresh"},"7973":{"id":7973,"name":"Big-mouth Clam","quantity":null,"liveGold":null,"minBuyoutGold":null,"medianGold":null,"baseline7dGold":null,"median30dGold":null,"pricingNote":"Awaiting next successful market refresh"},"15417":{"id":15417,"name":"Devilsaur Leather","quantity":null,"liveGold":null,"minBuyoutGold":null,"medianGold":null,"baseline7dGold":null,"median30dGold":null,"pricingNote":"Awaiting next successful market refresh"},"14227":{"id":14227,"name":"Ironweb Spider Silk","quantity":null,"liveGold":null,"minBuyoutGold":null,"medianGold":null,"baseline7dGold":null,"median30dGold":null,"pricingNote":"Awaiting next successful market refresh"},"8391":{"id":8391,"name":"Snickerfang Jowl","quantity":null,"liveGold":null,"minBuyoutGold":null,"medianGold":null,"baseline7dGold":null,"median30dGold":null,"pricingNote":"Awaiting next successful market refresh"},"8392":{"id":8392,"name":"Blasted Boar Lung","quantity":null,"liveGold":null,"minBuyoutGold":null,"medianGold":null,"baseline7dGold":null,"median30dGold":null,"pricingNote":"Awaiting next successful market refresh"},"8393":{"id":8393,"name":"Scorpok Pincer","quantity":null,"liveGold":null,"minBuyoutGold":null,"medianGold":null,"baseline7dGold":null,"median30dGold":null,"pricingNote":"Awaiting next successful market refresh"},"8394":{"id":8394,"name":"Basilisk Brain","quantity":null,"liveGold":null,"minBuyoutGold":null,"medianGold":null,"baseline7dGold":null,"median30dGold":null,"pricingNote":"Awaiting next successful market refresh"},"8396":{"id":8396,"name":"Vulture Gizzard","quantity":null,"liveGold":null,"minBuyoutGold":null,"medianGold":null,"baseline7dGold":null,"median30dGold":null,"pricingNote":"Awaiting next successful market refresh"},"13444":{"id":13444,"name":"Major Mana Potion","quantity":null,"liveGold":null,"minBuyoutGold":null,"medianGold":null,"baseline7dGold":null,"median30dGold":null,"pricingNote":"Awaiting next successful market refresh"},"12804":{"id":12804,"name":"Powerful Mojo","quantity":null,"liveGold":null,"minBuyoutGold":null,"medianGold":null,"baseline7dGold":null,"median30dGold":null,"pricingNote":"Awaiting next successful market refresh"},"12717":{"id":12717,"name":"Plans: Lionheart Helm","quantity":null,"liveGold":null,"minBuyoutGold":null,"medianGold":null,"baseline7dGold":null,"median30dGold":null,"pricingNote":"Awaiting next successful market refresh"},"14555":{"id":14555,"name":"Alcor's Sunrazor","quantity":null,"liveGold":null,"minBuyoutGold":null,"medianGold":null,"baseline7dGold":null,"median30dGold":null,"pricingNote":"Awaiting next successful market refresh"},"14554":{"id":14554,"name":"Cloudkeeper Legplates","quantity":null,"liveGold":null,"minBuyoutGold":null,"medianGold":null,"baseline7dGold":null,"median30dGold":null,"pricingNote":"Awaiting next successful market refresh"},"14557":{"id":14557,"name":"The Lion Horn of Stormwind","quantity":null,"liveGold":null,"minBuyoutGold":null,"medianGold":null,"baseline7dGold":null,"median30dGold":null,"pricingNote":"Awaiting next successful market refresh"},"284871":{"id":284871,"name":"Recipe: Transmute Legionite","quantity":null,"liveGold":null,"minBuyoutGold":null,"medianGold":null,"baseline7dGold":null,"median30dGold":null,"pricingNote":"Awaiting next successful market refresh"},"248824":{"id":248824,"name":"Fel Hide","quantity":null,"liveGold":null,"minBuyoutGold":null,"medianGold":null,"baseline7dGold":null,"median30dGold":null,"pricingNote":"Awaiting next successful market refresh"},"22389":{"id":22389,"name":"Plans: Sageblade","quantity":null,"liveGold":null,"minBuyoutGold":null,"medianGold":null,"baseline7dGold":null,"median30dGold":null,"pricingNote":"Awaiting next successful market refresh"},"22390":{"id":22390,"name":"Plans: Persuader","quantity":null,"liveGold":null,"minBuyoutGold":null,"medianGold":null,"baseline7dGold":null,"median30dGold":null,"pricingNote":"Awaiting next successful market refresh"}}};
+    function refreshAHStatus(){const el=document.getElementById('ahStatus'); if(!el)return;const d=priceData.capturedAt?new Date(priceData.capturedAt):null;el.textContent='EU Normal · Alliance AH · '+(d&&!Number.isNaN(d.valueOf())?'Updated '+d.toLocaleString()+' UTC':'snapshot date unavailable');}
+    refreshAHStatus();
+    if(location.protocol!=='file:')fetch('./prices.json').then(r=>r.ok?r.json():null).then(p=>{if(p&&p.items){const previousItems=priceData.items;Object.assign(priceData,p);priceData.items={...previousItems,...p.items};refreshAHStatus();}}).catch(()=>{});
+    const farmsForPrices=()=>farms;
+    function farmLootText(f){const n=document.createElement('div');n.innerHTML=f.loot||'';return n.textContent.replace(/\s+/g,' ').trim();}
+    function openPriceBreakdown(id){const f=farmsForPrices().find(x=>x.id===id);if(f)renderPriceModal(f,f.spot);}
+    function openInstancePriceBreakdown(name){const f=instancedFarms.find(x=>x.name===name);if(f)renderPriceModal(f,f.name);}
+    function formatUnitPrice(v){if(v===null||v===undefined||!Number.isFinite(Number(v)))return '<span class="price-missing">Not in latest snapshot</span>';const n=Number(v);return `<span class="gold-number">${n>=100? n.toFixed(2):n>=1?n.toFixed(2):n.toFixed(2)}<small> g</small></span>`;}
+    function renderPriceModal(f,title){
+      const text=f.loot?farmLootText(f):String(f.loot||'');
+      const rows=(f.priceItemIds||[]).map(id=>{const it=priceData.items[String(id)];if(!it)throw new Error(`No price record for farm ${f.id||f.name} item ${id}`);return {id,it};});
+      // Explicit farm-keyed IDs + per-item names; guard against wrong-farm or stale index mappings.
+      for(const {it} of rows){const aliases=({"Formula: Enchant Weapon - Crusader":"Crusader","Edgemaster's Handguards":"Edgemaster's","Flurry Axe":"Flurry Axe","Mageweave Cloth":"Mageweave","Thick Leather":"Thick/Rugged Leather","Rugged Leather":"Thick/Rugged Leather","Golden Pearl":"Golden/Black Pearls","Black Pearl":"Golden/Black Pearls","Major Mana Potion":"Major Mana Pot","Big-mouth Clam":"Big-mouth Clams","Formula: Enchant Bracer - Greater Intellect":"Formula: Enchant Bracer - Greater Intellect","Plans: Sageblade":"Sageblade","Plans: Persuader":"Persuader","The Lion Horn of Stormwind":"Lion Horn","Alcor's Sunrazor":"Alcor's","Cloudkeeper Legplates":"Cloudkeeper","Plans: Lionheart Helm":"Lionheart Plans","Formula: Enchant Weapon - Crusader":"Formula: Enchant Weapon - Crusader","Formula: Enchant Bracer - Superior Strength":"Formula: Enchant Bracer - Superior Strength"})[it.name]||it.name;if(!text.toLowerCase().includes(aliases.toLowerCase()))throw new Error(`Mapped item ${it.name} is not in ${title} Top Loot & Mats`);}
+      document.getElementById('priceModalTitle').textContent=title;
+      const when=priceData.capturedAt?new Date(priceData.capturedAt).toLocaleString()+' UTC':'date unavailable';
+      document.getElementById('priceModalSub').textContent=`Current item prices · ${priceData.market?.label||'EU Normal Alliance'} · Updated ${when}`;
+      const body=document.getElementById('priceModalBody');
+      if(!rows.length){body.innerHTML='<div class="price-empty">No individually priced auction-house items are named in this farm’s Top Loot & Mats.</div>';}
+      else body.innerHTML=`<div class="price-table-wrap"><table class="item-price-table"><thead><tr><th>Item from Top Loot &amp; Mats</th><th>Current AH*</th><th>7-day median</th><th>Trend vs 7d</th></tr></thead><tbody>${rows.map(({id,it})=>{const live=it.minBuyoutGold,avg=it.baseline7dGold;let change=null,cls='steady',label='Steady';if(Number.isFinite(Number(live))&&Number(live)>0&&Number.isFinite(Number(avg))&&Number(avg)>0){change=(Number(live)-Number(avg))/Number(avg)*100;label=`${change>0?'+':''}${Math.round(change)}%`;cls=change>3?'up':change< -3?'down':'steady';}const qty=it.quantity==null?'':' · '+Number(it.quantity).toLocaleString()+' listed';return `<tr><td><span class="item-name">${it.name}</span><span class="item-meta">${qty||'Market item'}</span></td><td>${formatUnitPrice(live)}</td><td>${formatUnitPrice(avg)}</td><td><span class="item-trend ${cls}">${label}</span></td></tr>`;}).join('')}</tbody></table></div><p class="price-footnote">*Current AH is the snapshot’s min buyout. 7-day median is a separate reference; trend compares these item prices only.</p>`;
+      document.getElementById('priceModal').classList.remove('hidden');document.body.classList.add('modal-open');document.querySelector('#priceModal .close-btn').focus();
+    }
+    function closePriceModal(){document.getElementById('priceModal').classList.add('hidden');document.body.classList.remove('modal-open');}
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('priceModal').classList.contains('hidden'))closePriceModal();});
     // Position the sortable header directly below the sticky controls/banner.
     const stickyBanner = document.querySelector(".top-banner");
     function syncStickyTableHeaderOffset() {
@@ -480,6 +525,7 @@
     const farms = [
 {
         id: "vilebranch-shadowcaster",
+        priceItemIds: [16214, 4338, 8153, 1520],
         rating: 7.5,
         type: "Elites",
         zone: "The Hinterlands",
@@ -491,7 +537,6 @@
         killsPerHour: 35,
         formulaDropRate: 0.0098,
         formulaValue: 47,
-        formulaItemId: 16214,
         jackpot: "Very High",
         loot: `<span class="loot-rare">📜 Formula: Enchant Bracer - Greater Intellect (47g)</span><span class="loot-mat">🧶 Mageweave, Wildvine, Troll Sweat</span>`,
         spawns: "9–10 spawns • ~15 min respawn",
@@ -504,6 +549,7 @@
       },
       {
         id: "tyrs-hand",
+        priceItemIds: [14047, 16252, 14555, 14554, 14557, 12717],
         rating: 9.0,
         type: "Elites",
         zone: "Eastern Plaguelands",
@@ -524,6 +570,7 @@
       },
       {
         id: "tainted-scar",
+        priceItemIds: [14047, 22389, 22390],
         rating: 8.9,
         type: "Elites",
         zone: "Blasted Lands",
@@ -533,7 +580,7 @@
         skinning: false,
         steadyGold: 30,
         jackpot: "Very High",
-        loot: `<span class="loot-rare">📜 Persuader / Sageblade Plans</span><span class="loot-epic">🟣 World BoE Epics (56–60)</span><span class="loot-mat">🧶 Runecloth, Demonic Runes</span>`,
+        loot: `<span class="loot-rare">📜 Persuader / Sageblade Plans</span><span class="loot-epic">🟣 World BoE Epics (56–60)</span><span class="loot-mat">🧶 Runecloth · Demonic Runes (BoP)</span>`,
         spawns: "20–25 mobs • ~5–6 min",
         mageNote: "Dreadlords sleep/fear; kite with Frostbolt & Nova.",
         contest: "Low", contestClass: "contest-low", contestScore: 1,
@@ -544,6 +591,7 @@
       },
       {
         id: "mazthoril",
+        priceItemIds: [15415, 8170, 12717],
         rating: 8.4,
         type: "Elites",
         zone: "Winterspring",
@@ -564,6 +612,7 @@
       },
       {
         id: "darkwhisper",
+        priceItemIds: [14047, 14256],
         rating: 8.3,
         type: "Elites",
         zone: "Winterspring",
@@ -584,6 +633,7 @@
       },
       {
         id: "lost-rigger",
+        priceItemIds: [14551, 871],
         rating: 8.2,
         type: "AoE",
         zone: "Tanaris",
@@ -604,6 +654,7 @@
       },
       {
         id: "twilight-camps",
+        priceItemIds: [14047],
         rating: 8.2,
         type: "Single Target",
         zone: "Silithus",
@@ -613,7 +664,7 @@
         skinning: false,
         steadyGold: 55,
         jackpot: "High",
-        loot: `<span class="loot-mat">📜 Encrypted Twilight Texts</span><span class="loot-epic">🟣 World BoE Epics (56–60)</span><span class="loot-mat">🧶 Runecloth, Cultist Sets</span>`,
+        loot: `<span class="loot-mat">📜 Encrypted Twilight Texts (quest turn-ins)</span><span class="loot-epic">🟣 World BoE Epics (56–60)</span><span class="loot-mat">🧶 Runecloth, Cultist Sets</span>`,
         spawns: "40+ mobs • Fast Respawn",
         mageNote: "Casters & healers; Counterspell & Sheep when needed.",
         contest: "Mod / High", contestClass: "contest-high", contestScore: 3,
@@ -624,6 +675,7 @@
       },
       {
         id: "ungoro-devilsaurs",
+        priceItemIds: [15417],
         rating: 8.1,
         type: "Single Target",
         zone: "Un'Goro Crater",
@@ -644,6 +696,7 @@
       },
       {
         id: "legashi-satyrs",
+        priceItemIds: [14256, 14047],
         rating: 8.0,
         type: "Single Target",
         zone: "Azshara",
@@ -664,6 +717,7 @@
       },
       {
         id: "frostsaber-rock",
+        priceItemIds: [8170, 4304],
         rating: 7.9,
         type: "Single Target",
         zone: "Winterspring",
@@ -684,6 +738,7 @@
       },
       {
         id: "plague-lurkers",
+        priceItemIds: [14227],
         rating: 7.8,
         type: "Single Target",
         zone: "Western Plaguelands",
@@ -704,6 +759,7 @@
       },
       {
         id: "jaedenar",
+        priceItemIds: [14047, 14256],
         rating: 7.7,
         type: "Single Target",
         zone: "Felwood",
@@ -724,6 +780,7 @@
       },
       {
         id: "gahrron",
+        priceItemIds: [14047],
         rating: 7.5,
         type: "AoE",
         zone: "Western Plaguelands",
@@ -744,6 +801,7 @@
       },
       {
         id: "owl-wing",
+        priceItemIds: [],
         rating: 7.0,
         type: "Single Target",
         zone: "Winterspring",
@@ -764,6 +822,7 @@
       },
   {
         id: "dust-stormers",
+        priceItemIds: [18562, 7069, 7081],
         rating: 8.2,
         type: "Single Target",
         zone: "Silithus",
@@ -784,6 +843,7 @@
       },
       {
         id: "zul-mashar",
+        priceItemIds: [12804, 14047, 13444],
         rating: 9.0,
         type: "Single Target",
         zone: "Eastern Plaguelands",
@@ -804,6 +864,7 @@
       },
       {
         id: "felguard-sentries",
+        priceItemIds: [14256, 14047],
         rating: 7.6,
         type: "Single Target",
         zone: "Blasted Lands",
@@ -824,6 +885,7 @@
       },
       {
         id: "felguard-sentinels",
+        priceItemIds: [14256, 14047, 284871, 248824],
         rating: 8.4,
         type: "Single Target",
         zone: "Mount Hyjal",
@@ -833,7 +895,7 @@
         skinning: true,
         steadyGold: 65,
         jackpot: "Very High",
-        loot: `<span class="loot-rare">📜 Recipe: Transmute Legionite</span><span class="loot-mat">🟣 Felcloth • 🧵 Runecloth • 🔪 Felhide (nearby Hounds)</span>`,
+        loot: `<span class="loot-rare">📜 Recipe: Transmute Legionite</span><span class="loot-mat">🟣 Felcloth • 🧵 Runecloth • 🔪 Fel Hide (from nearby skinnable beasts)</span>`,
         spawns: "30+ mobs • ~5 min",
         mageNote: "Skin nearby Defiling Hounds for extra Felhide.",
         contest: "Moderate", contestClass: "contest-mod", contestScore: 2,
@@ -844,6 +906,7 @@
       },
       {
         id: "jadefire-run",
+        priceItemIds: [14256, 14047],
         rating: 7.8,
         type: "Single Target",
         zone: "Felwood",
@@ -864,6 +927,7 @@
       },
       {
         id: "corins-crossing",
+        priceItemIds: [14047],
         rating: 8.1,
         type: "Single Target",
         zone: "Eastern Plaguelands",
@@ -884,6 +948,7 @@
       },
       {
         id: "firetail-scorpids",
+        priceItemIds: [15408, 8170, 19933],
         rating: 8.0,
         type: "Single Target",
         zone: "Burning Steppes",
@@ -904,6 +969,7 @@
       },
 	        {
         id: "surf-glider-turtles",
+        priceItemIds: [7973, 13926, 7971, 8167, 4304, 8170],
         rating: 7.7,
         type: "Single Target",
         zone: "Tanaris",
@@ -924,6 +990,7 @@
       },
       {
         id: "ungoro-fire-plume",
+        priceItemIds: [7078, 7068, 7077],
         rating: 7.9,
         type: "Single Target",
         zone: "Un'Goro Crater",
@@ -944,6 +1011,7 @@
       },
       {
         id: "silithus-stonelash-scorpids",
+        priceItemIds: [15408, 8170, 19933],
         rating: 7.8,
         type: "Single Target",
         zone: "Silithus",
@@ -964,6 +1032,7 @@
       },
       {
         id: "silithus-desert-rumblers",
+        priceItemIds: [7076, 7067, 7912, 8150],
         rating: 7.7,
         type: "Single Target",
         zone: "Silithus",
@@ -984,6 +1053,7 @@
       },
 	   {
         id: "winterspring-winterfall-furbolgs",
+        priceItemIds: [12820, 14047],
         rating: 7.5,
         type: "Single Target",
         zone: "Winterspring",
@@ -1000,10 +1070,11 @@
         fp: "Everlook (~1.5 min ride)",
         inn: "Everlook Inn (~1.5 min ride)",
         vendor: "Everlook (~1.5 min ride) — Neutral Vendor & Repair.",
-        x: 67, y: 37, rx: 9, ry: 9, fpX: 61, fpY: 38, fpName: "Everlook"
+        x: 67, y: 37, rx: 9, ry: 9, fpX: 62, fpY: 36, fpName: "Everlook"
       },
       {
         id: "fungal-vale",
+        priceItemIds: [13499, 14047],
         rating: 7.7,
         type: "Single Target",
         zone: "Eastern Plaguelands",
@@ -1024,6 +1095,7 @@
       },
   {
         id: "scarlet-spellbinder",
+        priceItemIds: [16252, 14047],
         rating: 6.9,
         type: "Single Target",
         zone: "Western Plaguelands",
@@ -1035,7 +1107,6 @@
         killsPerHour: 35,
         formulaDropRate: 0.0019,
         formulaValue: 412,
-        formulaItemId: 16252,
         jackpot: "Very High",
         loot: `<span class="loot-rare">📜 Formula: Enchant Weapon - Crusader (412g)</span><span class="loot-mat">🧶 Runecloth, Vendor Trash</span>`,
         spawns: "~9 sparse spawns • ~5–7 min",
@@ -1048,6 +1119,7 @@
       },
       {
         id: "deadwind-warlock",
+        priceItemIds: [16246, 14047, 13444],
         rating: 6.8,
         type: "Single Target",
         zone: "Deadwind Pass",
@@ -1059,7 +1131,6 @@
         killsPerHour: 25,
         formulaDropRate: 0.008,
         formulaValue: 119,
-        formulaItemId: 16246,
         jackpot: "Very High",
         loot: `<span class="loot-rare">📜 Formula: Enchant Bracer - Superior Strength (119g)</span><span class="loot-mat">🧶 Runecloth, Major Mana Pots</span>`,
         spawns: "~5 spawns • ~10 min respawn",
@@ -1073,6 +1144,8 @@
 
       {
         id: "blasted-lands-beasts",
+        priceItemIds: [],
+        showPriceBreakdown: true,
         rating: 8.0,
         type: "Single Target",
         zone: "Blasted Lands",
@@ -1082,7 +1155,7 @@
         skinning: true,
         steadyGold: 68,
         jackpot: "Moderate",
-        loot: `<span class="loot-mat">Raid buff turn-ins: Basilisk Brain · Vulture Gizzard · Scorpok Pincer · Snickerfang Jowl · Blasted Boar Lung</span><span class="loot-mat">Meat · scales · feathers</span>`,
+        loot: `<span class="loot-mat">Raid-buff quest turn-ins (not AH-tradeable): Basilisk Brain · Vulture Gizzard · Scorpok Pincer · Snickerfang Jowl · Blasted Boar Lung. Meat / scales / feathers are generic loot categories, not separately priced items.</span>`,
         spawns: "Claim one spawn cluster; compete across multiple layers",
         mageNote: "~40–75g/hr; tested ~68–70g/hr uncontested. Very consistent demand around raid times (~5 PM+ server), but heavily farmed across layers.",
         contest: "High", contestClass: "contest-high", contestScore: 3,
@@ -1093,6 +1166,7 @@
       },
       {
         id: "felwood-warpwood-cave",
+        priceItemIds: [12803],
         rating: 8.0,
         type: "Single Target",
         zone: "Felwood",
@@ -1113,6 +1187,7 @@
       },
       {
         id: "felwood-toxic-horrors",
+        priceItemIds: [7080],
         rating: 7.8,
         type: "Single Target",
         zone: "Felwood",
@@ -1133,6 +1208,7 @@
       },
       {
         id: "felwood-entropic-beasts",
+        priceItemIds: [7068, 7077, 7078],
         rating: 7.6,
         type: "Single Target",
         zone: "Felwood",
@@ -1153,6 +1229,7 @@
       },
       {
         id: "noxious-glade",
+        priceItemIds: [13499, 14047],
         rating: 7.9,
         type: "Single Target",
         zone: "Eastern Plaguelands",
@@ -1173,26 +1250,8 @@
       }
     ];
 
-
-    const embeddedPrices = {"market":{"id":"forever.normal.alliance.eu","label":"EU Normal Alliance","region":"eu","ruleset":"normal","faction":"alliance"},"capturedAt":"2026-12-17T09:02:31Z","generatedAt":"2026-12-17T10:03:09.122Z","source":"wow.gg live EU Normal Alliance market","units":"gold","ahpriceStatus":"unavailable; wow.gg median fallback","items":{"1520":{"id":1520,"name":"Troll Sweat","quantity":127,"liveGold":0.01,"minBuyoutGold":0.01,"medianGold":0.01,"baseline7dGold":0.01,"median30dGold":0.01,"pricingNote":"min buyout"},"1529":{"id":1529,"name":"Jade","quantity":688,"liveGold":0.08,"minBuyoutGold":0.08,"medianGold":0.1,"baseline7dGold":0.13,"median30dGold":0.12,"pricingNote":"min buyout"},"1710":{"id":1710,"name":"Greater Healing Potion","quantity":540,"liveGold":0.02,"minBuyoutGold":0.02,"medianGold":0.03,"baseline7dGold":0.03,"median30dGold":0.03,"pricingNote":"min buyout"},"2447":{"id":2447,"name":"Peacebloom","quantity":16797,"liveGold":0.01,"minBuyoutGold":0.01,"medianGold":0.01,"baseline7dGold":0.01,"median30dGold":0.01,"pricingNote":"min buyout"},"2589":{"id":2589,"name":"Linen Cloth","quantity":26016,"liveGold":0,"minBuyoutGold":0,"medianGold":0,"baseline7dGold":0,"median30dGold":0,"pricingNote":"min buyout"},"2592":{"id":2592,"name":"Wool Cloth","quantity":9502,"liveGold":0.01,"minBuyoutGold":0.01,"medianGold":0.01,"baseline7dGold":0.01,"median30dGold":0.01,"pricingNote":"min buyout"},"2772":{"id":2772,"name":"Iron Ore","quantity":2552,"liveGold":0.04,"minBuyoutGold":0.04,"medianGold":0.04,"baseline7dGold":0.04,"median30dGold":0.04,"pricingNote":"min buyout"},"2775":{"id":2775,"name":"Silver Ore","quantity":1875,"liveGold":0.18,"minBuyoutGold":0.18,"medianGold":0.33,"baseline7dGold":0.1,"median30dGold":0.09,"pricingNote":"min buyout"},"3356":{"id":3356,"name":"Kingsblood","quantity":7505,"liveGold":0.03,"minBuyoutGold":0.03,"medianGold":0.04,"baseline7dGold":0.05,"median30dGold":0.02,"pricingNote":"min buyout"},"3357":{"id":3357,"name":"Liferoot","quantity":2938,"liveGold":0.06,"minBuyoutGold":0.06,"medianGold":0.06,"baseline7dGold":0.04,"median30dGold":0.04,"pricingNote":"min buyout"},"3820":{"id":3820,"name":"Stranglekelp","quantity":3867,"liveGold":0.02,"minBuyoutGold":0.02,"medianGold":0.03,"baseline7dGold":0.02,"median30dGold":0.02,"pricingNote":"min buyout"},"3821":{"id":3821,"name":"Goldthorn","quantity":1282,"liveGold":0.06,"minBuyoutGold":0.06,"medianGold":0.07,"baseline7dGold":0.07,"median30dGold":0.07,"pricingNote":"min buyout"},"4304":{"id":4304,"name":"Thick Leather","quantity":4628,"liveGold":0.05,"minBuyoutGold":0.05,"medianGold":0.05,"baseline7dGold":0.06,"median30dGold":0.07,"pricingNote":"min buyout"},"4306":{"id":4306,"name":"Silk Cloth","quantity":15145,"liveGold":0.02,"minBuyoutGold":0.02,"medianGold":0.02,"baseline7dGold":0.02,"median30dGold":0.02,"pricingNote":"min buyout"},"4338":{"id":4338,"name":"Mageweave Cloth","quantity":7916,"liveGold":0.05,"minBuyoutGold":0.05,"medianGold":0.05,"baseline7dGold":0.06,"median30dGold":0.06,"pricingNote":"min buyout"},"6037":{"id":6037,"name":"Truesilver Bar","quantity":916,"liveGold":0.2,"minBuyoutGold":0.2,"medianGold":0.21,"baseline7dGold":0.26,"median30dGold":0.2,"pricingNote":"min buyout"},"7067":{"id":7067,"name":"Elemental Earth","quantity":1169,"liveGold":0.73,"minBuyoutGold":0.73,"medianGold":0.9,"baseline7dGold":0.73,"median30dGold":0.48,"pricingNote":"min buyout"},"7068":{"id":7068,"name":"Elemental Fire","quantity":1430,"liveGold":0.22,"minBuyoutGold":0.22,"medianGold":0.35,"baseline7dGold":0.39,"median30dGold":0.56,"pricingNote":"min buyout"},"7076":{"id":7076,"name":"Essence of Earth","quantity":186,"liveGold":1.35,"minBuyoutGold":1.35,"medianGold":1.5,"baseline7dGold":1.84,"median30dGold":3.59,"pricingNote":"min buyout"},"7077":{"id":7077,"name":"Heart of Fire","quantity":931,"liveGold":0.75,"minBuyoutGold":0.75,"medianGold":0.83,"baseline7dGold":0.85,"median30dGold":0.93,"pricingNote":"min buyout"},"7078":{"id":7078,"name":"Essence of Fire","quantity":512,"liveGold":0.39,"minBuyoutGold":0.39,"medianGold":0.41,"baseline7dGold":0.5,"median30dGold":0.99,"pricingNote":"min buyout"},"7080":{"id":7080,"name":"Essence of Water","quantity":650,"liveGold":3.89,"minBuyoutGold":3.89,"medianGold":3.99,"baseline7dGold":3.99,"median30dGold":5.12,"pricingNote":"min buyout"},"7912":{"id":7912,"name":"Solid Stone","quantity":3869,"liveGold":0.01,"minBuyoutGold":0.01,"medianGold":0.02,"baseline7dGold":0.02,"median30dGold":0.02,"pricingNote":"min buyout"},"7971":{"id":7971,"name":"Black Pearl","quantity":404,"liveGold":0.11,"minBuyoutGold":0.11,"medianGold":0.12,"baseline7dGold":0.15,"median30dGold":0.14,"pricingNote":"min buyout"},"7972":{"id":7972,"name":"Ichor of Undeath","quantity":1064,"liveGold":0.04,"minBuyoutGold":0.04,"medianGold":0.04,"baseline7dGold":0.04,"median30dGold":0.04,"pricingNote":"min buyout"},"8153":{"id":8153,"name":"Wildvine","quantity":7225,"liveGold":0.01,"minBuyoutGold":0.01,"medianGold":0.01,"baseline7dGold":0.01,"median30dGold":0.01,"pricingNote":"min buyout"},"8154":{"id":8154,"name":"Scorpid Scale","quantity":115,"liveGold":0.31,"minBuyoutGold":0.4,"medianGold":0.75,"baseline7dGold":0.13,"median30dGold":0.15,"pricingNote":"protected blend of min buyout and 7d median"},"8167":{"id":8167,"name":"Turtle Scale","quantity":3210,"liveGold":0.06,"minBuyoutGold":0.06,"medianGold":0.06,"baseline7dGold":0.07,"median30dGold":0.07,"pricingNote":"min buyout"},"8170":{"id":8170,"name":"Rugged Leather","quantity":3641,"liveGold":0.12,"minBuyoutGold":0.12,"medianGold":0.12,"baseline7dGold":0.14,"median30dGold":0.17,"pricingNote":"min buyout"},"8831":{"id":8831,"name":"Purple Lotus","quantity":2228,"liveGold":0.09,"minBuyoutGold":0.09,"medianGold":0.09,"baseline7dGold":0.1,"median30dGold":0.09,"pricingNote":"min buyout"},"8838":{"id":8838,"name":"Sungrass","quantity":5823,"liveGold":0.18,"minBuyoutGold":0.18,"medianGold":0.21,"baseline7dGold":0.25,"median30dGold":0.19,"pricingNote":"min buyout"},"8839":{"id":8839,"name":"Blindweed","quantity":4471,"liveGold":0.48,"minBuyoutGold":0.48,"medianGold":0.5,"baseline7dGold":0.55,"median30dGold":0.25,"pricingNote":"min buyout"},"8845":{"id":8845,"name":"Ghost Mushroom","quantity":460,"liveGold":0.81,"minBuyoutGold":0.81,"medianGold":0.99,"baseline7dGold":0.67,"median30dGold":0.58,"pricingNote":"min buyout"},"8846":{"id":8846,"name":"Gromsblood","quantity":6072,"liveGold":0.61,"minBuyoutGold":0.61,"medianGold":0.7,"baseline7dGold":0.76,"median30dGold":0.43,"pricingNote":"min buyout"},"10620":{"id":10620,"name":"Thorium Ore","quantity":3190,"liveGold":0.2,"minBuyoutGold":0.2,"medianGold":0.2,"baseline7dGold":0.2,"median30dGold":0.19,"pricingNote":"min buyout"},"12363":{"id":12363,"name":"Arcane Crystal","quantity":219,"liveGold":10.81,"minBuyoutGold":10.81,"medianGold":11.49,"baseline7dGold":12,"median30dGold":13.64,"pricingNote":"min buyout"},"12364":{"id":12364,"name":"Huge Emerald","quantity":199,"liveGold":1.12,"minBuyoutGold":1.12,"medianGold":1.17,"baseline7dGold":1.21,"median30dGold":1.16,"pricingNote":"min buyout"},"12365":{"id":12365,"name":"Dense Stone","quantity":6713,"liveGold":0.04,"minBuyoutGold":0.04,"medianGold":0.05,"baseline7dGold":0.06,"median30dGold":0.04,"pricingNote":"min buyout"},"12803":{"id":12803,"name":"Living Essence","quantity":272,"liveGold":5,"minBuyoutGold":5,"medianGold":5.69,"baseline7dGold":5.8,"median30dGold":2,"pricingNote":"min buyout"},"12809":{"id":12809,"name":"Guardian Stone","quantity":143,"liveGold":4.5,"minBuyoutGold":4.5,"medianGold":4.55,"baseline7dGold":6.86,"median30dGold":3.17,"pricingNote":"min buyout"},"12820":{"id":12820,"name":"Winterfall Firewater","quantity":3785,"liveGold":0.8,"minBuyoutGold":0.8,"medianGold":1.3,"baseline7dGold":0.99,"median30dGold":0.6,"pricingNote":"min buyout"},"13463":{"id":13463,"name":"Dreamfoil","quantity":6317,"liveGold":0.75,"minBuyoutGold":0.75,"medianGold":0.76,"baseline7dGold":0.74,"median30dGold":0.38,"pricingNote":"min buyout"},"13464":{"id":13464,"name":"Golden Sansam","quantity":2828,"liveGold":0.2,"minBuyoutGold":0.2,"medianGold":0.22,"baseline7dGold":0.24,"median30dGold":0.16,"pricingNote":"min buyout"},"13467":{"id":13467,"name":"Icecap","quantity":1875,"liveGold":0.14,"minBuyoutGold":0.14,"medianGold":0.16,"baseline7dGold":0.17,"median30dGold":0.16,"pricingNote":"min buyout"},"13468":{"id":13468,"name":"Black Lotus","quantity":413,"liveGold":17.89,"minBuyoutGold":17.89,"medianGold":18.1,"baseline7dGold":15.45,"median30dGold":13.99,"pricingNote":"min buyout"},"13499":{"id":13499,"name":"Recipe: Greater Shadow Protection Potion","quantity":33,"liveGold":6.5,"minBuyoutGold":6.5,"medianGold":6.52,"baseline7dGold":6,"median30dGold":11.3,"pricingNote":"min buyout"},"13926":{"id":13926,"name":"Golden Pearl","quantity":394,"liveGold":1.2,"minBuyoutGold":1.2,"medianGold":1.7,"baseline7dGold":1.43,"median30dGold":1.4,"pricingNote":"min buyout"},"14047":{"id":14047,"name":"Runecloth","quantity":17442,"liveGold":0.05,"minBuyoutGold":0.05,"medianGold":0.05,"baseline7dGold":0.05,"median30dGold":0.05,"pricingNote":"min buyout"},"14256":{"id":14256,"name":"Felcloth","quantity":389,"liveGold":0.69,"minBuyoutGold":0.69,"medianGold":0.75,"baseline7dGold":0.64,"median30dGold":0.67,"pricingNote":"min buyout"},"15408":{"id":15408,"name":"Heavy Scorpid Scale","quantity":1728,"liveGold":0.15,"minBuyoutGold":0.15,"medianGold":0.18,"baseline7dGold":0.17,"median30dGold":0.2,"pricingNote":"min buyout"},"15412":{"id":15412,"name":"Green Dragonscale","quantity":1731,"liveGold":0.05,"minBuyoutGold":0.05,"medianGold":0.05,"baseline7dGold":0.05,"median30dGold":0.05,"pricingNote":"min buyout"},"15414":{"id":15414,"name":"Red Dragonscale","quantity":375,"liveGold":0.17,"minBuyoutGold":0.17,"medianGold":0.17,"baseline7dGold":0.18,"median30dGold":0.21,"pricingNote":"min buyout"},"15415":{"id":15415,"name":"Blue Dragonscale","quantity":416,"liveGold":0.09,"minBuyoutGold":0.09,"medianGold":0.09,"baseline7dGold":0.07,"median30dGold":0.08,"pricingNote":"min buyout"},"16214":{"id":16214,"name":"Formula: Enchant Bracer - Greater Intellect","quantity":13,"liveGold":39,"minBuyoutGold":39,"medianGold":42,"baseline7dGold":45,"median30dGold":43.56,"pricingNote":"min buyout"},"16246":{"id":16246,"name":"Formula: Enchant Bracer - Superior Strength","quantity":6,"liveGold":150,"minBuyoutGold":150,"medianGold":156,"baseline7dGold":125,"median30dGold":100,"pricingNote":"min buyout"},"16252":{"id":16252,"name":"Formula: Enchant Weapon - Crusader","quantity":10,"liveGold":420.97,"minBuyoutGold":420.97,"medianGold":420.97,"baseline7dGold":415,"median30dGold":371,"pricingNote":"min buyout"},"19933":{"id":19933,"name":"Glowing Scorpid Blood","quantity":545,"liveGold":0.12,"minBuyoutGold":0.12,"medianGold":0.14,"baseline7dGold":0.24,"median30dGold":0.18,"pricingNote":"min buyout"},"20520":{"id":20520,"name":"Dark Rune","quantity":588,"liveGold":1.3,"minBuyoutGold":1.3,"medianGold":1.4,"baseline7dGold":1.65,"median30dGold":1.8,"pricingNote":"min buyout"}},"farmYields":{"vilebranch-shadowcaster":{"1520":1.2,"4338":2.2,"8153":0.9,"14047":2.4},"tyrs-hand":{"14047":7},"tainted-scar":{"7078":0.12,"14047":5,"14256":0.35},"mazthoril":{"8170":2.4,"15415":1.2},"darkwhisper":{"12803":0.25,"14047":5,"14256":0.4},"lost-rigger":{"7068":5.4,"7077":1.8,"7078":0.7},"twilight-camps":{"7078":0.1,"14047":3},"ungoro-devilsaurs":{"8170":2,"15408":0.5},"legashi-satyrs":{"7068":0.15,"14047":4,"14256":0.4},"frostsaber-rock":{"8170":3,"14047":3},"plague-lurkers":{"7972":1,"14047":4},"jaedenar":{"14047":3,"14256":0.5,"20520":0.12},"gahrron":{"7972":1.5,"14047":5},"owl-wing":{"8170":1,"14047":3},"dust-stormers":{"7067":2,"7076":0.5},"zul-mashar":{"7078":0.1,"14047":4},"felguard-sentries":{"7078":0.25,"14047":4},"felguard-sentinels":{"7078":0.25,"14047":4},"jadefire-run":{"12803":0.2,"14047":3,"14256":0.4},"corins-crossing":{"7972":1.2,"14047":6},"firetail-scorpids":{"8170":2,"15408":2.5,"19933":0.8},"surf-glider-turtles":{"7971":0.08,"8167":2.5,"8170":2,"13926":0.01},"ungoro-fire-plume":{"7068":3.6,"7077":1.2,"7078":0.25},"silithus-stonelash-scorpids":{"8170":2,"15408":3,"19933":0.7},"silithus-desert-rumblers":{"7067":3,"7076":0.4,"7912":8},"winterspring-winterfall-furbolgs":{"12820":1.5,"14047":4},"fungal-vale":{"14047":5},"scarlet-spellbinder":{"14047":4},"deadwind-warlock":{"14047":3},"blasted-lands-beasts":{"7068":0.5,"8170":3,"15408":0.5},"felwood-warpwood-cave":{"7068":0.1,"12803":7,"14047":2},"felwood-toxic-horrors":{"7080":0.18,"14047":2},"felwood-entropic-beasts":{"7068":5.4,"7077":1.8,"7078":0.6},"noxious-glade":{"14047":5}},"rawGold":{"vilebranch-shadowcaster":4,"tyrs-hand":22,"tainted-scar":16,"mazthoril":22,"darkwhisper":14,"lost-rigger":8,"twilight-camps":13,"ungoro-devilsaurs":12,"legashi-satyrs":13,"frostsaber-rock":14,"plague-lurkers":12,"jaedenar":11,"gahrron":13,"owl-wing":10,"dust-stormers":12,"zul-mashar":14,"felguard-sentries":16,"felguard-sentinels":16,"jadefire-run":11,"corins-crossing":16,"firetail-scorpids":15,"surf-glider-turtles":12,"ungoro-fire-plume":14,"silithus-stonelash-scorpids":15,"silithus-desert-rumblers":15,"winterspring-winterfall-furbolgs":12,"fungal-vale":12,"scarlet-spellbinder":4,"deadwind-warlock":8,"blasted-lands-beasts":30,"felwood-warpwood-cave":24,"felwood-toxic-horrors":20,"felwood-entropic-beasts":8,"noxious-glade":13}};
-    let priceData=embeddedPrices;
-    const farmYields=embeddedPrices.farmYields||{};
-    // For local file:// access use embedded prices. Hosted GitHub Pages refreshes from prices.json.
-    if(location.protocol!=='file:') fetch('./prices.json').then(r=>r.ok?r.json():null).then(p=>{if(p?.items){priceData=p;renderTable();document.getElementById('ahStatus').textContent='EU Normal · Alliance AH · '+new Date(p.capturedAt).toLocaleString()+' UTC';}}).catch(()=>{});
-    const round2=n=>Math.round(n*100)/100;
-    function calcFarm(f){let gross=Number((priceData.rawGold||{})[f.id]??f.steadyGold??0), base=Number((priceData.rawGold||{})[f.id]??f.steadyGold??0), lines=[];
-      for(const [id,qty] of Object.entries(farmYields[f.id]||{})){const it=priceData.items[id];if(!it)continue;const q=Number(qty), live=Number(it.liveGold||0), b=Number(it.baseline7dGold||0);gross+=q*live*.95;base+=q*b*.95;lines.push({id,qty:q,item:it,liveNet:q*live*.95,baseNet:q*b*.95});}
-      if(f.formulaDropRate&&f.killsPerHour&&f.formulaItemId){const it=priceData.items[f.formulaItemId];if(it){const q=f.killsPerHour*f.formulaDropRate;gross+=q*it.liveGold*.95;base+=q*it.baseline7dGold*.95;lines.push({id:f.formulaItemId,qty:q,item:it,liveNet:q*it.liveGold*.95,baseNet:q*it.baseline7dGold*.95,jackpot:true});}}
-      const pct=base?((gross-base)/base)*100:0;return {gross:round2(gross),base:round2(base),pct,lines,raw:base?Number((priceData.rawGold||{})[f.id]??f.steadyGold??0):0};}
-    function surgeInfo(c){if(c.pct>=20)return ['🔥 HOT','surge-hot'];if(c.pct>=10)return ['📈 UP','surge-up'];if(c.pct<=-15)return ['📉 COLD','surge-cold'];return ['—','surge-flat'];}
-    function openPriceBreakdown(id){const f=farms.find(x=>x.id===id);if(!f)return;const c=calcFarm(f);document.getElementById('priceModalTitle').textContent=f.spot+' · Live G/hr breakdown';let rows=`<tr><td>Raw coin & vendor floor</td><td>—</td><td>${c.raw.toFixed(2)}g</td><td>${c.raw.toFixed(2)}g</td><td>0% cut</td></tr>`;
-      for(const l of c.lines){rows+=`<tr><td>${l.item.name}${l.jackpot?' · jackpot EV':''}</td><td>${l.qty.toFixed(3)}</td><td>${Number(l.item.liveGold).toFixed(2)}g</td><td>${Number(l.item.baseline7dGold).toFixed(2)}g</td><td>${l.liveNet.toFixed(2)}g / ${l.baseNet.toFixed(2)}g</td></tr>`;}
-      document.getElementById('priceModalBody').innerHTML=`<p>Net AH values include 5% auction cut. Comparison uses 7-day median item prices and the same hourly yields.</p><table><thead><tr><th>Source/item</th><th>Qty/hr</th><th>Live unit</th><th>7d unit</th><th>Net live / 7d G/hr</th></tr></thead><tbody>${rows}</tbody></table><p style="margin-top:.8rem"><b>Live expected:</b> ${c.gross}g/hr · <b>7-day baseline:</b> ${c.base}g/hr · <b>Δ:</b> ${c.pct.toFixed(1)}%</p>`;
-      document.getElementById('priceModal').classList.remove('hidden');}
-    function closePriceModal(){document.getElementById('priceModal').classList.add('hidden');}
-
     let currentType = "All";
-    let filters = { lowContest: false, skinning: false, favs: false, worth:false };
+    let filters = { lowContest: false, skinning: false, favs: false };
     let sortKey = "rating";
     let sortDir = -1; // -1 desc, 1 asc
     let favIds = JSON.parse(localStorage.getItem("wowForeverFavs") || "[]");
@@ -1217,16 +1276,34 @@
       renderTable();
     }
 
+    function resetFilters() {
+      currentType = "All";
+      filters = { lowContest: false, skinning: false, favs: false };
+      document.getElementById("searchInput").value = "";
+      document.querySelectorAll('[data-type]').forEach(button =>
+        button.classList.toggle("active", button.dataset.type === "All")
+      );
+      ["btnLowContest", "btnSkinning", "btnFavs"].forEach(id =>
+        document.getElementById(id).classList.remove("active")
+      );
+      renderTable();
+    }
+
     function sortBy(key) {
       if (sortKey === key) sortDir *= -1;
       else {
         sortKey = key;
-        sortDir = (key === "rating" || key === "steadyGold" || key === "fav" || key === "surge") ? -1 : 1;
+        sortDir = (key === "rating" || key === "steadyGold" || key === "fav") ? -1 : 1;
       }
       document.querySelectorAll(".sort-ind").forEach(el => el.textContent = "");
       const ind = document.getElementById(`sort-${key}`);
       if (ind) ind.textContent = sortDir === -1 ? "▼" : "▲";
       renderTable();
+    }
+
+    function getTotalExpectedGold(farm) {
+      const jackpotEV = farm.killsPerHour ? farm.killsPerHour * farm.formulaDropRate * farm.formulaValue : 0;
+      return farm.steadyGold + jackpotEV;
     }
 
     // Quick-read solo estimate across every open-world farm type.
@@ -1259,7 +1336,6 @@
         if (filters.lowContest && f.contestScore > 1.5) return false;
         if (filters.skinning && !f.skinning) return false;
         if (filters.favs && !favIds.includes(f.id)) return false;
-        if (filters.worth && calcFarm(f).pct <= 0) return false;
         if (q) {
           const hay = `${f.zone} ${f.spot} ${f.mobs} ${f.loot} ${f.mageNote}`.toLowerCase();
           if (!hay.includes(q)) return false;
@@ -1269,8 +1345,9 @@
 
       list.sort((a, b) => {
         let va, vb;
-        if (sortKey === "surge") { va=calcFarm(a).pct; vb=calcFarm(b).pct;
-        } else if (sortKey === "steadyGold") { va=calcFarm(a).gross; vb=calcFarm(b).gross;
+        if (sortKey === "steadyGold") {
+          va = getTotalExpectedGold(a);
+          vb = getTotalExpectedGold(b);
         } else if (sortKey === "fav") {
           va = favIds.includes(a.id) ? 1 : 0;
           vb = favIds.includes(b.id) ? 1 : 0;
@@ -1282,7 +1359,12 @@
         return (va - vb) * sortDir;
       });
 
+      document.getElementById("farmCount").textContent = `Showing ${list.length} / ${farms.length} farms`;
       const tbody = document.getElementById("farmBody");
+      if (list.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="12" class="empty-state">No farms match your current filters.</td></tr>';
+        return;
+      }
       tbody.innerHTML = list.map(f => {
         const isFav = favIds.includes(f.id);
         const idx = farms.indexOf(f);
@@ -1291,10 +1373,9 @@
         const difficulty = getSoloDifficulty(f);
         const jackpotEV = f.killsPerHour ? f.killsPerHour * f.formulaDropRate * f.formulaValue : 0;
         const totalExpectedGold = f.steadyGold + jackpotEV;
-        const liveCalc=calcFarm(f); const [surgeLabel,surgeClass]=surgeInfo(liveCalc);
 
         return `
-          <tr class="${surgeClass}">
+          <tr>
             <td><button class="fav-btn ${isFav ? 'active' : ''}" onclick="toggleFav('${f.id}')" title="Pin to Favorites">★</button></td>
             <td>
               <div class="rating-wrap">
@@ -1314,14 +1395,13 @@
               <div style="white-space:nowrap;">${f.levelMin === f.levelMax ? f.levelMin : `${f.levelMin}–${f.levelMax}`}</div>
               ${difficulty ? `<span class="solo-difficulty ${difficulty.className}" title="${difficulty.reason}" aria-label="${f.type} solo difficulty: ${difficulty.label}. ${difficulty.reason}">${difficulty.label}</span>` : ""}
             </td>
-            <td><div class="loot-list">${f.loot}</div></td>
+            <td><div class="loot-list">${f.loot}</div>${((f.priceItemIds||[]).length||f.showPriceBreakdown) ? `<button class="loot-price-btn" onclick="openPriceBreakdown('${f.id}')" aria-label="See current item prices for ${f.spot}">◈ Item price breakdown <span>${f.priceItemIds.length}</span></button>` : ""}</td>
             <td>
               <div class="gold-split">
-                <div class="gold-steady gold-click" onclick="openPriceBreakdown('${f.id}')" title="Click for live AH calculation">${liveCalc.gross.toFixed(1)}g/hr</div>
-                <div class="gold-jackpot">7d baseline ${liveCalc.base.toFixed(1)}g/hr · click for breakdown</div>
+                <div class="gold-steady">${f.killsPerHour ? `~${f.steadyGold}g/hr steady + ${jackpotEV.toFixed(1)}g/hr formula EV` : `~${f.steadyGold}g/hr steady`}</div>
+                <div class="gold-jackpot">${f.killsPerHour ? `Total expected: ~${totalExpectedGold.toFixed(1)}g/hr` : `Jackpot: ${f.jackpot}`}</div>
               </div>
             </td>
-            <td><span class="surge-pill ${surgeClass}" title="${liveCalc.pct.toFixed(1)}% vs 7-day baseline">${surgeLabel}${surgeLabel!=="—"?` ${liveCalc.pct>0?"+":""}${liveCalc.pct.toFixed(0)}%`:``}</span></td>
             <td>
               <div>${f.spawns}</div>
               <div class="mage-note"><strong>❄️</strong> ${f.mageNote}</div>
@@ -1367,6 +1447,8 @@
       document.getElementById("mapModal").classList.add("hidden");
     }
 
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeMap(); });
+
     function copyWay() {
       const text = document.getElementById("wayText").textContent;
       navigator.clipboard.writeText(text).then(() => {
@@ -1377,16 +1459,16 @@
 
 
     const instancedFarms = [
-      { name:"Shaper's Terrace", zone:"Un'Goro Crater", icon:"🦖", target:"Raptors & Trash", level:"Lvl 58–60", gold:"100g–200g/hr", goldNote:"Skinning can drive the upper end", loot:"🧵 Rugged Leather · 💎 Guardian Stones (~7g ea) · 💰 Vendor trash · 🟣 BoEs", difficulty:"Moderate–High", diffClass:"diff-mod", rating:8.8, caution:"Crystal-ledge pathing; avoid frost-immune water elementals and ranged casters.", guides:[{creator:"Trold manden", title:"118 Mobs 0 Ethics – Shaper's Terrace", views:"34K views"}] },
-      { name:"Krol'dok Stronghold", zone:"Feralas", icon:"👹", target:"Ogre Mega-Pull · 50–90+ mobs", level:"Lvl 40–42", gold:"50g–100g/hr", goldNote:"~80g+ average · 8g+ raw gold per pull", loot:"💰 Raw gold · 🧶 Mageweave / Silk · 🟢 Greens & BoEs", difficulty:"Moderate", diffClass:"diff-mod", rating:8.6, caution:"Kill root patrols first, then use ledge juggling to control the pull.", guides:[{creator:"mflipx", title:"Krol'dok 88+ Mob Mage Gold Farm Guide 80+ GPH - Easiest Method (With Audio)", views:"31K views"}] },
-      { name:"Sunken Temple", zone:"Swamp of Sorrows", icon:"🐉", target:"Dragonkin Pack", level:"Lvl 52+", gold:"40g–80g/hr", goldNote:"70g–80g+ with Skinning", loot:"🧵 Thick / Rugged Leather · 🐲 Scales · 🪙 Raw silver · 🟣 BoEs", difficulty:"Moderate", diffClass:"diff-mod", rating:8.2, caution:"Activate Shade of Eranikus; pull dragons to the ledge. Skinning boosts the return.", guides:[{creator:"flowgon", title:"Mage Solo Sunken Temple | No Enchant | WoW Forever", views:"12K views"}] },
-      { name:"Maraudon", zone:"Desolace", icon:"💠", target:"Scepter route · Goblin → Landslide → Princess → Rotgrip", level:"Scepter route", gold:"Consistent raw gold / vendor loot", goldNote:"Five-run hourly lockout · no professions needed", loot:"🔵 Boss drops and vendor loot · 🪙 raw gold", difficulty:"Moderate", diffClass:"diff-mod", rating:8.0, caution:"Scepter of Celebras enables the route; run Goblin → Landslide → Princess → Rotgrip. No professions are needed.", guides:[{creator:"Arlaeus", title:"WoW Classic - How to Solo Princess in Mara with any Talent Build as a Mage!!", views:"258K views"},{creator:"mflipx", title:"Maraudon Mage Gold Farm Sub 12 Min Wow Forever 50gph", views:"10K views"}] },
-      { name:"Zul'Farrak Bosses", zone:"Tanaris", icon:"🏺", target:"Antu'sul · Witch Doctor Zum'rah · Gahz'rilla", level:"Mid-tier solo", gold:"Variable · boss / vendor loot", goldNote:"5 runs in ~30–40 min", loot:"Boss loot · Enchanting materials", difficulty:"Moderate", diffClass:"diff-mod", rating:7.8, caution:"Skip the nerfed graveyard / pyramid route; this is a mid-tier solo and Enchanting farm.", guides:[{creator:"Itsfred_ttv", title:"Make 60-80+ Gold/Hr Paladin Farm in WoW Forever", url:"https://www.youtube.com/watch?v=dc-8rzxN5eQ"}] },
-      { name:"Alcaz Island Dungeon", zone:"Dustwallow Marsh", icon:"🏝️", target:"Dungeon mobs · BoE drops", level:"Strong gear / self-sustain", gold:"~50g/hr baseline", goldNote:"Can spike to 100g+/hr on lucky high-level BoEs", loot:"Vendor loot · high-level BoE drops", difficulty:"Hard", diffClass:"diff-hard", rating:7.5, caution:"Requires strong gear and self-sustain; upper-end returns depend on lucky high-level BoE drops.", guides:[{creator:"rowdog", title:"Alcaz Prison Solo Prot Paladin", url:"https://www.youtube.com/watch?v=piLoJnPfwb4"}] },
-      { name:"The Stockade", zone:"Stormwind", icon:"🧺", target:"Humanoids · No Boosting", level:"Lvl 22–26", gold:"15g–30g/hr", goldNote:"Compact city-side reset loop", loot:"🧶 Wool / Silk / Linen · 🪙 Grays · 🟢 Low-level BoEs (Feet of the Lynx)", difficulty:"Very Easy", diffClass:"diff-easy", rating:8.5, caution:"Practically zero travel to vendor or mailbox; a convenient low-level cloth route.", guides:[{creator:"Arlaeus", title:"WoW Classic - 25+ Mage STOCKADES Solo Farm!? Powerleveling / Gold Farming", views:"68K views"}] },
-      { name:"Hyjal Summit", zone:"Mount Hyjal", icon:"🔥", target:"Raid trash solo · Lvl 60+ elites", level:"Raid-level gear", gold:"High / variable GPH", goldNote:"BoE jackpots; not a steady-gold benchmark", loot:"🟣 BoE epics · ⚗ Raid materials · 💰 Raw gold", difficulty:"Very High", diffClass:"diff-hard", rating:6.8, caution:"Requires raid-level gear and consumables. This route surfaced after the Dec 9 raid launch; expect high risk and variable results.", guides:[{creator:"Mushy", title:"Hyjal Summit SOLO gold trash farm | WoW Forever", views:"10K views"}] },
-      { name:"Dire Maul East (Lashers)", zone:"Feralas", icon:"🌿", target:"Whip Lashers & Dusty Tomes", level:"Lvl 54+", gold:"50g–100g+/hr", goldNote:"5-run/hr cap · Class books & herbs drive upper end", loot:"Class books: Nostro's (~290g), Harnessing Shadows (~75g), Emerald Dream (~60g), Holy Bologna (~53g), Codex of Defense (~50g), Frost Shock (~10g), Greatest Race (~8g), Garona (~6g), The Light (~4g), Cookbook (~2g) · Herbs & Vendor trash · Lvl 50–55 BoEs", difficulty:"Moderate", diffClass:"diff-mod", rating:8.1, caution:"Five-run-per-hour cap; class-book drops and herbs drive the upper-end returns.", guides:[{creator:"Tedj", title:"IMPROVED Lasher Farm 100 gold in 25 min - DM East - Classic WoW", views:"97K views"},{creator:"SamuelssonYT", title:"Mage Gold Guide Solo DM East Lashers + Satyrs", views:"50K views"}] },
-      { name:"Dire Maul North (Hyenas)", zone:"Feralas", icon:"🐺", target:"Hyena Packs & Patrols", level:"Lvl 54+", gold:"35g–50g/hr", goldNote:"Skinning 285+ · 5-run/hr cap", loot:"Rugged & Thick Leather · Raw Silver · Greens & BoEs", difficulty:"Moderate", diffClass:"diff-mod", rating:7.9, caution:"Skinning 285+ recommended; five-run-per-hour instance cap applies.", guides:[{creator:"WoW Forever", title:"50 Gold an Hour SOLO: Mage Hyena Farm in Dire Maul | WoW Forever Solo Dungeon Routes PART 5", views:"Dec 2026"},{creator:"andreastoresater4188", title:"Dire Maul North Easy Hyenas and First Boss Solo Mage Gold Farm", views:"7.5K views"}] }
+      { name:"Shaper's Terrace", priceItemIds:[8170, 12809], zone:"Un'Goro Crater", icon:"🦖", target:"Raptors & Trash", level:"Lvl 58–60", gold:"100g–200g/hr", goldNote:"Skinning can drive the upper end", loot:"🧵 Rugged Leather · 💎 Guardian Stones (~7g ea) · 💰 Vendor trash · 🟣 BoEs", difficulty:"Moderate–High", diffClass:"diff-mod", rating:8.8, caution:"Crystal-ledge pathing; avoid frost-immune water elementals and ranged casters.", guides:[{creator:"Trold manden", title:"118 Mobs 0 Ethics – Shaper's Terrace", views:"34K views"}] },
+      { name:"Krol'dok Stronghold", priceItemIds:[4338, 4306], zone:"Feralas", icon:"👹", target:"Ogre Mega-Pull · 50–90+ mobs", level:"Lvl 40–42", gold:"50g–100g/hr", goldNote:"~80g+ average · 8g+ raw gold per pull", loot:"💰 Raw gold · 🧶 Mageweave / Silk · 🟢 Greens & BoEs", difficulty:"Moderate", diffClass:"diff-mod", rating:8.6, caution:"Kill root patrols first, then use ledge juggling to control the pull.", guides:[{creator:"mflipx", title:"Krol'dok 88+ Mob Mage Gold Farm Guide 80+ GPH - Easiest Method (With Audio)", views:"31K views"}] },
+      { name:"Sunken Temple", priceItemIds:[4304, 8170], zone:"Swamp of Sorrows", icon:"🐉", target:"Dragonkin Pack", level:"Lvl 52+", gold:"40g–80g/hr", goldNote:"70g–80g+ with Skinning", loot:"🧵 Thick / Rugged Leather · 🐲 Scales · 🪙 Raw silver · 🟣 BoEs", difficulty:"Moderate", diffClass:"diff-mod", rating:8.2, caution:"Activate Shade of Eranikus; pull dragons to the ledge. Skinning boosts the return.", guides:[{creator:"flowgon", title:"Mage Solo Sunken Temple | No Enchant | WoW Forever", views:"12K views"}] },
+      { name:"Maraudon", priceItemIds:[], zone:"Desolace", icon:"💠", target:"Scepter route · Goblin → Landslide → Princess → Rotgrip", level:"Scepter route", gold:"Consistent raw gold / vendor loot", goldNote:"Five-run hourly lockout · no professions needed", loot:"🔵 Boss drops and vendor loot · 🪙 raw gold", difficulty:"Moderate", diffClass:"diff-mod", rating:8.0, caution:"Scepter of Celebras enables the route; run Goblin → Landslide → Princess → Rotgrip. No professions are needed.", guides:[{creator:"Arlaeus", title:"WoW Classic - How to Solo Princess in Mara with any Talent Build as a Mage!!", views:"258K views"},{creator:"mflipx", title:"Maraudon Mage Gold Farm Sub 12 Min Wow Forever 50gph", views:"10K views"}] },
+      { name:"Zul'Farrak Bosses", priceItemIds:[], zone:"Tanaris", icon:"🏺", target:"Antu'sul · Witch Doctor Zum'rah · Gahz'rilla", level:"Mid-tier solo", gold:"Variable · boss / vendor loot", goldNote:"5 runs in ~30–40 min", loot:"Boss loot · Enchanting materials", difficulty:"Moderate", diffClass:"diff-mod", rating:7.8, caution:"Skip the nerfed graveyard / pyramid route; this is a mid-tier solo and Enchanting farm.", guides:[{creator:"Itsfred_ttv", title:"Make 60-80+ Gold/Hr Paladin Farm in WoW Forever", url:"https://www.youtube.com/watch?v=dc-8rzxN5eQ"}] },
+      { name:"Alcaz Island Dungeon", priceItemIds:[], zone:"Dustwallow Marsh", icon:"🏝️", target:"Dungeon mobs · BoE drops", level:"Strong gear / self-sustain", gold:"~50g/hr baseline", goldNote:"Can spike to 100g+/hr on lucky high-level BoEs", loot:"Vendor loot · high-level BoE drops", difficulty:"Hard", diffClass:"diff-hard", rating:7.5, caution:"Requires strong gear and self-sustain; upper-end returns depend on lucky high-level BoE drops.", guides:[{creator:"rowdog", title:"Alcaz Prison Solo Prot Paladin", url:"https://www.youtube.com/watch?v=piLoJnPfwb4"}] },
+      { name:"The Stockade", priceItemIds:[2592, 4306, 2589], zone:"Stormwind", icon:"🧺", target:"Humanoids · No Boosting", level:"Lvl 22–26", gold:"15g–30g/hr", goldNote:"Compact city-side reset loop", loot:"🧶 Wool / Silk / Linen · 🪙 Grays · 🟢 Low-level BoEs (Feet of the Lynx)", difficulty:"Very Easy", diffClass:"diff-easy", rating:8.5, caution:"Practically zero travel to vendor or mailbox; a convenient low-level cloth route.", guides:[{creator:"Arlaeus", title:"WoW Classic - 25+ Mage STOCKADES Solo Farm!? Powerleveling / Gold Farming", views:"68K views"}] },
+      { name:"Hyjal Summit", priceItemIds:[], zone:"Mount Hyjal", icon:"🔥", target:"Raid trash solo · Lvl 60+ elites", level:"Raid-level gear", gold:"High / variable GPH", goldNote:"BoE jackpots; not a steady-gold benchmark", loot:"🟣 BoE epics · ⚗ Raid materials · 💰 Raw gold", difficulty:"Very High", diffClass:"diff-hard", rating:6.8, caution:"Requires raid-level gear and consumables. This route surfaced after the Dec 9 raid launch; expect high risk and variable results.", guides:[{creator:"Mushy", title:"Hyjal Summit SOLO gold trash farm | WoW Forever", views:"10K views"}] },
+      { name:"Dire Maul East (Lashers)", priceItemIds:[], zone:"Feralas", icon:"🌿", target:"Whip Lashers & Dusty Tomes", level:"Lvl 54+", gold:"50g–100g+/hr", goldNote:"5-run/hr cap · Class books & herbs drive upper end", loot:"Class books: Nostro's (~290g), Harnessing Shadows (~75g), Emerald Dream (~60g), Holy Bologna (~53g), Codex of Defense (~50g), Frost Shock (~10g), Greatest Race (~8g), Garona (~6g), The Light (~4g), Cookbook (~2g) · Herbs & Vendor trash · Lvl 50–55 BoEs", difficulty:"Moderate", diffClass:"diff-mod", rating:8.1, caution:"Five-run-per-hour cap; class-book drops and herbs drive the upper-end returns.", guides:[{creator:"Tedj", title:"IMPROVED Lasher Farm 100 gold in 25 min - DM East - Classic WoW", views:"97K views"},{creator:"SamuelssonYT", title:"Mage Gold Guide Solo DM East Lashers + Satyrs", views:"50K views"}] },
+      { name:"Dire Maul North (Hyenas)", priceItemIds:[8170, 4304], zone:"Feralas", icon:"🐺", target:"Hyena Packs & Patrols", level:"Lvl 54+", gold:"35g–50g/hr", goldNote:"Skinning 285+ · 5-run/hr cap", loot:"Rugged & Thick Leather · Raw Silver · Greens & BoEs", difficulty:"Moderate", diffClass:"diff-mod", rating:7.9, caution:"Skinning 285+ recommended; five-run-per-hour instance cap applies.", guides:[{creator:"WoW Forever", title:"50 Gold an Hour SOLO: Mage Hyena Farm in Dire Maul | WoW Forever Solo Dungeon Routes PART 5", views:"Dec 2026"},{creator:"andreastoresater4188", title:"Dire Maul North Easy Hyenas and First Boss Solo Mage Gold Farm", views:"7.5K views"}] }
     ];
 
     function showFarmMode(mode) {
@@ -1405,7 +1487,7 @@
           <div class="card-tags"><span class="card-tag level">${f.level}</span><span class="card-tag">${f.target}</span><span class="card-tag ${f.diffClass}">${f.difficulty}</span></div>
           <div class="instance-gold"><strong>${f.gold}</strong><span>${f.goldNote}</span></div>
           <div class="instance-rating"><span class="rating-num">${f.rating.toFixed(1)}</span><div class="bar-bg" aria-label="Farm rating ${f.rating} out of 10"><div class="bar-fill" style="width:${f.rating * 10}%;background:${f.rating >= 8.5 ? '#4caf50' : f.rating >= 7.8 ? '#56ccf2' : '#e6a23c'}"></div></div><span class="rating-caption">/10 route rating</span></div>
-          <div class="card-detail card-loot"><span class="detail-label">Loot:</span> ${f.loot}</div>
+          <div class="card-detail card-loot"><span class="detail-label">Loot:</span> ${f.loot}${(f.priceItemIds||[]).length ? `<button class="loot-price-btn" onclick="openInstancePriceBreakdown('${f.name}')">◈ Item price breakdown <span>${f.priceItemIds.length}</span></button>` : ""}</div>
           <div class="card-detail card-caution"><strong>Route note:</strong> ${f.caution}</div>
           <div class="card-guides"><span class="card-guides-label">Video guides</span>${f.guides.map(g => { const query = encodeURIComponent(`${g.creator} ${g.title}`); const href = g.url || `https://www.youtube.com/results?search_query=${query}`; return `<a class="card-guide-link" href="${href}" target="_blank" rel="noopener noreferrer">${g.creator} — “${g.title}” ${g.views ? `<span class="card-guide-views">(${g.views})</span>` : ""}</a>`; }).join("")}</div>
         </article>`).join("");
@@ -1414,9 +1496,8 @@
     renderInstancedFarms();
     renderTable();
   </script>
+
+
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8607d2a720d14b038279025b2b5a82e5","spa":2}' crossorigin="anonymous"></script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8607d2a720d14b038279025b2b5a82e5","spa":2}' crossorigin="anonymous"></script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8607d2a720d14b038279025b2b5a82e5","spa":2}' crossorigin="anonymous"></script>
-<footer class="price-footer">Prices for EU Normal Alliance · <a href="https://wow.gg" target="_blank" rel="noopener">wow.gg</a> live AH snapshot · rare-item fallback/reference <a href="https://ahprice.com" target="_blank" rel="noopener">ahprice.com</a>. Modeled farm yields are estimates; AH values change with scans. Formula EV uses listed drop rates only where source farm defines them.</footer>
 </body>
 </html>

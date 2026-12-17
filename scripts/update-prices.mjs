@@ -1,20 +1,25 @@
 #!/usr/bin/env node
 // Refreshes prices.json from WoW Forever EU Normal Alliance market API.
 // Inputs are validated by exact names against the API's official item index.
-import { writeFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
 const BASE='https://b-public-api-prod-production.up.railway.app/api/public/v1/forever/ah/';
 const marketId='forever.normal.alliance.eu';
-const config={"items":{"14047":"Runecloth","4338":"Mageweave Cloth","8153":"Wildvine","1520":"Troll Sweat","7068":"Elemental Fire","7077":"Heart of Fire","7078":"Essence of Fire","12803":"Living Essence","7080":"Essence of Water","7067":"Elemental Earth","7912":"Solid Stone","15408":"Heavy Scorpid Scale","8170":"Rugged Leather","4304":"Thick Leather","8167":"Turtle Scale","13926":"Golden Pearl","7971":"Black Pearl","12820":"Winterfall Firewater","14256":"Felcloth","15415":"Blue Dragonscale","19933":"Glowing Scorpid Blood","7076":"Essence of Earth","16214":"Formula: Enchant Bracer - Greater Intellect","16252":"Formula: Enchant Weapon - Crusader","16246":"Formula: Enchant Bracer - Superior Strength","13499":"Recipe: Greater Shadow Protection Potion","2775":"Silver Ore","2447":"Peacebloom","3356":"Kingsblood","8839":"Blindweed","13463":"Dreamfoil","8846":"Gromsblood","8838":"Sungrass","3357":"Liferoot","3820":"Stranglekelp","3821":"Goldthorn","8845":"Ghost Mushroom","8831":"Purple Lotus","10620":"Thorium Ore","2772":"Iron Ore","4306":"Silk Cloth","2592":"Wool Cloth","2589":"Linen Cloth","1710":"Greater Healing Potion","8154":"Scorpid Scale","15412":"Green Dragonscale","15414":"Red Dragonscale","12364":"Huge Emerald","7972":"Ichor of Undeath","20520":"Dark Rune","12809":"Guardian Stone","1529":"Jade","6037":"Truesilver Bar","12365":"Dense Stone","12363":"Arcane Crystal","13464":"Golden Sansam","13467":"Icecap","13468":"Black Lotus"},"yields":{"vilebranch-shadowcaster":{"14047":2.4,"4338":2.2,"8153":0.9,"1520":1.2},"tyrs-hand":{"14047":7},"tainted-scar":{"14047":5,"14256":0.35,"7078":0.12},"mazthoril":{"15415":1.2,"8170":2.4},"darkwhisper":{"14047":5,"14256":0.4,"12803":0.25},"lost-rigger":{"7068":5.4,"7077":1.8,"7078":0.7},"twilight-camps":{"14047":3,"7078":0.1},"ungoro-devilsaurs":{"8170":2,"15408":0.5},"legashi-satyrs":{"14047":4,"14256":0.4,"7068":0.15},"frostsaber-rock":{"8170":3,"14047":3},"plague-lurkers":{"14047":4,"7972":1},"jaedenar":{"14047":3,"14256":0.5,"20520":0.12},"gahrron":{"14047":5,"7972":1.5},"owl-wing":{"14047":3,"8170":1},"dust-stormers":{"7067":2,"7076":0.5},"zul-mashar":{"14047":4,"7078":0.1},"felguard-sentries":{"14047":4,"7078":0.25},"felguard-sentinels":{"14047":4,"7078":0.25},"jadefire-run":{"14047":3,"14256":0.4,"12803":0.2},"corins-crossing":{"14047":6,"7972":1.2},"firetail-scorpids":{"15408":2.5,"8170":2,"19933":0.8},"surf-glider-turtles":{"8167":2.5,"8170":2,"7971":0.08,"13926":0.01},"ungoro-fire-plume":{"7068":3.6,"7077":1.2,"7078":0.25},"silithus-stonelash-scorpids":{"15408":3,"8170":2,"19933":0.7},"silithus-desert-rumblers":{"7067":3,"7912":8,"7076":0.4},"winterspring-winterfall-furbolgs":{"12820":1.5,"14047":4},"fungal-vale":{"14047":5},"scarlet-spellbinder":{"14047":4},"deadwind-warlock":{"14047":3},"blasted-lands-beasts":{"8170":3,"7068":0.5,"15408":0.5},"felwood-warpwood-cave":{"12803":7,"14047":2,"7068":0.1},"felwood-toxic-horrors":{"7080":0.18,"14047":2},"felwood-entropic-beasts":{"7068":5.4,"7077":1.8,"7078":0.6},"noxious-glade":{"14047":5}},"rawGold":{"vilebranch-shadowcaster":4,"tyrs-hand":22,"tainted-scar":16,"mazthoril":22,"darkwhisper":14,"lost-rigger":8,"twilight-camps":13,"ungoro-devilsaurs":12,"legashi-satyrs":13,"frostsaber-rock":14,"plague-lurkers":12,"jaedenar":11,"gahrron":13,"owl-wing":10,"dust-stormers":12,"zul-mashar":14,"felguard-sentries":16,"felguard-sentinels":16,"jadefire-run":11,"corins-crossing":16,"firetail-scorpids":15,"surf-glider-turtles":12,"ungoro-fire-plume":14,"silithus-stonelash-scorpids":15,"silithus-desert-rumblers":15,"winterspring-winterfall-furbolgs":12,"fungal-vale":12,"scarlet-spellbinder":4,"deadwind-warlock":8,"blasted-lands-beasts":30,"felwood-warpwood-cave":24,"felwood-toxic-horrors":20,"felwood-entropic-beasts":8,"noxious-glade":13},"rareItemIds":[16214,16252,16246,13499]};
+const config={"items":{"871":"Flurry Axe","1520":"Troll Sweat","2589":"Linen Cloth","2592":"Wool Cloth","4304":"Thick Leather","4306":"Silk Cloth","4338":"Mageweave Cloth","7067":"Elemental Earth","7068":"Elemental Fire","7069":"Elemental Air","7076":"Essence of Earth","7077":"Heart of Fire","7078":"Essence of Fire","7080":"Essence of Water","7081":"Breath of Wind","7912":"Solid Stone","7971":"Black Pearl","7973":"Big-mouth Clam","8150":"Deeprock Salt","8153":"Wildvine","8167":"Turtle Scale","8170":"Rugged Leather","12717":"Plans: Lionheart Helm","12803":"Living Essence","12804":"Powerful Mojo","12809":"Guardian Stone","12820":"Winterfall Firewater","13444":"Major Mana Potion","13499":"Recipe: Greater Shadow Protection Potion","13926":"Golden Pearl","14047":"Runecloth","14227":"Ironweb Spider Silk","14256":"Felcloth","14551":"Edgemaster's Handguards","14554":"Cloudkeeper Legplates","14555":"Alcor's Sunrazor","14557":"The Lion Horn of Stormwind","15408":"Heavy Scorpid Scale","15415":"Blue Dragonscale","15417":"Devilsaur Leather","16214":"Formula: Enchant Bracer - Greater Intellect","16246":"Formula: Enchant Bracer - Superior Strength","16252":"Formula: Enchant Weapon - Crusader","18562":"Core of Elements","19933":"Glowing Scorpid Blood","22389":"Plans: Sageblade","22390":"Plans: Persuader","248824":"Fel Hide","284871":"Recipe: Transmute Legionite"},"rareItemIds":[]};
+// Always read/write the snapshot in the repository root, regardless of this script's location.
+const previousPath=resolve(process.cwd(),'prices.json');
+let previous={}; try { previous=JSON.parse(await readFile(previousPath,'utf8')).items||{}; } catch {}
 const get=async url=>{let last;for(let n=0;n<4;n++){try{const r=await fetch(url,{headers:{'User-Agent':'wow-forever-farm-price-sync/1.0'}});if(r.ok)return r.json();last=new Error(`${r.status} ${url}`);if(r.status!==429&&r.status<500)throw last;}catch(e){last=e;if(!String(e).includes('429')&&!String(e).includes('500')&&!String(e).includes('502')&&!String(e).includes('503')&&!String(e).includes('504'))throw e;}if(n<3)await new Promise(r=>setTimeout(r,2000*(n+1)));}throw last};
 const [market,index]=await Promise.all([get(BASE+'markets/'+marketId),get(BASE+'items')]);
 const byName=new Map(index.rows.map(r=>[String(r[1]).toLowerCase(),Number(r[0])])), rows=new Map(market.rows.map(r=>[Number(r[0]),Object.fromEntries(market.columns.map((c,i)=>[c,r[i]]))]));
 const items={};
 for(const [idstr,name] of Object.entries(config.items)){
  const id=Number(idstr), exact=byName.get(name.toLowerCase()); if(exact!==id) throw Error(`Item index mismatch: ${name}: expected ${id}, got ${exact}`);
- const row=rows.get(id); if(!row)continue;
- const min=row.min_buyout/10000, med7=row.median_7d/10000, med=row.median/10000;
+ const row=rows.get(id); if(!row){const old=previous[String(id)];items[id]=old?{...old,id,name,quantity:0,pricingNote:'No listings in latest market snapshot; prior price values retained'}:{id,name,quantity:0,liveGold:null,minBuyoutGold:null,medianGold:null,baseline7dGold:null,median30dGold:null,pricingNote:'No listings in latest market snapshot'};continue;}
+ const min=Number(row.min_buyout)/10000, med7=Number(row.median_7d)/10000, med=Number(row.median)/10000;
+ const old=previous[String(id)]||{};
  const protectedPrice=(row.quantity<3 || (med7>0 && min>2.25*med7)) ? (med7>0 ? 0.65*min+0.35*med7 : med) : min;
- items[id]={id,name,quantity:row.quantity,liveGold:round(protectedPrice),minBuyoutGold:round(min),medianGold:round(med),baseline7dGold:round(med7),median30dGold:round(row.median_30d/10000),pricingNote:(row.quantity<3 || (med7>0 && min>2.25*med7))?'protected blend of min buyout and 7d median':'min buyout'};
+ items[id]={...old,id,name,quantity:row.quantity,liveGold:Number.isFinite(protectedPrice)&&protectedPrice>0?round(protectedPrice):(old.liveGold??null),minBuyoutGold:min>0?round(min):(old.minBuyoutGold??null),medianGold:med>0?round(med):(old.medianGold??null),baseline7dGold:med7>0?round(med7):(old.baseline7dGold??null),median30dGold:Number(row.median_30d)>0?round(Number(row.median_30d)/10000):(old.median30dGold??null),pricingNote:(row.quantity<3 || (med7>0 && min>2.25*med7))?'protected blend of min buyout and 7d median':'min buyout'};
 }
 // Rare recipe/formula True Value lookup is optional; default to wow.gg's 7d median.
 // ahprice is queried in one batch, with a short pause before retrying a 429.
@@ -26,12 +31,8 @@ for (const id of config.rareItemIds) {
 try {
  const u=new URL('https://ahprice.com/api/v1/prices');
  u.searchParams.set('realm','eu-normal-alliance');u.searchParams.set('faction','alliance');u.searchParams.set('ids',config.rareItemIds.join(','));
- let r;
- for(let attempt=0;attempt<3;attempt++){
-  r=await fetch(u);
-  if(r.status!==429||attempt===2)break;
-  await new Promise(resolve=>setTimeout(resolve,450));
- }
+ await new Promise(resolve=>setTimeout(resolve,1000));
+ const r=await fetch(u);
  if(r.ok){
   const a=await r.json();
   for(const p of (a.data||[])){
@@ -41,7 +42,7 @@ try {
   ahpriceStatus='queried; per-item values recorded when returned';
  }else ahpriceStatus=`HTTP ${r.status}; wow.gg 7d median fallback`;
 }catch{ahpriceStatus='unavailable; wow.gg 7d median fallback';}
-const snapshot={market:market.market,capturedAt:market.captured_at,generatedAt:new Date().toISOString(),source:'wow.gg live EU Normal Alliance market',units:'gold',ahpriceStatus,items,farmYields:config.yields,rawGold:config.rawGold};
+const snapshot={market:market.market,capturedAt:market.captured_at,generatedAt:new Date().toISOString(),source:'wow.gg live EU Normal Alliance market',units:'gold',ahpriceStatus,items};
 function round(x){return Math.round((Number(x)||0)*100)/100}
-await writeFile(new URL('../prices.json',import.meta.url),JSON.stringify(snapshot,null,2)+'\n');
+await writeFile(previousPath,JSON.stringify(snapshot,null,2)+'\n');
 console.log(`Wrote prices.json: ${Object.keys(items).length} priced item IDs; captured ${market.captured_at}`);

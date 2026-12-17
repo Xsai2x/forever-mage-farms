@@ -33,6 +33,7 @@
       color: var(--text);
       line-height: 1.45;
       padding: 0 1.25rem 1.5rem;
+      overflow-x: clip;
     }
 
     .container { max-width: 1620px; margin: 0 auto; }
@@ -126,10 +127,16 @@
       font-weight: 600;
     }
 
+    .btn-reset { border-color: rgba(224, 82, 82, 0.35); color: #e58a8a; }
+    .btn-reset:hover { border-color: var(--danger); color: #ffb3b3; }
+    .farm-count { margin-left: auto; font-size: 0.78rem; color: var(--muted); white-space: nowrap; }
+    .empty-state { text-align: center; padding: 2.25rem 1rem; color: var(--muted); font-size: 0.9rem; }
+
     /* Table */
     .table-wrap {
       /* Keep the table in the page scrollport so sticky headers track viewport scrolling. */
       overflow: visible;
+      overflow-x: clip;
       border: 1px solid var(--border);
       border-radius: 8px;
       background: var(--surface);
@@ -362,6 +369,7 @@
     .card-guide-link { display:block; margin-top:.28rem; color:#d9c58e; font-size:.72rem; line-height:1.4; text-decoration:none; }
     .card-guide-link:hover { color:var(--gold); text-decoration:underline; text-underline-offset:2px; }
     .card-guide-views { color:var(--muted); white-space:nowrap; }
+    @media(max-width:1100px) { th:last-child, td:last-child { display: none; } }
     @media(max-width:1050px) { .instance-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
     @media(max-width:640px) { body { padding:0 .65rem 1rem; } .top-banner { padding-top:1rem; } .instance-grid { grid-template-columns:1fr; } .mode-tabs { width:100%; } .mode-tab { flex:1; padding:.55rem .35rem; } .instance-intro { align-items:flex-start; flex-direction:column; } }
 
@@ -398,7 +406,9 @@
         <button class="btn" id="btnLowContest" onclick="toggleFilter('lowContest', this)">🟢 Low Competition</button>
         <button class="btn" id="btnSkinning" onclick="toggleFilter('skinning', this)">🔪 Skinning Profit</button>
         <button class="btn" id="btnFavs" onclick="toggleFilter('favs', this)">★ Favorites</button>
+        <button class="btn btn-reset" onclick="resetFilters()">Reset</button>
       </div>
+      <span id="farmCount" class="farm-count"></span>
     </div>
     </div>
 
@@ -430,7 +440,7 @@
     <section id="instancedPanel" role="tabpanel" aria-labelledby="instancedTab" hidden>
       <div class="instance-intro">
         <div><h2>Instanced Solo Mage Farms</h2><p>Solo routes for mage farming. No boosting: estimates are farm ranges, not guaranteed returns; auction prices and server population shift results.</p></div>
-        <span class="meta-stamp">Eight routes · Solo only</span>
+        <span class="meta-stamp">Ten routes · Solo only</span>
       </div>
       <div class="instance-grid" id="instanceGrid"></div>
     </section>
@@ -989,7 +999,7 @@
         fp: "Everlook (~1.5 min ride)",
         inn: "Everlook Inn (~1.5 min ride)",
         vendor: "Everlook (~1.5 min ride) — Neutral Vendor & Repair.",
-        x: 67, y: 37, rx: 9, ry: 9, fpX: 61, fpY: 38, fpName: "Everlook"
+        x: 67, y: 37, rx: 9, ry: 9, fpX: 62, fpY: 36, fpName: "Everlook"
       },
       {
         id: "fungal-vale",
@@ -1186,6 +1196,19 @@
       renderTable();
     }
 
+    function resetFilters() {
+      currentType = "All";
+      filters = { lowContest: false, skinning: false, favs: false };
+      document.getElementById("searchInput").value = "";
+      document.querySelectorAll('[data-type]').forEach(button =>
+        button.classList.toggle("active", button.dataset.type === "All")
+      );
+      ["btnLowContest", "btnSkinning", "btnFavs"].forEach(id =>
+        document.getElementById(id).classList.remove("active")
+      );
+      renderTable();
+    }
+
     function sortBy(key) {
       if (sortKey === key) sortDir *= -1;
       else {
@@ -1196,6 +1219,11 @@
       const ind = document.getElementById(`sort-${key}`);
       if (ind) ind.textContent = sortDir === -1 ? "▼" : "▲";
       renderTable();
+    }
+
+    function getTotalExpectedGold(farm) {
+      const jackpotEV = farm.killsPerHour ? farm.killsPerHour * farm.formulaDropRate * farm.formulaValue : 0;
+      return farm.steadyGold + jackpotEV;
     }
 
     // Quick-read solo estimate across every open-world farm type.
@@ -1237,7 +1265,10 @@
 
       list.sort((a, b) => {
         let va, vb;
-        if (sortKey === "fav") {
+        if (sortKey === "steadyGold") {
+          va = getTotalExpectedGold(a);
+          vb = getTotalExpectedGold(b);
+        } else if (sortKey === "fav") {
           va = favIds.includes(a.id) ? 1 : 0;
           vb = favIds.includes(b.id) ? 1 : 0;
         } else {
@@ -1248,7 +1279,12 @@
         return (va - vb) * sortDir;
       });
 
+      document.getElementById("farmCount").textContent = `Showing ${list.length} / ${farms.length} farms`;
       const tbody = document.getElementById("farmBody");
+      if (list.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="12" class="empty-state">No farms match your current filters.</td></tr>';
+        return;
+      }
       tbody.innerHTML = list.map(f => {
         const isFav = favIds.includes(f.id);
         const idx = farms.indexOf(f);
@@ -1331,6 +1367,8 @@
       document.getElementById("mapModal").classList.add("hidden");
     }
 
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeMap(); });
+
     function copyWay() {
       const text = document.getElementById("wayText").textContent;
       navigator.clipboard.writeText(text).then(() => {
@@ -1378,7 +1416,8 @@
     renderInstancedFarms();
     renderTable();
   </script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8607d2a720d14b038279025b2b5a82e5","spa":2}' crossorigin="anonymous"></script>
+
+
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8607d2a720d14b038279025b2b5a82e5","spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8607d2a720d14b038279025b2b5a82e5","spa":2}' crossorigin="anonymous"></script>
 </body>

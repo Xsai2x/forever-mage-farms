@@ -771,7 +771,7 @@
       const ids=(f.priceItemIds||[]).map(String);
       const picks=ids.map(id=>({id,it:priceData.items[id]})).filter(x=>{if(!x.it||!(EPIC_BOE_ITEM_IDS.has(Number(x.id))||/^(formula:|recipe:|plans:|pattern:)/i.test(x.it.name||'')))return false;const live=Number(x.it.minBuyoutGold),cached=Number(x.it.baseline7dGold);const current=Number.isFinite(live)&&live>0?live:cached;return Number.isFinite(current)&&current>40;});
       const trends=getFarmBoeJackpotSignal(f),trendIds=new Map(trends.items.map(x=>[x.name,x]));
-      const individual=picks.map(({id,it})=>{const epic=EPIC_BOE_ITEM_IDS.has(Number(id)),current=Number(it.minBuyoutGold),available=Number.isFinite(current)&&current>0,trend=trendIds.get(it.name),href=`https://www.wowhead.com/forever/item=${encodeURIComponent(id)}`,drop=epic?'':`<span class="drop-chance jackpot-drop">${recipeDropChance(f,it.name)}</span>`;return `<div class="jackpot-item ${epic?'epic':'recipe'}"><a class="jackpot-name" href="${href}" target="_blank" rel="noopener noreferrer" title="Open ${escapeHTML(it.name)} on Wowhead Forever">${epic?'🟣':'📜'} ${escapeHTML(it.name)}</a>${drop}<span class="jackpot-price ${available?'':'missing'}">${available?`${current.toFixed(2)}g`:'No current listing'}</span>${trend?`<span class="jackpot-trend" title="${trend.current.toFixed(2)}g vs ${trend.median.toFixed(2)}g 7-day median">${trend.pct>=20?'🔥':'📈'} +${Math.round(trend.pct)}%</span>`:''}</div>`;}).join('');const generic=genericJackpotMarkup(f);return generic+individual||'<span class="jackpot-none">—</span>';
+      const individual=picks.map(({id,it})=>{const epic=EPIC_BOE_ITEM_IDS.has(Number(id)),current=Number(it.minBuyoutGold),available=Number.isFinite(current)&&current>0,trend=trendIds.get(it.name),href=`https://www.wowhead.com/classic/item=${encodeURIComponent(id)}`,drop=epic?'':`<span class="drop-chance jackpot-drop">${recipeDropChance(f,it.name)}</span>`;return `<div class="jackpot-item ${epic?'epic':'recipe'}"><a class="jackpot-name" href="${href}" target="_blank" rel="noopener noreferrer" title="Open ${escapeHTML(it.name)} on Wowhead Forever">${epic?'🟣':'📜'} ${escapeHTML(it.name)}</a>${drop}<span class="jackpot-price ${available?'':'missing'}">${available?`${current.toFixed(2)}g`:'No current listing'}</span>${trend?`<span class="jackpot-trend" title="${trend.current.toFixed(2)}g vs ${trend.median.toFixed(2)}g 7-day median">${trend.pct>=20?'🔥':'📈'} +${Math.round(trend.pct)}%</span>`:''}</div>`;}).join('');const generic=genericJackpotMarkup(f);return generic+individual||'<span class="jackpot-none">—</span>';
     }
 
     function escapeHTML(value){return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
@@ -790,17 +790,95 @@
       const badge=document.getElementById('hotPriceCount');if(badge)badge.textContent=`(${count})`;
       const summary=document.querySelector('#priceSurgeSummary strong');if(summary)summary.textContent=String(count);
     }
+    // Names are independent of auction-house coverage: farm IDs remain identifiable even when the partial snapshot omits an item.
+    const ITEM_METADATA={
+      '871':{name:'Flurry Axe'},
+      '1520':{name:'Troll Sweat'},
+      '2589':{name:'Linen Cloth'},
+      '2592':{name:'Wool Cloth'},
+      '4304':{name:'Thick Leather'},
+      '4306':{name:'Silk Cloth'},
+      '4338':{name:'Mageweave Cloth'},
+      '7067':{name:'Elemental Earth'},
+      '7068':{name:'Elemental Fire'},
+      '7069':{name:'Elemental Air'},
+      '7076':{name:'Essence of Earth'},
+      '7077':{name:'Heart of Fire'},
+      '7078':{name:'Essence of Fire'},
+      '7080':{name:'Essence of Water'},
+      '7081':{name:'Breath of Wind'},
+      '7912':{name:'Solid Stone'},
+      '7971':{name:'Black Pearl'},
+      '7973':{name:'Big-mouth Clam'},
+      '8150':{name:'Deeprock Salt'},
+      '8153':{name:'Wildvine'},
+      '8167':{name:'Turtle Scale'},
+      '8170':{name:'Rugged Leather'},
+      '8391':{name:'Snickerfang Jowl'},
+      '8392':{name:'Blasted Boar Lung'},
+      '8393':{name:'Scorpok Pincer'},
+      '8394':{name:'Basilisk Brain'},
+      '8396':{name:'Vulture Gizzard'},
+      '12717':{name:'Plans: Lionheart Helm'},
+      '12803':{name:'Living Essence'},
+      '12804':{name:'Powerful Mojo'},
+      '12809':{name:'Guardian Stone'},
+      '12820':{name:'Winterfall Firewater'},
+      '13499':{name:'Recipe: Greater Shadow Protection Potion'},
+      '13926':{name:'Golden Pearl'},
+      '14047':{name:'Runecloth'},
+      '14227':{name:'Ironweb Spider Silk'},
+      '14256':{name:'Felcloth'},
+      '14551':{name:"Edgemaster's Handguards"},
+      '14554':{name:'Cloudkeeper Legplates'},
+      '14555':{name:"Alcor's Sunrazor"},
+      '14557':{name:'The Lion Horn of Stormwind'},
+      '15408':{name:'Heavy Scorpid Scale'},
+      '15415':{name:'Blue Dragonscale'},
+      '15417':{name:'Devilsaur Leather'},
+      '16214':{name:'Formula: Enchant Bracer - Greater Intellect'},
+      '16246':{name:'Formula: Enchant Bracer - Superior Strength'},
+      '16252':{name:'Formula: Enchant Weapon - Crusader'},
+      '18356':{name:'Garona: A Study on Stealth and Treachery'},
+      '18357':{name:'Codex of Defense'},
+      '18358':{name:"The Arcanist's Cookbook"},
+      '18359':{name:'The Light and How to Swing It'},
+      '18360':{name:'Harnessing Shadows'},
+      '18361':{name:'The Greatest Race of Hunters'},
+      '18362':{name:"Holy Bologna: What the Light Won't Tell You"},
+      '18363':{name:'Frost Shock and You'},
+      '18364':{name:'The Emerald Dream'},
+      '18401':{name:"Nostro's Compendium of Dragon Slaying"},
+      '19933':{name:'Glowing Scorpid Blood'},
+      '284871':{name:'Recipe: Transmute Legionite'}
+    };
+    function farmItemNameFromLoot(f,id){
+      if(!f?.loot||typeof document==='undefined')return '';
+      const box=document.createElement('div');box.innerHTML=f.loot;
+      const nodes=box.querySelectorAll('a,[data-item-id],[data-itemid]');
+      for(const node of nodes){
+        const href=node.getAttribute('href')||'',dataId=node.getAttribute('data-item-id')||node.getAttribute('data-itemid')||'';
+        if(dataId===String(id)||new RegExp('(?:item[=/]|item=)'+String(id)+'(?:[/?&#]|$)','i').test(href)){
+          const name=(node.textContent||'').replace(/\s+/g,' ').trim();if(name)return name;
+        }
+      }
+      return '';
+    }
+    function trackedItemRecord(id,farm){
+      const key=String(id),snapshot=priceData.items?.[key],snapshotName=typeof snapshot?.name==='string'?snapshot.name.trim():'',fallbackName=ITEM_METADATA[key]?.name||'',lootName=farmItemNameFromLoot(farm,key);
+      const name=snapshotName||fallbackName||lootName||`Item #${key}`;
+      return snapshot?{...snapshot,id:key,name}:{id:key,name,minBuyoutGold:null,baseline7dGold:null,median30dGold:null,quantity:0,snapshotMissing:true};
+    }
     function renderPriceModal(f,title){
       const text=f.loot?farmLootText(f):String(f.loot||'');
-      const rows=(f.priceItemIds||[]).map(id=>({id,it:priceData.items[String(id)]||{id,name:`Tracked item #${id}`,minBuyoutGold:null,baseline7dGold:null,median30dGold:null,quantity:0}}));
-      // Farm item IDs are the authoritative mapping. The market snapshot is intentionally
-      // partial, so absent records display as unpriced rather than blocking the modal.
+      const rows=(f.priceItemIds||[]).map(id=>({id:String(id),it:trackedItemRecord(id,f)}));
+      // Farm IDs identify drops; the partial AH snapshot supplies prices only when available.
       document.getElementById('priceModalTitle').textContent=title;
       const when=priceData.capturedAt?new Date(priceData.capturedAt).toLocaleString()+' UTC':'date unavailable';
       document.getElementById('priceModalSub').textContent=`Current item prices · ${priceData.market?.label||'EU Normal Alliance'} · Updated ${when}`;
       const body=document.getElementById('priceModalBody');
       if(!rows.length){body.innerHTML='<div class="price-empty">No individually priced auction-house items are named in this farm’s tracked drops.</div>';}
-      else body.innerHTML=`<div class="price-table-wrap"><table class="item-price-table"><colgroup><col style="width:40%"><col style="width:21%"><col style="width:21%"><col style="width:18%"></colgroup><thead><tr><th>Tracked jackpot item</th><th>Current AH*</th><th>7-day median</th><th>Trend</th></tr></thead><tbody>${rows.map(({id,it})=>{const live=it.minBuyoutGold,avg=it.baseline7dGold;let change=null,cls='steady',label='Steady';if(live!==null&&live!==undefined&&avg!==null&&avg!==undefined&&Number.isFinite(Number(live))&&Number(live)>0&&Number.isFinite(Number(avg))&&Number(avg)>0){change=(Number(live)-Number(avg))/Number(avg)*100;label=`${change>0?'+':''}${Math.round(change)}%`;cls=change>3?'up':change< -3?'down':'steady';}const qty=Number(it.quantity)||0,low=qty>0&&qty<=3&&change!==null&&change>=15,median30=Number(it.median30dGold)||0,now=Number(live)||0;const decision=median30>=.25&&now>=median30*1.15&&qty>0?'<span class="sell-tag sell-now">Sell Now</span>':median30>=.25&&now<=median30*.82?'<span class="sell-tag hold-bank">Hold / Bank</span>':'';const history=Array.isArray(it.history)?it.history:[];let vals=history.length>=2?history.map(x=>Number(typeof x==='number'?x:x.p)): [Number(it.median30dGold),Number(it.baseline7dGold),Number(live)];vals=vals.filter(x=>Number.isFinite(x)&&x>0);const spark=vals.length>=2?renderSparkline(vals,history.length>=2?'14 daily snapshots':'30d · 7d · Now'):'';return `<tr><td><span class="item-name">${escapeHTML(it.name)}</span><span class="supply-note ${low?'thin':''}">${qty?`${qty.toLocaleString()} listed${low?' · ⚠ Thin':''}`:'No active listings'}</span>${spark}</td><td>${formatUnitPrice(live)}${decision}</td><td>${formatUnitPrice(avg)}</td><td><span class="item-trend ${cls}">${label}</span></td></tr>`;}).join('')}</tbody></table></div><p class="price-footnote">*Current AH is the snapshot’s min buyout. 7-day median is a separate reference; trend compares these item prices only.</p>`;
+      else body.innerHTML=`<div class="price-table-wrap"><table class="item-price-table"><colgroup><col style="width:40%"><col style="width:21%"><col style="width:21%"><col style="width:18%"></colgroup><thead><tr><th>Tracked jackpot item</th><th>Current AH*</th><th>7-day median</th><th>Trend</th></tr></thead><tbody>${rows.map(({id,it})=>{const live=it.minBuyoutGold,avg=it.baseline7dGold;let change=null,cls='steady',label='Unavailable';if(live!==null&&live!==undefined&&avg!==null&&avg!==undefined&&Number.isFinite(Number(live))&&Number(live)>0&&Number.isFinite(Number(avg))&&Number(avg)>0){change=(Number(live)-Number(avg))/Number(avg)*100;label=`${change>0?'+':''}${Math.round(change)}%`;cls=change>3?'up':change< -3?'down':'steady';}const qty=Number(it.quantity)||0,low=qty>0&&qty<=3&&change!==null&&change>=15,median30=Number(it.median30dGold)||0,now=Number(live)||0;const decision=median30>=.25&&now>=median30*1.15&&qty>0?'<span class="sell-tag sell-now">Sell Now</span>':median30>=.25&&now<=median30*.82?'<span class="sell-tag hold-bank">Hold / Bank</span>':'';const history=Array.isArray(it.history)?it.history:[];let vals=history.length>=2?history.map(x=>Number(typeof x==='number'?x:x.p)): [Number(it.median30dGold),Number(it.baseline7dGold),Number(live)];vals=vals.filter(x=>Number.isFinite(x)&&x>0);const spark=vals.length>=2?renderSparkline(vals,history.length>=2?'14 daily snapshots':'30d · 7d · Now'):'';const itemLink=`<a class="item-name" href="https://www.wowhead.com/classic/item=${encodeURIComponent(id)}" target="_blank" rel="noopener noreferrer" title="View ${escapeHTML(it.name)} on Wowhead">${escapeHTML(it.name)}</a>`;const supply=qty?`${qty.toLocaleString()} listed${low?' · ⚠ Thin':''}`:(it.snapshotMissing?'No snapshot listing data':'No active listings');return `<tr><td>${itemLink}<span class="supply-note ${low?'thin':''}">${supply}</span>${spark}</td><td>${formatUnitPrice(live)}${decision}</td><td>${formatUnitPrice(avg)}</td><td><span class="item-trend ${cls}">${label}</span></td></tr>`;}).join('')}</tbody></table></div><p class="price-footnote">*Current AH is the snapshot’s min buyout. 7-day median is a separate reference; trend compares these item prices only.</p>`;
       document.getElementById('priceModal').classList.remove('hidden');document.body.classList.add('modal-open');document.querySelector('#priceModal .close-btn').focus();
     }
     function renderSparkline(values,label){if(values.length<2)return '';const w=92,h=18,pad=2,lo=Math.min(...values),hi=Math.max(...values),span=hi-lo||1;const pts=values.map((v,i)=>`${pad+i*(w-2*pad)/(values.length-1)},${h-pad-(v-lo)*(h-2*pad)/span}`).join(' ');return `<svg class="item-spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" role="img" aria-label="${label}"><polyline points="${pts}" fill="none" stroke="#c89b3c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${w-pad}" cy="${h-pad-(values.at(-1)-lo)*(h-2*pad)/span}" r="2" fill="#f0cf78"/></svg><span class="spark-label">${label}</span>`;}
@@ -2292,7 +2370,6 @@
   </script>
 
 
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8607d2a720d14b038279025b2b5a82e5","spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8607d2a720d14b038279025b2b5a82e5","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>

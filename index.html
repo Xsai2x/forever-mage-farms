@@ -235,7 +235,7 @@
     .solo-difficulty.medium { color:#f0bd68; border-color:rgba(230,162,60,.42); background:rgba(230,162,60,.12); }
     .solo-difficulty.hard { color:#ff8585; border-color:rgba(224,82,82,.45); background:rgba(224,82,82,.13); }
     .solo-difficulty.very-high{color:#ff9b62;border-color:rgba(255,120,70,.5);background:rgba(220,76,45,.16)}.solo-difficulty.extreme{color:#ff6b6b;border-color:rgba(255,72,72,.65);background:rgba(165,35,45,.24)}
-    .loot-mat{color:#4ade80;font-weight:600}.loot-rare{color:#60a5fa;font-weight:650}.loot-epic{color:#c084fc;font-weight:750}.loot-icon{display:inline-block;margin-right:.15rem}.loot-secondary{color:#a3aab5}.jackpot-generic{display:block;color:#c084fc;font-size:.69rem;line-height:1.25}.travel-icon{font-size:.9rem;vertical-align:middle}.rating-wrap{min-width:0}.rating-num{font-variant-numeric:tabular-nums}.farm-table .loot-list{font-size:.72rem;line-height:1.28}.farm-table .loot-list>span{display:block;margin-bottom:.12rem}
+    .loot-mat{color:#4ade80;font-weight:600}.loot-rare{color:#60a5fa;font-weight:650}.loot-epic{color:#c084fc;font-weight:750}.loot-icon{display:inline-block;margin-right:.15rem}.loot-secondary{color:#a3aab5}.jackpot-generic{display:block;color:#c084fc;font-size:.69rem;line-height:1.25}rating-wrap{min-width:0}.rating-num{font-variant-numeric:tabular-nums}.farm-table .loot-list{font-size:.72rem;line-height:1.28}.farm-table .loot-list>span{display:block;margin-bottom:.12rem}
 
     .contest-low { color: var(--success); font-weight: 600; }
     .contest-mod { color: var(--warn); font-weight: 600; }
@@ -390,6 +390,7 @@
     .card-detail { margin-top:.65rem; font-size:.77rem; line-height:1.45; }
     .card-detail .detail-label { color:var(--gold); font-weight:600; }
     .card-loot { color:#c6ccd6; }
+    .card-loot{padding:.62rem .68rem;border:1px solid rgba(255,255,255,.07);border-radius:6px;background:rgba(8,11,15,.42)}.instance-loot-lines{display:grid;gap:.24rem;margin-top:.35rem}.instance-loot-line{display:grid;grid-template-columns:1.1rem minmax(0,1fr);gap:.28rem;align-items:start;padding:.13rem 0;border-bottom:1px solid rgba(255,255,255,.045);color:#d4d8df}.instance-loot-line:last-child{border-bottom:0}.instance-loot-icon{color:#75d993}.steady-item{display:grid;grid-template-columns:1rem minmax(0,1fr) auto;gap:.25rem;align-items:start;padding:.08rem 0;border-bottom:1px solid rgba(255,255,255,.035)}.steady-item:last-child{border-bottom:0}.steady-name{overflow-wrap:anywhere}.drop-chance{padding:.03rem .25rem;border:1px solid rgba(86,204,242,.18);border-radius:99px;color:#9ac9d5;background:rgba(86,204,242,.06);font-size:.61rem;font-variant-numeric:tabular-nums;white-space:nowrap}.farm-table .loot-list{gap:.08rem}.farm-table tbody td:nth-child(7){overflow-wrap:anywhere}
     .card-caution { color:#a7afbd; }
     .card-caution strong { color:#d8b86d; font-weight:600; }
     .card-guides { margin-top:.7rem; padding-top:.62rem; border-top:1px solid var(--border); }
@@ -397,7 +398,6 @@
     .card-guide-link { display:block; margin-top:.28rem; color:#d9c58e; font-size:.72rem; line-height:1.4; text-decoration:none; }
     .card-guide-link:hover { color:var(--gold); text-decoration:underline; text-underline-offset:2px; }
     .card-guide-views { color:var(--muted); white-space:nowrap; }
-    @media(max-width:1100px) { th:last-child, td:last-child { display: none; } }
     @media(max-width:1050px) { .instance-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
     @media(max-width:640px) { body { padding:0 .65rem 1rem; } .top-banner { padding-top:1rem; } .instance-grid { grid-template-columns:1fr; } .mode-tabs { width:100%; } .mode-tab { flex:1; padding:.55rem .35rem; } .instance-intro { align-items:flex-start; flex-direction:column; } }
 
@@ -500,7 +500,7 @@
     <div class="table-wrap">
       <table class="farm-table">
         <colgroup>
-          <col style="width:7%"><col style="width:7%"><col style="width:8%"><col style="width:8%"><col style="width:13%"><col style="width:9%"><col style="width:15%"><col style="width:14%"><col style="width:10%"><col style="width:4%"><col style="width:5%">
+          <col style="width:7%"><col style="width:7%"><col style="width:8%"><col style="width:9%"><col style="width:13%"><col style="width:8%"><col style="width:17%"><col style="width:16%"><col style="width:10%"><col style="width:5%">
         </colgroup>
         <thead>
           <tr>
@@ -514,7 +514,6 @@
             <th onclick="sortBy('marketValue')" style="cursor:pointer">Jackpots &amp; Prices <span class="sort-ind" id="sort-marketValue"></span></th>
             <th>Spawns & Mage Notes</th>
             <th onclick="sortBy('contestScore')">Contested? <span class="sort-ind" id="sort-contestScore"></span></th>
-            <th>Travel</th>
           </tr>
         </thead>
         <tbody id="farmBody"></tbody>
@@ -602,11 +601,22 @@
       return `<span class="boe-jackpot-signal" title="${escapeHTML(title)}">${label}${items.map(it=>`${escapeHTML(it.name)} <span class="boe-jackpot-percent">+${Math.round(it.pct)}%</span>${it.totalQuantity>0&&it.totalQuantity<=2?' <span>⚠ low supply</span>':''}`).join(' · ')}</span>`;
     }
     function steadyLootMarkup(f){
-      const box=document.createElement('div');box.innerHTML=f.loot||'';const steady=[];
-      for(const node of [...box.children]){const text=(node.textContent||'').trim();const jackpot=node.classList.contains('loot-epic')||/(world\s+boe|boe\s+epic|world boes|plans?:|formula:|recipe:)/i.test(text);if(jackpot)continue;decorateLootNode(node);steady.push(node.outerHTML);}
-      return steady.length?steady.join(''):'<span class="loot-mat loot-secondary">Steady drops vary by route.</span>';
+      const box=document.createElement('div');box.innerHTML=f.loot||'';const lines=[];
+      for(const node of [...box.children]){
+        let text=(node.textContent||'').replace(/\bSkin\b/g,'').trim();
+        if(node.classList.contains('loot-epic')||/(world\s+boe|boe\s+epic|world boes|plans?:|formula:|recipe:)/i.test(text))continue;
+        text=text.replace(/^[\p{Extended_Pictographic}\uFE0F\u200d\s]+/u,'').replace(/\s+/g,' ').trim();
+        const parts=text.split(/\s*[·,]\s*|\s+\/\s+|\s+\|\s+/).map(x=>x.trim()).filter(Boolean);
+        for(const item of parts){
+          const icon=lootIconFor(item),chance=lootChanceFor(item,f);
+          lines.push(`<span class="steady-item loot-mat"><span class="loot-icon" aria-hidden="true">${icon}</span><span class="steady-name">${escapeHTML(item)}</span><span class="drop-chance">${chance}</span></span>`);
+        }
+      }
+      return lines.length?lines.join(''):'<span class="steady-item loot-mat loot-secondary"><span class="loot-icon" aria-hidden="true">📦</span><span class="steady-name">Steady drops vary by route</span><span class="drop-chance">Always</span></span>';
     }
-    function genericJackpotMarkup(f){const box=document.createElement('div');box.innerHTML=f.loot||'';return [...box.children].filter(n=>/world\s+boe|boe\s+epic|world boes/i.test(n.textContent||'')).map(n=>`<span class="jackpot-generic">🟣 ${escapeHTML(n.textContent.trim())}</span>`).join('');}
+    function lootIconFor(text){if(/cloth|silk|wool/i.test(text))return '🧶';if(/leather|hide|scale|skin/i.test(text))return '🟩';if(/essence|pearl|stone|rune|crystal/i.test(text))return '💎';if(/elemental|fire|wind|earth|water/i.test(text))return '🔥';if(/gold|silver|vendor|trash|coin|gray/i.test(text))return '🪙';if(/meat|jowl|lung|pincer|brain|gizzard|blood|bone|beast/i.test(text))return '🦴';if(/potion|consumable|firewater/i.test(text))return '🧪';if(/quest|text|cultist|set/i.test(text))return '📜';if(/book|codex|cookbook/i.test(text))return '📘';return '📦';}
+    function lootChanceFor(item,f){const stated=item.match(/~?\s*\d+(?:\.\d+)?\s*%/);if(stated)return stated[0].replace(/\s+/g,'');if(/raw (gold|silver)|vendor(?: trash| loot)?|grays|gray items/i.test(item))return '100%';if(/demonic rune/i.test(item))return '~1–2%';if(/encrypted twilight texts/i.test(item))return '~25%';if(/skin|leather|scale/i.test(item)&&f.skinning)return '100%';if(/ironweb spider silk/i.test(item))return '~14%';if(/leather|scale/i.test(item))return '~8%';if(/cloth|silk|wool/i.test(item))return '~30%';if(/cultist sets/i.test(item))return '~8%';if(/troll sweat/i.test(item))return '~8%';if(/elemental air|breath of wind/i.test(item))return '~10%';if(/powerful mojo/i.test(item))return '~20%';if(/chests?/i.test(item))return '~2%';return '~8–30%';}
+    function genericJackpotMarkup(f){const box=document.createElement('div');box.innerHTML=f.loot||'';return [...box.children].filter(n=>/world\s+boe|boe\s+epic|world boes/i.test(n.textContent||'')).map(n=>`<span class="jackpot-generic">🟣 ${escapeHTML((n.textContent||'').replace(/^[\p{Extended_Pictographic}\uFE0F\u200d\s]+/u,'').trim())}</span>`).join('');}
     function decorateLootNode(node){const text=(node.textContent||'').trim();if(!node.querySelector('.loot-icon')){let icon='📦';if(/cloth|silk/i.test(text))icon='🧶';else if(/leather|hide|scale/i.test(text))icon='🟩';else if(/essence|pearl|stone|rune|crystal/i.test(text))icon='💎';else if(/elemental|fire|wind|earth|water/i.test(text))icon='🔥';else if(/gold|silver|vendor|trash|coin/i.test(text))icon='🪙';else if(/meat|jowl|lung|pincer|brain|gizzard|blood|bone|beast/i.test(text))icon='🦴';else if(/potion|consumable|firewater/i.test(text))icon='🧪';else if(/quest|text/i.test(text))icon='📜';node.innerHTML=`<span class="loot-icon" aria-hidden="true">${icon}</span> ${node.innerHTML}`;}if(/cloth|leather|hide|scale|silk|essence|elemental|quest|rune|stone|pearl|mojo/i.test(text))node.classList.add('loot-mat');return node;}
     function renderJackpotItems(f){
       const ids=(f.priceItemIds||[]).map(String);
@@ -657,7 +667,7 @@
     }
     function renderSparkline(values,label){if(values.length<2)return '';const w=92,h=18,pad=2,lo=Math.min(...values),hi=Math.max(...values),span=hi-lo||1;const pts=values.map((v,i)=>`${pad+i*(w-2*pad)/(values.length-1)},${h-pad-(v-lo)*(h-2*pad)/span}`).join(' ');return `<svg class="item-spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" role="img" aria-label="${label}"><polyline points="${pts}" fill="none" stroke="#c89b3c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${w-pad}" cy="${h-pad-(values.at(-1)-lo)*(h-2*pad)/span}" r="2" fill="#f0cf78"/></svg><span class="spark-label">${label}</span>`;}
     let selectedItemFilter=null;
-    function renderMarketMovers(){const box=document.getElementById('marketMovers');if(!box)return;const seen=new Map();for(const f of [...farms,...instancedFarms])for(const id of f.priceItemIds||[]){if(EPIC_BOE_ITEM_IDS.has(Number(id)))continue;const it=priceData.items[String(id)];if(!it)continue;const cur=Number(it.minBuyoutGold),med=Number(it.baseline7dGold);if(cur>0&&med>0){const pct=(cur-med)/med*100;if(pct>0){const prev=seen.get(String(id));if(!prev||pct>prev.pct)seen.set(String(id),{id:String(id),name:it.name,current:cur,pct,quantity:Number(it.quantity)||0});}}}const top=[...seen.values()].sort((a,b)=>b.pct-a.pct).slice(0,5);box.innerHTML=`<span class="mover-label">MARKET MOVERS</span>`+(top.length?top.map(x=>`<button class="mover-pill" title="${[...farms,...instancedFarms].filter(f=>(f.priceItemIds||[]).map(String).includes(x.id)).length} farms across both tabs" onclick="filterByItem('${x.id}')"><strong>${escapeHTML(x.name)}</strong><small>${x.current.toFixed(2)}g · <span class="mover-change ${x.pct>=20?'hot':'rising'}">+${Math.round(x.pct)}%</span> vs 7d${x.quantity>0&&x.quantity<=3?' · ⚠ Thin':''}</small></button>`).join(''):'<span class="mover-label">No positive tracked movers</span>')+(selectedItemFilter?`<button class="mover-pill" onclick="clearItemFilter()">× Clear item filter</button>`:'');}
+    function renderMarketMovers(){const box=document.getElementById('marketMovers');if(!box)return;const seen=new Map();for(const f of [...farms,...instancedFarms])for(const id of f.priceItemIds||[]){if(EPIC_BOE_ITEM_IDS.has(Number(id)))continue;const it=priceData.items[String(id)];if(!it||/\bboe\b|world boe|epic boe/i.test(it.name||''))continue;const cur=Number(it.minBuyoutGold),med=Number(it.baseline7dGold);if(cur>0&&med>0){const pct=(cur-med)/med*100;if(pct>0){const prev=seen.get(String(id));if(!prev||pct>prev.pct)seen.set(String(id),{id:String(id),name:it.name,current:cur,pct,quantity:Number(it.quantity)||0});}}}const top=[...seen.values()].sort((a,b)=>b.pct-a.pct).slice(0,5);box.innerHTML=`<span class="mover-label">MARKET MOVERS</span>`+(top.length?top.map(x=>`<button class="mover-pill" title="${[...farms,...instancedFarms].filter(f=>(f.priceItemIds||[]).map(String).includes(x.id)).length} farms across both tabs" onclick="filterByItem('${x.id}')"><strong>${escapeHTML(x.name)}</strong><small>${x.current.toFixed(2)}g · <span class="mover-change ${x.pct>=20?'hot':'rising'}">+${Math.round(x.pct)}%</span> vs 7d${x.quantity>0&&x.quantity<=3?' · ⚠ Thin':''}</small></button>`).join(''):'<span class="mover-label">No positive tracked movers</span>')+(selectedItemFilter?`<button class="mover-pill" onclick="clearItemFilter()">× Clear item filter</button>`:'');}
     function filterByItem(id){selectedItemFilter=String(id);renderTable();renderInstancedFarms();renderMarketMovers();}
     function clearItemFilter(){selectedItemFilter=null;renderTable();renderInstancedFarms();renderMarketMovers();}
     function matchesItem(f){return !selectedItemFilter||(f.priceItemIds||[]).map(String).includes(selectedItemFilter);}
@@ -666,7 +676,28 @@
     function setPickerOption(btn){picker[btn.dataset.choice]=btn.dataset.value;document.querySelectorAll(`[data-choice="${btn.dataset.choice}"]`).forEach(x=>x.classList.toggle('selected',x===btn));renderRecommendations();}
     function parseGph(s){const nums=[...String(s).matchAll(/(\d+(?:\.\d+)?)/g)].map(x=>Number(x[1]));return nums.length?nums.reduce((a,b)=>a+b,0)/nums.length:0;}
     function getRecSignal(f){return getFarmPriceSignal(f);}
-    function renderRecommendations(){const el=document.getElementById('recommendations');if(!el)return;const choices=farms.map(f=>{const sig=getRecSignal(f);let score=(Number(f.rating)||0)*3;const gph=Number(f.steadyGold)||0;score+=Math.min(gph,160)*.035;if(picker.time==='30m'){if(getSoloDifficulty(f).label==='Easy')score+=7;}else score+=Math.min(gph,200)*.055;if(picker.mood==='steady'){if(/raw gold|cloth|elemental|leather|vendor|herb|consistent/i.test(`${f.loot} ${f.goldNote||''}`))score+=7;if(/BoE|formula|epic|recipe|rare/i.test(f.loot||''))score-=1;}else if(/crusader|formula|BoE|epic|recipe|rare|jackpot/i.test(`${f.loot} ${f.jackpot||''}`))score+=10;if(picker.pop==='peak'){const contest=Number(f.contestScore)||0;score+=contest<=1.5?8:-Math.max(0,contest-1)*4;}if(sig.tier)score+=sig.thinSpike?-2:sig.tier==='hot'?7:4;const lead=sig.lead;return {f,sig,score,gph,lead};}).sort((a,b)=>b.score-a.score).slice(0,3);el.innerHTML=choices.map((x,i)=>`<article class="pick-card" onclick="jumpToFarm('open',${farms.indexOf(x.f)})"><span class="pick-rank">#${i+1} ${i===0?'BEST PICK':'PICK'}</span><strong>${escapeHTML(x.f.spot)} · ${escapeHTML(x.f.zone)}</strong><span class="pick-meta">Open-World · Live drops & jackpot items${x.sig.tier?` · ${x.sig.thinSpike?'⚠ THIN SPIKE':x.sig.tier==='hot'?'🔥 HOT':'▲ RISING'}`:''}</span><span class="pick-why">${x.lead&&!x.sig.thinSpike?`${escapeHTML(x.lead.name)} <span class="pick-percent ${x.sig.tier==='hot'?'hot':''}">+${Math.round(x.lead.pct)}%</span> · `:''}${picker.time==='30m'?'Chill solo setup':'Deep sustained route'} · ${picker.pop==='peak'?'low-competition open-world spot':'all open-world routes'}${picker.mood==='jackpot'&&getFarmBoeJackpotSignal(x.f).items.length?` · ${renderBoeJackpotSignal(x.f)}`:''}</span></article>`).join('');}
+    function renderRecommendations(){
+      const el=document.getElementById('recommendations');if(!el)return;
+      const choices=farms.map(f=>{
+        const sig=getRecSignal(f),diff=getSoloDifficulty(f),steady=Number(f.steadyGold)||0;
+        const ids=(f.priceItemIds||[]).filter(id=>!EPIC_BOE_ITEM_IDS.has(Number(id)));
+        const market=ids.map(id=>Number(priceData.items[String(id)]?.minBuyoutGold)||0).filter(v=>v>0);
+        const marketValue=market.length?Math.max(...market):0;
+        const stableLoot=/raw gold|cloth|elemental|leather|vendor|herb|consistent/i.test(`${f.loot} ${f.goldNote||''}`);
+        const jackpotLoot=/BoE|formula|epic|recipe|rare|plans:/i.test(f.loot||'');
+        let score=(Number(f.rating)||0)*5 + Math.min(steady,160)*.10;
+        score+=diff.label==='Easy'?12:diff.label==='Medium'?7:diff.label==='High'?2:diff.label==='Very High'?-5:-9;
+        score+=stableLoot?8:0;
+        if(marketValue)score+=Math.min(Math.log10(marketValue+1)*3,12);
+        if(picker.time==='30m')score+=diff.label==='Easy'?5:0;else score+=Math.min(steady,200)*.04;
+        if(picker.mood==='steady'){score+=stableLoot?5:0;score-=jackpotLoot?3:0;}
+        else if(jackpotLoot)score+=5;
+        if(picker.pop==='peak'){const contest=Number(f.contestScore)||0;score+=contest<=1.5?7:-Math.max(0,contest-1)*3;}
+        if(sig.tier)score+=sig.thinSpike?-2:sig.tier==='hot'?5:3;
+        return {f,sig,score,steady,diff,marketValue,lead:sig.lead};
+      }).sort((a,b)=>b.score-a.score).slice(0,3);
+      el.innerHTML=choices.map((x,i)=>`<article class="pick-card" onclick="jumpToFarm('open',${farms.indexOf(x.f)})"><span class="pick-rank">#${i+1} ${i===0?'BEST PICK':'PICK'}</span><strong>${escapeHTML(x.f.spot)} · ${escapeHTML(x.f.zone)}</strong><span class="pick-meta">Rating ${Number(x.f.rating).toFixed(1)}/10 · ${escapeHTML(x.diff.label)} HP-based solo · ${Math.round(x.steady)}g/hr steady</span><span class="pick-why">${x.lead&&!x.sig.thinSpike?`${escapeHTML(x.lead.name)} <span class="pick-percent ${x.sig.tier==='hot'?'hot':''}">+${Math.round(x.lead.pct)}%</span> · `:''}${x.marketValue?`Non-BoE market item ${x.marketValue.toFixed(2)}g · `:''}${picker.time==='30m'?'Short-session fit':'Sustained-route fit'} · ${picker.pop==='peak'?'lower competition':'all open-world routes'}${picker.mood==='jackpot'&&getFarmBoeJackpotSignal(x.f).items.length?` · ${renderBoeJackpotSignal(x.f)}`:''}</span></article>`).join('');
+    }
     function jumpToFarm(mode,index){filters={lowContest:false,skinning:false,favs:false,hotPrices:false};selectedItemFilter=null;document.getElementById("searchInput").value="";["btnLowContest","btnSkinning","btnHotPrices"].forEach(id=>document.getElementById(id).classList.remove("active"));showFarmMode(mode==='inst'?'instanced':'open');setTimeout(()=>{const farm=mode==='inst'?instancedFarms[index]:farms[index];let el;if(mode==='inst')el=[...document.querySelectorAll('.instance-card')].find(x=>x.dataset.instanceName===farm?.name);else el=[...document.querySelectorAll('#farmBody tr')].find(x=>farm&&x.textContent.includes(farm.spot));if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('farm-highlight');setTimeout(()=>el.classList.remove('farm-highlight'),3500);}},80);}
     function closePriceModal(){document.getElementById('priceModal').classList.add('hidden');document.body.classList.remove('modal-open');}
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('priceModal').classList.contains('hidden'))closePriceModal();});
@@ -1993,7 +2024,7 @@
       if (!document.getElementById("openWorldPanel").hidden) document.getElementById("farmCount").textContent = `Showing ${list.length} / ${farms.length} farms`;
       const tbody = document.getElementById("farmBody");
       if (list.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="11" class="empty-state">No farms match your current filters.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="10" class="empty-state">No farms match your current filters.</td></tr>';
         return;
       }
       tbody.innerHTML = list.map(f => {
@@ -2017,7 +2048,7 @@
             <td><span class="pill ${pillClass}">${f.type}</span></td>
             <td><strong>${f.zone}</strong></td>
             <td>
-              <div>${f.spot}</div>${renderSurgeBadge(signal)}
+              <div>${f.spot}</div>
               <button class="map-btn" onclick="openMap(${idx})">📍 Map</button>
             </td>
             <td>${linkMobLabel(f.mobs)}</td>
@@ -2032,10 +2063,6 @@
               <div class="mage-note"><strong>❄️</strong> ${f.mageNote}</div>
             </td>
             <td><span class="${f.contestClass}">${f.contest}</span></td>
-            <td style="font-size:0.78rem; color:var(--muted);">
-              <div title="Flight Path"><span class="travel-icon" aria-label="Flight Path">🦅</span> ${f.fp}</div>
-              <div title="Inn"><span class="travel-icon" aria-label="Inn">🍺</span> ${f.inn}</div>
-            </td>
           </tr>
         `;
       }).join("");
@@ -2109,6 +2136,14 @@
 
     function toggleInstanceFav(name,event){event.stopPropagation();instanceFavIds=instanceFavIds.includes(name)?instanceFavIds.filter(x=>x!==name):[...instanceFavIds,name];localStorage.setItem('wowForeverInstanceFavs',JSON.stringify(instanceFavIds));renderInstancedFarms();}
 
+    function instanceLootMarkup(source){
+      let text=String(source||'').replace(/<[^>]*>/g,' ').replace(/\bClass books?:/i,'Class books: ');
+      const books=text.match(/Class books?:\s*([^·]+)/i);let items=[];
+      if(books){items.push(...books[1].split(',').map(x=>x.trim()).filter(Boolean));text=text.replace(books[0],'');}
+      items.push(...text.split(/\s*[·|]\s*|\s+\/\s+/).map(x=>x.trim()).filter(Boolean));
+      const seen=new Set();items=items.map(x=>x.replace(/^[\p{Extended_Pictographic}\uFE0F\u200d\s]+/u,'').trim()).filter(x=>x&&!/^boe(s)?$/i.test(x)&&!seen.has(x.toLowerCase())&&seen.add(x.toLowerCase()));
+      return items.map(item=>`<div class="instance-loot-line"><span class="instance-loot-icon" aria-hidden="true">${lootIconFor(item)}</span><span>${escapeHTML(item)}</span></div>`).join('')||'<div class="instance-loot-line"><span class="instance-loot-icon">📦</span><span>Loot varies by route</span></div>';
+    }
     function renderInstancedFarms() {
       const q=(document.getElementById("searchInput")?.value||"").toLowerCase().trim();
       const list=instancedFarms.filter(f=>{
@@ -2128,10 +2163,10 @@
         return `
         <article class="instance-card ${signal.tier?`price-${signal.tier}`:''}" data-instance-name="${escapeHTML(f.name)}">
           <button class="instance-fav ${instanceFavIds.includes(f.name)?'active':''}" onclick="toggleInstanceFav('${escapeHTML(f.name)}',event)" aria-label="Toggle ${escapeHTML(f.name)} favorite">${instanceFavIds.includes(f.name)?'★':'☆'}</button><div class="card-head"><div><h3>${f.name}</h3><div class="card-zone">${f.zone}</div>${signal.tier?`<div class="card-surge">${renderSurgeBadge(signal)}</div>`:''}</div><span class="card-icon" aria-hidden="true">${f.icon}</span></div>
-          <div class="card-tags"><span class="card-tag level">${f.level}</span><span class="card-tag">${linkMobLabel(f.target)}</span><span class="card-tag ${f.diffClass}">${f.difficulty}</span></div>
+          <div class="card-tags"><span class="card-tag level">${f.level}</span><span class="card-tag ${f.diffClass}">${f.difficulty}</span></div>
           <div class="instance-gold"><strong>${f.gold}</strong><span>${f.goldNote}</span></div>
           <div class="instance-rating"><span class="rating-num">${Number.isInteger(f.rating)?f.rating.toFixed(0):f.rating.toFixed(1)}/10</span><div class="bar-bg" aria-label="Farm rating ${f.rating} out of 10"><div class="bar-fill" style="width:${f.rating * 10}%;background:${f.rating >= 8.5 ? '#4caf50' : f.rating >= 7.8 ? '#56ccf2' : '#e6a23c'}"></div></div><span class="rating-caption">/10 route rating</span></div>
-          <div class="card-detail card-loot"><span class="detail-label">Loot:</span> ${f.loot}${(f.priceItemIds||[]).length ? `<button class="loot-price-btn" data-farm-name="${f.name.replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}" onclick="openInstancePriceBreakdown(this.dataset.farmName)">◈ Item price breakdown <span>${f.priceItemIds.length}</span></button>` : ""}</div>
+          <div class="card-detail card-loot"><span class="detail-label">Loot:</span><div class="instance-loot-lines">${instanceLootMarkup(f.loot)}</div>${(f.priceItemIds||[]).length ? `<button class="loot-price-btn" data-farm-name="${f.name.replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}" onclick="openInstancePriceBreakdown(this.dataset.farmName)">◈ Item price breakdown <span>${f.priceItemIds.length}</span></button>` : ""}</div>
           <div class="card-detail card-caution"><strong>Route note:</strong> ${f.caution}</div>
           <div class="card-guides"><span class="card-guides-label">Video guides</span>${f.guides.map(g => { const query = encodeURIComponent(`${g.creator} ${g.title}`); const href = g.url || `https://www.youtube.com/results?search_query=${query}`; return `<a class="card-guide-link" href="${href}" target="_blank" rel="noopener noreferrer">${g.creator} — “${g.title}” ${g.views ? `<span class="card-guide-views">(${g.views})</span>` : ""}</a>`; }).join("")}</div>
         </article>`;

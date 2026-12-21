@@ -1042,7 +1042,7 @@ window.initExperimentalAtlas=function(){if(root.dataset.initialized==='true')ret
       return lines.length?lines.join(''):'<span class="steady-item loot-mat loot-secondary"><span class="loot-icon" aria-hidden="true">📦</span><span class="steady-name">Steady drops vary by route</span><span class="drop-chance">Always</span></span>';
     }
     function lootIconFor(text){if(/cloth|silk|wool/i.test(text))return '🧶';if(/leather|hide|scale|skin/i.test(text))return '🟩';if(/essence|pearl|stone|rune|crystal/i.test(text))return '💎';if(/elemental|fire|wind|earth|water/i.test(text))return '🔥';if(/gold|silver|vendor|trash|coin|gray/i.test(text))return '🪙';if(/meat|jowl|lung|pincer|brain|gizzard|blood|bone|beast/i.test(text))return '🦴';if(/potion|consumable|firewater/i.test(text))return '🧪';if(/quest|text|cultist|set/i.test(text))return '📜';if(/book|codex|cookbook/i.test(text))return '📘';return '📦';}
-    function lootChanceFor(item,f){const stated=item.match(/~?\s*\d+(?:\.\d+)?\s*%/);if(stated)return stated[0].replace(/\s+/g,'');if(/raw (gold|silver)|vendor(?: trash| loot)?|grays|gray items/i.test(item))return '100%';if(/demonic rune/i.test(item))return '~1–2%';if(/encrypted twilight texts/i.test(item))return '~25%';if(/skin|leather|scale/i.test(item)&&f.skinning)return '100%';if(/ironweb spider silk/i.test(item))return '~14%';if(/leather|scale|hide/i.test(item))return '~8%';if(/cloth|silk|wool|runecloth|felcloth|mageweave/i.test(item))return '~30%';if(/cultist sets/i.test(item))return '~8%';if(/troll sweat|wildvine|timbermaw rep/i.test(item))return '~8%';if(/elemental air|breath of wind/i.test(item))return '~10%';if(/powerful mojo/i.test(item))return '~20%';if(/chests?/i.test(item))return '~2%';if(/essence of (earth|fire|water)|living essence/i.test(item))return '~5%';if(/heart of fire|elemental (earth|fire)/i.test(item))return '~10–18%';if(/scourgestone/i.test(item))return '~15%';if(/herbs? \/ ore/i.test(item))return '~8–15%';if(/pearl|clam/i.test(item))return '~1–5%';return '~8–15%';}
+    function lootChanceFor(item,f){const stated=item.match(/~?\s*\d+(?:[–-]\d+)?(?:\.\d+)?\s*%/);if(stated)return stated[0].replace(/\s+/g,'');if(/raw (gold|silver)|vendor(?: trash| loot)?|grays|gray items/i.test(item))return '100%';if(/demonic rune/i.test(item))return '~1–2%';if(/encrypted twilight texts/i.test(item))return '~25%';if(/skin|leather|scale/i.test(item)&&f.skinning)return '100%';if(/ironweb spider silk/i.test(item))return '~14%';if(/leather|scale|hide/i.test(item))return '~8%';if(/cloth|silk|wool|runecloth|felcloth|mageweave/i.test(item))return '~30%';if(/cultist sets/i.test(item))return '~8%';if(/troll sweat|wildvine|timbermaw rep/i.test(item))return '~8%';if(/elemental air|breath of wind/i.test(item))return '~10%';if(/powerful mojo/i.test(item))return '~20%';if(/chests?/i.test(item))return '~2%';if(/essence of (earth|fire|water)|living essence/i.test(item))return '~5%';if(/heart of fire|elemental (earth|fire)/i.test(item))return '~10–18%';if(/scourgestone/i.test(item))return '~15%';if(/herbs? \/ ore/i.test(item))return '~8–15%';if(/pearl|clam/i.test(item))return '~1–5%';return '~8–15%';}
     function genericJackpotMarkup(f){const box=document.createElement('div');box.innerHTML=f.loot||'';return [...box.children].filter(n=>/world\s+boe\s+epics?\s*\(\s*\d{2}\s*[–-]\s*\d{2}\s*\)/i.test(n.textContent||'')).map(n=>`<span class="jackpot-generic">🟣 ${escapeHTML((n.textContent||'').replace(/^[\p{Extended_Pictographic}\uFE0F\u200d\s]+/u,'').trim())}</span>`).join('');}
     function decorateLootNode(node){const text=(node.textContent||'').trim();if(!node.querySelector('.loot-icon')){let icon='📦';if(/cloth|silk/i.test(text))icon='🧶';else if(/leather|hide|scale/i.test(text))icon='🟩';else if(/essence|pearl|stone|rune|crystal/i.test(text))icon='💎';else if(/elemental|fire|wind|earth|water/i.test(text))icon='🔥';else if(/gold|silver|vendor|trash|coin/i.test(text))icon='🪙';else if(/meat|jowl|lung|pincer|brain|gizzard|blood|bone|beast/i.test(text))icon='🦴';else if(/potion|consumable|firewater/i.test(text))icon='🧪';else if(/quest|text/i.test(text))icon='📜';node.innerHTML=`<span class="loot-icon" aria-hidden="true">${icon}</span> ${node.innerHTML}`;}if(/cloth|leather|hide|scale|silk|essence|elemental|quest|rune|stone|pearl|mojo/i.test(text))node.classList.add('loot-mat');return node;}
     function recipeDropChance(f,name){
@@ -1104,6 +1104,8 @@ window.initExperimentalAtlas=function(){if(root.dataset.initialized==='true')ret
       '8153':{name:'Wildvine'},
       '8167':{name:'Turtle Scale'},
       '8170':{name:'Rugged Leather'},
+      '8171':{name:'Rugged Hide'},
+      '3712':{name:'Turtle Meat'},
       '8391':{name:'Snickerfang Jowl'},
       '8392':{name:'Blasted Boar Lung'},
       '8393':{name:'Scorpok Pincer'},
@@ -1140,7 +1142,10 @@ window.initExperimentalAtlas=function(){if(root.dataset.initialized==='true')ret
       '18364':{name:'The Emerald Dream'},
       '18401':{name:"Nostro's Compendium of Dragon Slaying"},
       '19933':{name:'Glowing Scorpid Blood'},
-      '284871':{name:'Recipe: Transmute Legionite'}
+      '284871':{name:'Recipe: Transmute Legionite'},
+      'wf-fel-hide':{name:'Fel Hide'},
+      'wf-fel-leather':{name:'Fel Leather'},
+      'wf-stag-meat':{name:'Stag Meat'}
     };
     function farmItemNameFromLoot(f,id){
       if(!f?.loot||typeof document==='undefined')return '';
@@ -1168,7 +1173,7 @@ window.initExperimentalAtlas=function(){if(root.dataset.initialized==='true')ret
       document.getElementById('priceModalSub').textContent=`Current item prices · ${priceData.market?.label||'EU Normal Alliance'} · Updated ${when}`;
       const body=document.getElementById('priceModalBody');
       if(!rows.length){body.innerHTML='<div class="price-empty">No individually priced auction-house items are named in this farm’s tracked drops.</div>';}
-      else body.innerHTML=`<div class="price-table-wrap"><table class="item-price-table"><colgroup><col style="width:40%"><col style="width:21%"><col style="width:21%"><col style="width:18%"></colgroup><thead><tr><th>Tracked jackpot item</th><th>Current AH*</th><th>7-day median</th><th>Trend</th></tr></thead><tbody>${rows.map(({id,it})=>{const live=it.minBuyoutGold,avg=it.baseline7dGold;let change=null,cls='steady',label='Unavailable';if(live!==null&&live!==undefined&&avg!==null&&avg!==undefined&&Number.isFinite(Number(live))&&Number(live)>0&&Number.isFinite(Number(avg))&&Number(avg)>0){change=(Number(live)-Number(avg))/Number(avg)*100;label=`${change>0?'+':''}${Math.round(change)}%`;cls=change>3?'up':change< -3?'down':'steady';}const qty=Number(it.quantity)||0,low=qty>0&&qty<=3&&change!==null&&change>=15,median30=Number(it.median30dGold)||0,now=Number(live)||0;const decision=median30>=.25&&now>=median30*1.15&&qty>0?'<span class="sell-tag sell-now">Sell Now</span>':median30>=.25&&now<=median30*.82?'<span class="sell-tag hold-bank">Hold / Bank</span>':'';const history=Array.isArray(it.history)?it.history:[];let vals=history.length>=2?history.map(x=>Number(typeof x==='number'?x:x.p)): [Number(it.median30dGold),Number(it.baseline7dGold),Number(live)];vals=vals.filter(x=>Number.isFinite(x)&&x>0);const spark=vals.length>=2?renderSparkline(vals,history.length>=2?'14 daily snapshots':'30d · 7d · Now'):'';const itemLink=`<a class="item-name" href="https://www.wowhead.com/classic/item=${encodeURIComponent(id)}" target="_blank" rel="noopener noreferrer" title="View ${escapeHTML(it.name)} on Wowhead">${escapeHTML(it.name)}</a>`;const supply=qty?`${qty.toLocaleString()} listed${low?' · ⚠ Thin':''}`:(it.snapshotMissing?'No snapshot listing data':'No active listings');return `<tr><td>${itemLink}<span class="supply-note ${low?'thin':''}">${supply}</span>${spark}</td><td>${formatUnitPrice(live)}${decision}</td><td>${formatUnitPrice(avg)}</td><td><span class="item-trend ${cls}">${label}</span></td></tr>`;}).join('')}</tbody></table></div><p class="price-footnote">*Current AH is the snapshot’s min buyout. 7-day median is a separate reference; trend compares these item prices only.</p>`;
+      else body.innerHTML=`<div class="price-table-wrap"><table class="item-price-table"><colgroup><col style="width:40%"><col style="width:21%"><col style="width:21%"><col style="width:18%"></colgroup><thead><tr><th>Tracked jackpot item</th><th>Current AH*</th><th>7-day median</th><th>Trend</th></tr></thead><tbody>${rows.map(({id,it})=>{const live=it.minBuyoutGold,avg=it.baseline7dGold;let change=null,cls='steady',label='Unavailable';if(live!==null&&live!==undefined&&avg!==null&&avg!==undefined&&Number.isFinite(Number(live))&&Number(live)>0&&Number.isFinite(Number(avg))&&Number(avg)>0){change=(Number(live)-Number(avg))/Number(avg)*100;label=`${change>0?'+':''}${Math.round(change)}%`;cls=change>3?'up':change< -3?'down':'steady';}const qty=Number(it.quantity)||0,low=qty>0&&qty<=3&&change!==null&&change>=15,median30=Number(it.median30dGold)||0,now=Number(live)||0;const decision=median30>=.25&&now>=median30*1.15&&qty>0?'<span class="sell-tag sell-now">Sell Now</span>':median30>=.25&&now<=median30*.82?'<span class="sell-tag hold-bank">Hold / Bank</span>':'';const history=Array.isArray(it.history)?it.history:[];let vals=history.length>=2?history.map(x=>Number(typeof x==='number'?x:x.p)): [Number(it.median30dGold),Number(it.baseline7dGold),Number(live)];vals=vals.filter(x=>Number.isFinite(x)&&x>0);const spark=vals.length>=2?renderSparkline(vals,history.length>=2?'14 daily snapshots':'30d · 7d · Now'):'';const itemLink=id.startsWith("wf-")?`<span class="item-name" title="WoW Forever custom item; no standard item-page ID">${escapeHTML(it.name)}</span>`:`<a class="item-name" href="https://www.wowhead.com/classic/item=${encodeURIComponent(id)}" target="_blank" rel="noopener noreferrer" title="View ${escapeHTML(it.name)} on Wowhead">${escapeHTML(it.name)}</a>`;const supply=qty?`${qty.toLocaleString()} listed${low?' · ⚠ Thin':''}`:(it.snapshotMissing?'No snapshot listing data':'No active listings');return `<tr><td>${itemLink}<span class="supply-note ${low?'thin':''}">${supply}</span>${spark}</td><td>${formatUnitPrice(live)}${decision}</td><td>${formatUnitPrice(avg)}</td><td><span class="item-trend ${cls}">${label}</span></td></tr>`;}).join('')}</tbody></table></div><p class="price-footnote">*Current AH is the snapshot’s min buyout. 7-day median is a separate reference; trend compares these item prices only.</p>`;
       document.getElementById('priceModal').classList.remove('hidden');document.body.classList.add('modal-open');document.querySelector('#priceModal .close-btn').focus();
     }
     function renderSparkline(values,label){if(values.length<2)return '';const w=92,h=18,pad=2,lo=Math.min(...values),hi=Math.max(...values),span=hi-lo||1;const pts=values.map((v,i)=>`${pad+i*(w-2*pad)/(values.length-1)},${h-pad-(v-lo)*(h-2*pad)/span}`).join(' ');return `<svg class="item-spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" role="img" aria-label="${label}"><polyline points="${pts}" fill="none" stroke="#c89b3c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${w-pad}" cy="${h-pad-(values.at(-1)-lo)*(h-2*pad)/span}" r="2" fill="#f0cf78"/></svg><span class="spark-label">${label}</span>`;}
@@ -2364,7 +2369,49 @@ let picker={time:'30m',mood:'steady',pop:'peak'};
     "fpY": 59,
     "fpName": "Light's Hope",
     "formulaDropRate": 0.005
-  }
+  },
+  {
+  "id": "hyjal-cradle-tortolla",
+  "priceItemIds": [
+    "wf-fel-hide",
+    "wf-fel-leather",
+    8170,
+    8171,
+    3712,
+    "wf-stag-meat",
+    7973,
+    13926
+  ],
+  "rating": 7.8,
+  "type": "Single Target",
+  "zone": "Mount Hyjal",
+  "spot": "Cradle of Tortolla (~35, 48)",
+  "mobs": "Child of Tortolla (Lvl 56–58, neutral, instant/chain respawns around the pond) & Predatory Hyjal Stag (Lvl 56–57, hostile, small aggro radius, fast respawns)",
+  "levelMin": 56,
+  "levelMax": 58,
+  "skinning": true,
+  "steadyGold": 67.5,
+  "jackpot": "Moderate",
+  "loot": "<span class=\"loot-mat\">🧶 Fel Hide (Skinned · ~2–5% low drop rate)</span><span class=\"loot-mat\">🧶 Fel Leather (Skinned · drop chance not specified)</span><span class=\"loot-mat\">🧶 Rugged Leather (Skinned · drop chance not specified)</span><span class=\"loot-mat\">🧶 Rugged Hide (Skinned · drop chance not specified)</span><span class=\"loot-mat\">🍖 Turtle Meat (Cooking · drop chance not specified)</span><span class=\"loot-mat\">🍖 Stag Meat (Cooking · drop chance not specified)</span><span class=\"loot-mat\">🦪 Big-mouth Clam (Child of Tortolla · drop chance not specified)</span><span class=\"loot-mat\">🟡 Golden Pearl chance (from clams · drop chance not specified)</span>",
+  "spawns": "Pond loop · instant/chain respawns on Child of Tortolla · fast respawns on stags",
+  "mageNote": "~50–85g/hr depending on Fel Hide price; volatile and trending up ~4–7g. Easy Frost Mage route farmed on a level 60 Frost Mage. Fel Hide is used in epic Leatherworking crafts and Forceful/Mystic Rugged Armor Kits; Stag Meat is used in a new WoW Forever cooking recipe. <a href=\"https://www.youtube.com/watch?v=paQ1yIrQMns\" target=\"_blank\" rel=\"noopener noreferrer\">▶ Video guide</a>",
+  "contest": "Unknown",
+  "contestClass": "contest-mod",
+  "contestScore": 2,
+  "fp": "Cradle of Tortolla (farm location)",
+  "inn": "No inn / service details verified for this custom zone",
+  "vendor": "No nearby vendor or repair location verified for this custom zone.",
+  "x": 35,
+  "y": 48,
+  "rx": 8,
+  "ry": 8,
+  "fpX": 35,
+  "fpY": 48,
+  "fpName": "Cradle",
+  "difficultyOverride": "Easy",
+  "difficultyReason": "Neutral turtles with instant/chain respawns; hostile stags have a small aggro radius and fast respawns. Frost Mage-friendly route.",
+  "videoUrl": "https://www.youtube.com/watch?v=paQ1yIrQMns"
+}
 ];
 
     let currentType = "All";
@@ -2428,6 +2475,7 @@ let picker={time:'30m',mood:'steady',pop:'peak'};
 
     // HP-based solo difficulty; includes Frost Mage viability and dangerous caster/CC mechanics.
     function getSoloDifficulty(farm) {
+      if(farm.difficultyOverride){const labels={Easy:'easy',Medium:'medium',High:'hard','Very High':'very-high',Extreme:'extreme'};return {label:farm.difficultyOverride,className:labels[farm.difficultyOverride]||'medium',reason:farm.difficultyReason||'Farm-specific difficulty assessment'};}
       const names=String(farm.mobs||'').split(/[,/·→&]+/).map(x=>x.trim().replace(/\s*\([^)]*\)/g,'')).filter(Boolean);
       const hp=names.map(name=>{const id=MOB_IDS[name];return id?hpNumericRange(NPC_HP_BY_ID[id]).at(-1)||0:0;}).filter(Boolean);const maxHp=hp.length?Math.max(...hp):0;
       const elite=farm.type==='Elites',mechanics=/caster|cast|heal|silence|fear|hex|immune|flee|lightning|mana burn|spell|shadow bolt|immolate|counterspell/i.test(farm.mageNote||'');let label,cls;

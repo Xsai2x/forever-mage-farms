@@ -6,347 +6,515 @@
     "ruleset": "normal",
     "faction": "alliance"
   },
-  "capturedAt": "2026-12-21T10:02:32Z",
-  "generatedAt": "2026-12-21T10:50:53.829Z",
+  "capturedAt": "2026-12-18T17:02:50Z",
+  "generatedAt": "2026-12-18T17:59:09.705Z",
   "source": "wow.gg live EU Normal Alliance market, supplemented by ahprice.com",
   "units": "gold",
-  "ahpriceStatus": "queried in 2 batch(es); 86 True Values; 0 missing-market floors supplied; response as of 2026-12-21T10:50:53Z, 2026-12-21T10:50:53Z",
+  "ahpriceStatus": "queried in 2 batch(es); 86 True Values; 3 missing-market floors supplied; response as of 2026-12-18T17:59:08Z, 2026-12-18T17:59:09Z",
   "items": {
     "871": {
       "id": 871,
       "name": "Flurry Axe",
-      "quantity": 4,
-      "liveGold": 439,
-      "minBuyoutGold": 479.9999,
-      "medianGold": 490.9999,
-      "baseline7dGold": 448.9898,
-      "median30dGold": 339.0098,
+      "quantity": 14,
+      "liveGold": 465,
+      "minBuyoutGold": 480,
+      "medianGold": 480,
+      "baseline7dGold": 435,
+      "median30dGold": 315.99,
       "pricingNote": "ahprice.com True Value reference",
-      "ahpriceTrueValueGold": 439
+      "ahpriceTrueValueGold": 465,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 465
+        }
+      ]
     },
     "1520": {
       "id": 1520,
       "name": "Troll Sweat",
-      "quantity": 251,
-      "liveGold": 0.0071,
-      "minBuyoutGold": 0.0071,
-      "medianGold": 0.0071,
-      "baseline7dGold": 0.0071,
-      "median30dGold": 0.0071,
+      "quantity": 179,
+      "liveGold": 0.01,
+      "minBuyoutGold": 0.01,
+      "medianGold": 0.01,
+      "baseline7dGold": 0.01,
+      "median30dGold": 0.01,
       "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 0.0071
+      "ahpriceTrueValueGold": 0.01,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 0.01
+        }
+      ]
     },
     "1529": {
       "id": 1529,
       "name": "Jade",
-      "quantity": 738,
-      "liveGold": 0.0936,
-      "minBuyoutGold": 0.0936,
-      "medianGold": 0.0955,
-      "baseline7dGold": 0.1018,
-      "median30dGold": 0.123,
+      "quantity": 1010,
+      "liveGold": 0.08,
+      "minBuyoutGold": 0.08,
+      "medianGold": 0.09,
+      "baseline7dGold": 0.12,
+      "median30dGold": 0.12,
       "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 0.083
+      "ahpriceTrueValueGold": 0.08,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 0.08
+        }
+      ]
     },
     "1710": {
       "id": 1710,
       "name": "Greater Healing Potion",
-      "quantity": 288,
-      "liveGold": 0.0189,
-      "minBuyoutGold": 0.0189,
-      "medianGold": 0.0214,
-      "baseline7dGold": 0.0255,
-      "median30dGold": 0.0274,
+      "quantity": 805,
+      "liveGold": 0.02,
+      "minBuyoutGold": 0.02,
+      "medianGold": 0.02,
+      "baseline7dGold": 0.03,
+      "median30dGold": 0.03,
       "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 0.0199
+      "ahpriceTrueValueGold": 0.02,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 0.02
+        }
+      ]
     },
     "2447": {
       "id": 2447,
       "name": "Peacebloom",
-      "quantity": 25289,
-      "liveGold": 0.0012,
-      "minBuyoutGold": 0.0012,
-      "medianGold": 0.0015,
-      "baseline7dGold": 0.0055,
-      "median30dGold": 0.009,
-      "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 0.0013
+      "quantity": 31175,
+      "liveGold": 0.0026,
+      "minBuyoutGold": 0.0026,
+      "medianGold": 0.01,
+      "baseline7dGold": 0,
+      "median30dGold": 0.01,
+      "pricingNote": "wow.gg min buyout (sub-gold copper precision)",
+      "ahpriceTrueValueGold": 0,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 0.0026
+        }
+      ]
     },
     "2589": {
       "id": 2589,
       "name": "Linen Cloth",
-      "quantity": 13727,
-      "liveGold": 0.0015,
-      "minBuyoutGold": 0.0015,
-      "medianGold": 0.0026,
-      "baseline7dGold": 0.0026,
-      "median30dGold": 0.003,
-      "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 0.0019
+      "quantity": 22562,
+      "liveGold": 0.0021,
+      "minBuyoutGold": 0.0021,
+      "medianGold": 0,
+      "baseline7dGold": 0,
+      "median30dGold": 0,
+      "pricingNote": "wow.gg min buyout (sub-gold copper precision)",
+      "ahpriceTrueValueGold": 0,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 0.0021
+        }
+      ]
     },
     "2592": {
       "id": 2592,
       "name": "Wool Cloth",
-      "quantity": 5897,
-      "liveGold": 0.013,
-      "minBuyoutGold": 0.013,
-      "medianGold": 0.013,
-      "baseline7dGold": 0.0129,
-      "median30dGold": 0.0145,
+      "quantity": 21172,
+      "liveGold": 0.01,
+      "minBuyoutGold": 0.01,
+      "medianGold": 0.01,
+      "baseline7dGold": 0.01,
+      "median30dGold": 0.01,
       "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 0.0114
+      "ahpriceTrueValueGold": 0.01,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 0.01
+        }
+      ]
     },
     "2772": {
       "id": 2772,
       "name": "Iron Ore",
-      "quantity": 2222,
-      "liveGold": 0.0359,
-      "minBuyoutGold": 0.0359,
-      "medianGold": 0.0374,
-      "baseline7dGold": 0.0389,
-      "median30dGold": 0.038,
-      "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 0.0342
-    },
-    "2775": {
-      "id": 2775,
-      "name": "Silver Ore",
-      "quantity": 1239,
-      "liveGold": 0.0849,
-      "minBuyoutGold": 0.0849,
-      "medianGold": 0.0911,
-      "baseline7dGold": 0.0917,
-      "median30dGold": 0.0894,
-      "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 0.0809
-    },
-    "3356": {
-      "id": 3356,
-      "name": "Kingsblood",
-      "quantity": 14421,
-      "liveGold": 0.0064,
-      "minBuyoutGold": 0.0064,
-      "medianGold": 0.009,
-      "baseline7dGold": 0.0375,
-      "median30dGold": 0.0246,
-      "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 0.008
-    },
-    "3357": {
-      "id": 3357,
-      "name": "Liferoot",
-      "quantity": 5156,
-      "liveGold": 0.0135,
-      "minBuyoutGold": 0.0135,
-      "medianGold": 0.0177,
-      "baseline7dGold": 0.033,
-      "median30dGold": 0.039,
-      "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 0.0114
-    },
-    "3820": {
-      "id": 3820,
-      "name": "Stranglekelp",
-      "quantity": 2135,
-      "liveGold": 0.0136,
-      "minBuyoutGold": 0.0136,
-      "medianGold": 0.0142,
-      "baseline7dGold": 0.0199,
-      "median30dGold": 0.0248,
-      "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 0.0125
-    },
-    "3821": {
-      "id": 3821,
-      "name": "Goldthorn",
-      "quantity": 3553,
-      "liveGold": 0.0309,
-      "minBuyoutGold": 0.0309,
-      "medianGold": 0.0337,
-      "baseline7dGold": 0.0536,
-      "median30dGold": 0.0669,
-      "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 0.027
-    },
-    "4304": {
-      "id": 4304,
-      "name": "Thick Leather",
-      "quantity": 10271,
-      "liveGold": 0.0518,
-      "minBuyoutGold": 0.0518,
-      "medianGold": 0.0538,
-      "baseline7dGold": 0.0533,
-      "median30dGold": 0.0676,
-      "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 0.048
-    },
-    "4306": {
-      "id": 4306,
-      "name": "Silk Cloth",
-      "quantity": 14176,
-      "liveGold": 0.02,
-      "minBuyoutGold": 0.02,
-      "medianGold": 0.021,
-      "baseline7dGold": 0.021,
-      "median30dGold": 0.0212,
-      "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 0.0195
-    },
-    "4338": {
-      "id": 4338,
-      "name": "Mageweave Cloth",
-      "quantity": 10384,
-      "liveGold": 0.0472,
-      "minBuyoutGold": 0.0472,
-      "medianGold": 0.0495,
-      "baseline7dGold": 0.05,
-      "median30dGold": 0.055,
-      "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 0.0454
-    },
-    "6037": {
-      "id": 6037,
-      "name": "Truesilver Bar",
-      "quantity": 194,
-      "liveGold": 0.24,
-      "minBuyoutGold": 0.24,
-      "medianGold": 0.2511,
-      "baseline7dGold": 0.2383,
-      "median30dGold": 0.222,
-      "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 0.23
-    },
-    "7067": {
-      "id": 7067,
-      "name": "Elemental Earth",
-      "quantity": 851,
-      "liveGold": 0.878,
-      "minBuyoutGold": 0.878,
-      "medianGold": 0.8798,
-      "baseline7dGold": 0.8697,
-      "median30dGold": 0.5505,
-      "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 0.7933
-    },
-    "7068": {
-      "id": 7068,
-      "name": "Elemental Fire",
-      "quantity": 1672,
-      "liveGold": 0.1296,
-      "minBuyoutGold": 0.1296,
-      "medianGold": 0.1395,
-      "baseline7dGold": 0.2699,
-      "median30dGold": 0.5495,
-      "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 0.13
-    },
-    "7069": {
-      "id": 7069,
-      "name": "Elemental Air",
-      "quantity": 236,
-      "liveGold": 1.8,
-      "minBuyoutGold": 1.8,
-      "medianGold": 1.9,
-      "baseline7dGold": 1.4999,
-      "median30dGold": 0.8549,
-      "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 1.5096
-    },
-    "7076": {
-      "id": 7076,
-      "name": "Essence of Earth",
-      "quantity": 289,
-      "liveGold": 1.6494,
-      "minBuyoutGold": 1.6494,
-      "medianGold": 1.7,
-      "baseline7dGold": 1.68,
-      "median30dGold": 3.1,
-      "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 1.6313
-    },
-    "7077": {
-      "id": 7077,
-      "name": "Heart of Fire",
-      "quantity": 1190,
-      "liveGold": 0.8499,
-      "minBuyoutGold": 0.8499,
-      "medianGold": 0.9001,
-      "baseline7dGold": 0.8577,
-      "median30dGold": 0.93,
-      "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 0.7714
-    },
-    "7078": {
-      "id": 7078,
-      "name": "Essence of Fire",
-      "quantity": 462,
-      "liveGold": 0.3809,
-      "minBuyoutGold": 0.3809,
-      "medianGold": 0.6498,
-      "baseline7dGold": 0.447,
-      "median30dGold": 0.9289,
-      "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 0.34
-    },
-    "7080": {
-      "id": 7080,
-      "name": "Essence of Water",
-      "quantity": 341,
-      "liveGold": 3.88,
-      "minBuyoutGold": 3.88,
-      "medianGold": 4.1398,
-      "baseline7dGold": 3.9785,
-      "median30dGold": 5.1661,
-      "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 3.888
-    },
-    "7081": {
-      "id": 7081,
-      "name": "Breath of Wind",
-      "quantity": 586,
-      "liveGold": 0.0809,
-      "minBuyoutGold": 0.0809,
-      "medianGold": 0.09,
-      "baseline7dGold": 0.1566,
-      "median30dGold": 0.1531,
-      "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 0.0889
-    },
-    "7912": {
-      "id": 7912,
-      "name": "Solid Stone",
-      "quantity": 4425,
-      "liveGold": 0.0178,
-      "minBuyoutGold": 0.0178,
-      "medianGold": 0.0198,
-      "baseline7dGold": 0.018,
-      "median30dGold": 0.0186,
-      "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 0.0153
-    },
-    "7971": {
-      "id": 7971,
-      "name": "Black Pearl",
-      "quantity": 888,
-      "liveGold": 0.166,
-      "minBuyoutGold": 0.166,
-      "medianGold": 0.1695,
-      "baseline7dGold": 0.136,
-      "median30dGold": 0.1369,
-      "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 0.119
-    },
-    "7972": {
-      "id": 7972,
-      "name": "Ichor of Undeath",
-      "quantity": 814,
-      "liveGold": 0.0398,
-      "minBuyoutGold": 0.0398,
+      "quantity": 6752,
+      "liveGold": 0.03,
+      "minBuyoutGold": 0.03,
       "medianGold": 0.04,
       "baseline7dGold": 0.04,
       "median30dGold": 0.04,
       "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 0.04
+      "ahpriceTrueValueGold": 0.04,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 0.03
+        }
+      ]
+    },
+    "2775": {
+      "id": 2775,
+      "name": "Silver Ore",
+      "quantity": 1332,
+      "liveGold": 0.08,
+      "minBuyoutGold": 0.08,
+      "medianGold": 0.08,
+      "baseline7dGold": 0.09,
+      "median30dGold": 0.09,
+      "pricingNote": "min buyout",
+      "ahpriceTrueValueGold": 0.08,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 0.08
+        }
+      ]
+    },
+    "3356": {
+      "id": 3356,
+      "name": "Kingsblood",
+      "quantity": 10047,
+      "liveGold": 0.02,
+      "minBuyoutGold": 0.02,
+      "medianGold": 0.02,
+      "baseline7dGold": 0.04,
+      "median30dGold": 0.02,
+      "pricingNote": "min buyout",
+      "ahpriceTrueValueGold": 0.03,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 0.02
+        }
+      ]
+    },
+    "3357": {
+      "id": 3357,
+      "name": "Liferoot",
+      "quantity": 9835,
+      "liveGold": 0.01,
+      "minBuyoutGold": 0.01,
+      "medianGold": 0.02,
+      "baseline7dGold": 0.04,
+      "median30dGold": 0.04,
+      "pricingNote": "min buyout",
+      "ahpriceTrueValueGold": 0.03,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 0.01
+        }
+      ]
+    },
+    "3820": {
+      "id": 3820,
+      "name": "Stranglekelp",
+      "quantity": 5090,
+      "liveGold": 0.01,
+      "minBuyoutGold": 0.01,
+      "medianGold": 0.02,
+      "baseline7dGold": 0.02,
+      "median30dGold": 0.02,
+      "pricingNote": "min buyout",
+      "ahpriceTrueValueGold": 0.02,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 0.01
+        }
+      ]
+    },
+    "3821": {
+      "id": 3821,
+      "name": "Goldthorn",
+      "quantity": 8093,
+      "liveGold": 0.02,
+      "minBuyoutGold": 0.02,
+      "medianGold": 0.04,
+      "baseline7dGold": 0.07,
+      "median30dGold": 0.07,
+      "pricingNote": "min buyout",
+      "ahpriceTrueValueGold": 0.05,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 0.02
+        }
+      ]
+    },
+    "4304": {
+      "id": 4304,
+      "name": "Thick Leather",
+      "quantity": 8697,
+      "liveGold": 0.04,
+      "minBuyoutGold": 0.04,
+      "medianGold": 0.05,
+      "baseline7dGold": 0.06,
+      "median30dGold": 0.07,
+      "pricingNote": "min buyout",
+      "ahpriceTrueValueGold": 0.05,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 0.04
+        }
+      ]
+    },
+    "4306": {
+      "id": 4306,
+      "name": "Silk Cloth",
+      "quantity": 16316,
+      "liveGold": 0.02,
+      "minBuyoutGold": 0.02,
+      "medianGold": 0.02,
+      "baseline7dGold": 0.02,
+      "median30dGold": 0.02,
+      "pricingNote": "min buyout",
+      "ahpriceTrueValueGold": 0.02,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 0.02
+        }
+      ]
+    },
+    "4338": {
+      "id": 4338,
+      "name": "Mageweave Cloth",
+      "quantity": 14519,
+      "liveGold": 0.04,
+      "minBuyoutGold": 0.04,
+      "medianGold": 0.05,
+      "baseline7dGold": 0.05,
+      "median30dGold": 0.06,
+      "pricingNote": "min buyout",
+      "ahpriceTrueValueGold": 0.05,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 0.04
+        }
+      ]
+    },
+    "6037": {
+      "id": 6037,
+      "name": "Truesilver Bar",
+      "quantity": 1211,
+      "liveGold": 0.22,
+      "minBuyoutGold": 0.22,
+      "medianGold": 0.23,
+      "baseline7dGold": 0.24,
+      "median30dGold": 0.2,
+      "pricingNote": "min buyout",
+      "ahpriceTrueValueGold": 0.21,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 0.22
+        }
+      ]
+    },
+    "7067": {
+      "id": 7067,
+      "name": "Elemental Earth",
+      "quantity": 1930,
+      "liveGold": 0.71,
+      "minBuyoutGold": 0.71,
+      "medianGold": 0.79,
+      "baseline7dGold": 0.73,
+      "median30dGold": 0.5,
+      "pricingNote": "min buyout",
+      "ahpriceTrueValueGold": 0.72,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 0.71
+        }
+      ]
+    },
+    "7068": {
+      "id": 7068,
+      "name": "Elemental Fire",
+      "quantity": 2487,
+      "liveGold": 0.18,
+      "minBuyoutGold": 0.18,
+      "medianGold": 0.25,
+      "baseline7dGold": 0.35,
+      "median30dGold": 0.55,
+      "pricingNote": "min buyout",
+      "ahpriceTrueValueGold": 0.2,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 0.18
+        }
+      ]
+    },
+    "7069": {
+      "id": 7069,
+      "name": "Elemental Air",
+      "quantity": 685,
+      "liveGold": 1.15,
+      "minBuyoutGold": 1.15,
+      "medianGold": 1.25,
+      "baseline7dGold": 1.29,
+      "median30dGold": 0.84,
+      "pricingNote": "min buyout",
+      "ahpriceTrueValueGold": 1.28,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 1.15
+        }
+      ]
+    },
+    "7076": {
+      "id": 7076,
+      "name": "Essence of Earth",
+      "quantity": 1143,
+      "liveGold": 1.52,
+      "minBuyoutGold": 1.52,
+      "medianGold": 1.64,
+      "baseline7dGold": 1.8,
+      "median30dGold": 3.53,
+      "pricingNote": "min buyout",
+      "ahpriceTrueValueGold": 1.5,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 1.52
+        }
+      ]
+    },
+    "7077": {
+      "id": 7077,
+      "name": "Heart of Fire",
+      "quantity": 470,
+      "liveGold": 0.85,
+      "minBuyoutGold": 0.85,
+      "medianGold": 0.95,
+      "baseline7dGold": 0.84,
+      "median30dGold": 0.93,
+      "pricingNote": "min buyout",
+      "ahpriceTrueValueGold": 0.78,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 0.85
+        }
+      ]
+    },
+    "7078": {
+      "id": 7078,
+      "name": "Essence of Fire",
+      "quantity": 1836,
+      "liveGold": 0.31,
+      "minBuyoutGold": 0.31,
+      "medianGold": 0.63,
+      "baseline7dGold": 0.45,
+      "median30dGold": 0.98,
+      "pricingNote": "min buyout",
+      "ahpriceTrueValueGold": 0.35,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 0.31
+        }
+      ]
+    },
+    "7080": {
+      "id": 7080,
+      "name": "Essence of Water",
+      "quantity": 482,
+      "liveGold": 3.7,
+      "minBuyoutGold": 3.7,
+      "medianGold": 3.76,
+      "baseline7dGold": 3.93,
+      "median30dGold": 5.11,
+      "pricingNote": "min buyout",
+      "ahpriceTrueValueGold": 3.63,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 3.7
+        }
+      ]
+    },
+    "7081": {
+      "id": 7081,
+      "name": "Breath of Wind",
+      "quantity": 829,
+      "liveGold": 0.14,
+      "minBuyoutGold": 0.14,
+      "medianGold": 0.15,
+      "baseline7dGold": 0.19,
+      "median30dGold": 0.17,
+      "pricingNote": "min buyout",
+      "ahpriceTrueValueGold": 0.14,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 0.14
+        }
+      ]
+    },
+    "7912": {
+      "id": 7912,
+      "name": "Solid Stone",
+      "quantity": 4629,
+      "liveGold": 0.02,
+      "minBuyoutGold": 0.02,
+      "medianGold": 0.02,
+      "baseline7dGold": 0.02,
+      "median30dGold": 0.02,
+      "pricingNote": "min buyout",
+      "ahpriceTrueValueGold": 0.01,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 0.02
+        }
+      ]
+    },
+    "7971": {
+      "id": 7971,
+      "name": "Black Pearl",
+      "quantity": 289,
+      "liveGold": 0.11,
+      "minBuyoutGold": 0.11,
+      "medianGold": 0.13,
+      "baseline7dGold": 0.15,
+      "median30dGold": 0.14,
+      "pricingNote": "min buyout",
+      "ahpriceTrueValueGold": 0.12,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 0.11
+        }
+      ]
+    },
+    "7972": {
+      "id": 7972,
+      "name": "Ichor of Undeath",
+      "quantity": 2094,
+      "liveGold": 0.04,
+      "minBuyoutGold": 0.04,
+      "medianGold": 0.04,
+      "baseline7dGold": 0.04,
+      "median30dGold": 0.04,
+      "pricingNote": "min buyout",
+      "ahpriceTrueValueGold": 0.04,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 0.04
+        }
+      ]
     },
     "7973": {
       "id": 7973,
@@ -357,703 +525,1052 @@
       "medianGold": null,
       "baseline7dGold": null,
       "median30dGold": null,
-      "pricingNote": "not in official item index or wow.gg market snapshot"
+      "pricingNote": "not in official item index or wow.gg market snapshot",
+      "history": []
     },
     "8150": {
       "id": 8150,
       "name": "Deeprock Salt",
-      "quantity": 328,
-      "liveGold": 0.0865,
-      "minBuyoutGold": 0.1077,
-      "medianGold": 0.1083,
-      "baseline7dGold": 0.047,
-      "median30dGold": 0.0476,
-      "pricingNote": "protected blend of min buyout and 7d median",
-      "ahpriceTrueValueGold": 0.0367
+      "quantity": 1405,
+      "liveGold": 0.04,
+      "minBuyoutGold": 0.04,
+      "medianGold": 0.04,
+      "baseline7dGold": 0.05,
+      "median30dGold": 0.05,
+      "pricingNote": "min buyout",
+      "ahpriceTrueValueGold": 0.04,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 0.04
+        }
+      ]
     },
     "8153": {
       "id": 8153,
       "name": "Wildvine",
-      "quantity": 2404,
-      "liveGold": 0.0222,
-      "minBuyoutGold": 0.0276,
-      "medianGold": 0.0295,
-      "baseline7dGold": 0.0121,
-      "median30dGold": 0.0122,
+      "quantity": 7891,
+      "liveGold": 0.02,
+      "minBuyoutGold": 0.03,
+      "medianGold": 0.07,
+      "baseline7dGold": 0.01,
+      "median30dGold": 0.01,
       "pricingNote": "protected blend of min buyout and 7d median",
-      "ahpriceTrueValueGold": 0.01
+      "ahpriceTrueValueGold": 0.01,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 0.02
+        }
+      ]
     },
     "8154": {
       "id": 8154,
       "name": "Scorpid Scale",
-      "quantity": 781,
-      "liveGold": 0.14,
-      "minBuyoutGold": 0.14,
-      "medianGold": 0.1563,
-      "baseline7dGold": 0.1286,
-      "median30dGold": 0.1448,
+      "quantity": 1898,
+      "liveGold": 0.09,
+      "minBuyoutGold": 0.09,
+      "medianGold": 0.1,
+      "baseline7dGold": 0.13,
+      "median30dGold": 0.15,
       "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 0.105
+      "ahpriceTrueValueGold": 0.09,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 0.09
+        }
+      ]
     },
     "8167": {
       "id": 8167,
       "name": "Turtle Scale",
-      "quantity": 2849,
+      "quantity": 5712,
       "liveGold": 0.05,
       "minBuyoutGold": 0.05,
-      "medianGold": 0.077,
-      "baseline7dGold": 0.0555,
-      "median30dGold": 0.064,
+      "medianGold": 0.06,
+      "baseline7dGold": 0.07,
+      "median30dGold": 0.07,
       "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 0.045
+      "ahpriceTrueValueGold": 0.05,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 0.05
+        }
+      ]
     },
     "8170": {
       "id": 8170,
       "name": "Rugged Leather",
-      "quantity": 16847,
-      "liveGold": 0.085,
-      "minBuyoutGold": 0.085,
-      "medianGold": 0.15,
-      "baseline7dGold": 0.121,
-      "median30dGold": 0.1619,
+      "quantity": 12983,
+      "liveGold": 0.11,
+      "minBuyoutGold": 0.11,
+      "medianGold": 0.12,
+      "baseline7dGold": 0.13,
+      "median30dGold": 0.17,
       "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 0.1142
+      "ahpriceTrueValueGold": 0.11,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 0.11
+        }
+      ]
     },
     "8391": {
       "id": 8391,
       "name": "Snickerfang Jowl",
-      "quantity": 3136,
-      "liveGold": 0.0145,
-      "minBuyoutGold": 0.0145,
-      "medianGold": 0.085,
-      "baseline7dGold": 0.085,
-      "median30dGold": 0.0858,
+      "quantity": 3109,
+      "liveGold": 0.01,
+      "minBuyoutGold": 0.01,
+      "medianGold": 0.08,
+      "baseline7dGold": 0.09,
+      "median30dGold": 0.09,
       "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 0.016
+      "ahpriceTrueValueGold": 0.02,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 0.01
+        }
+      ]
     },
     "8392": {
       "id": 8392,
       "name": "Blasted Boar Lung",
-      "quantity": 1451,
-      "liveGold": 0.3,
-      "minBuyoutGold": 0.3,
-      "medianGold": 0.4553,
-      "baseline7dGold": 0.5532,
-      "median30dGold": 0.5999,
+      "quantity": 901,
+      "liveGold": 0.29,
+      "minBuyoutGold": 0.29,
+      "medianGold": 0.45,
+      "baseline7dGold": 1.55,
+      "median30dGold": 0.66,
       "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 0.29
+      "ahpriceTrueValueGold": 0.29,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 0.29
+        }
+      ]
     },
     "8393": {
       "id": 8393,
       "name": "Scorpok Pincer",
-      "quantity": 581,
-      "liveGold": 0.45,
-      "minBuyoutGold": 0.45,
-      "medianGold": 0.5899,
-      "baseline7dGold": 0.9003,
-      "median30dGold": 0.6999,
+      "quantity": 2532,
+      "liveGold": 0.49,
+      "minBuyoutGold": 0.49,
+      "medianGold": 0.61,
+      "baseline7dGold": 0.93,
+      "median30dGold": 0.7,
       "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 0.507
+      "ahpriceTrueValueGold": 0.49,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 0.49
+        }
+      ]
     },
     "8394": {
       "id": 8394,
       "name": "Basilisk Brain",
-      "quantity": 631,
-      "liveGold": 0.6065,
-      "minBuyoutGold": 0.6065,
-      "medianGold": 1.0039,
-      "baseline7dGold": 1.1195,
-      "median30dGold": 1.18,
+      "quantity": 426,
+      "liveGold": 0.7,
+      "minBuyoutGold": 0.7,
+      "medianGold": 0.97,
+      "baseline7dGold": 2,
+      "median30dGold": 1.15,
       "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 0.62
+      "ahpriceTrueValueGold": 0.62,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 0.7
+        }
+      ]
     },
     "8396": {
       "id": 8396,
       "name": "Vulture Gizzard",
-      "quantity": 359,
-      "liveGold": 2.4048,
-      "minBuyoutGold": 2.4048,
-      "medianGold": 2.5,
-      "baseline7dGold": 2.3889,
-      "median30dGold": 2.25,
+      "quantity": 350,
+      "liveGold": 2.3,
+      "minBuyoutGold": 2.3,
+      "medianGold": 2.44,
+      "baseline7dGold": 2.2,
+      "median30dGold": 2.22,
       "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 2.1558
+      "ahpriceTrueValueGold": 1.95,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 2.3
+        }
+      ]
     },
     "8831": {
       "id": 8831,
       "name": "Purple Lotus",
-      "quantity": 4611,
-      "liveGold": 0.0419,
-      "minBuyoutGold": 0.0419,
-      "medianGold": 0.0474,
-      "baseline7dGold": 0.082,
-      "median30dGold": 0.085,
+      "quantity": 4826,
+      "liveGold": 0.04,
+      "minBuyoutGold": 0.04,
+      "medianGold": 0.05,
+      "baseline7dGold": 0.09,
+      "median30dGold": 0.09,
       "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 0.0358
+      "ahpriceTrueValueGold": 0.08,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 0.04
+        }
+      ]
     },
     "8838": {
       "id": 8838,
       "name": "Sungrass",
-      "quantity": 6079,
-      "liveGold": 0.1004,
-      "minBuyoutGold": 0.1004,
-      "medianGold": 0.1073,
-      "baseline7dGold": 0.1917,
-      "median30dGold": 0.194,
+      "quantity": 10236,
+      "liveGold": 0.09,
+      "minBuyoutGold": 0.09,
+      "medianGold": 0.11,
+      "baseline7dGold": 0.23,
+      "median30dGold": 0.19,
       "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 0.0804
+      "ahpriceTrueValueGold": 0.18,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 0.09
+        }
+      ]
     },
     "8839": {
       "id": 8839,
       "name": "Blindweed",
-      "quantity": 6033,
-      "liveGold": 0.282,
-      "minBuyoutGold": 0.282,
-      "medianGold": 0.2838,
-      "baseline7dGold": 0.4665,
-      "median30dGold": 0.2807,
+      "quantity": 8760,
+      "liveGold": 0.25,
+      "minBuyoutGold": 0.25,
+      "medianGold": 0.34,
+      "baseline7dGold": 0.54,
+      "median30dGold": 0.27,
       "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 0.27
+      "ahpriceTrueValueGold": 0.44,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 0.25
+        }
+      ]
     },
     "8845": {
       "id": 8845,
       "name": "Ghost Mushroom",
-      "quantity": 2765,
-      "liveGold": 0.2563,
-      "minBuyoutGold": 0.2563,
-      "medianGold": 0.2566,
-      "baseline7dGold": 0.6089,
-      "median30dGold": 0.5797,
+      "quantity": 3861,
+      "liveGold": 0.35,
+      "minBuyoutGold": 0.35,
+      "medianGold": 0.38,
+      "baseline7dGold": 0.65,
+      "median30dGold": 0.59,
       "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 0.2789
+      "ahpriceTrueValueGold": 0.59,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 0.35
+        }
+      ]
     },
     "8846": {
       "id": 8846,
       "name": "Gromsblood",
-      "quantity": 5840,
-      "liveGold": 0.3885,
-      "minBuyoutGold": 0.3885,
-      "medianGold": 0.4905,
-      "baseline7dGold": 0.6592,
-      "median30dGold": 0.4497,
+      "quantity": 6880,
+      "liveGold": 0.4,
+      "minBuyoutGold": 0.4,
+      "medianGold": 0.48,
+      "baseline7dGold": 0.74,
+      "median30dGold": 0.44,
       "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 0.365
+      "ahpriceTrueValueGold": 0.64,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 0.4
+        }
+      ]
     },
     "10620": {
       "id": 10620,
       "name": "Thorium Ore",
-      "quantity": 2370,
-      "liveGold": 0.2099,
-      "minBuyoutGold": 0.2099,
-      "medianGold": 0.2197,
-      "baseline7dGold": 0.2065,
-      "median30dGold": 0.1895,
+      "quantity": 7971,
+      "liveGold": 0.19,
+      "minBuyoutGold": 0.19,
+      "medianGold": 0.22,
+      "baseline7dGold": 0.2,
+      "median30dGold": 0.19,
       "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 0.2069
+      "ahpriceTrueValueGold": 0.19,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 0.19
+        }
+      ]
     },
     "12363": {
       "id": 12363,
       "name": "Arcane Crystal",
-      "quantity": 113,
-      "liveGold": 12.2598,
-      "minBuyoutGold": 12.2598,
-      "medianGold": 13,
-      "baseline7dGold": 11.9889,
-      "median30dGold": 13.4989,
+      "quantity": 405,
+      "liveGold": 10.69,
+      "minBuyoutGold": 10.69,
+      "medianGold": 12,
+      "baseline7dGold": 11.98,
+      "median30dGold": 13.64,
       "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 11.7
+      "ahpriceTrueValueGold": 11,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 10.69
+        }
+      ]
     },
     "12364": {
       "id": 12364,
       "name": "Huge Emerald",
-      "quantity": 346,
-      "liveGold": 1.1499,
-      "minBuyoutGold": 1.1499,
-      "medianGold": 1.1595,
-      "baseline7dGold": 1.1692,
-      "median30dGold": 1.16,
+      "quantity": 331,
+      "liveGold": 1.05,
+      "minBuyoutGold": 1.05,
+      "medianGold": 1.17,
+      "baseline7dGold": 1.19,
+      "median30dGold": 1.17,
       "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 1.1132
+      "ahpriceTrueValueGold": 1.11,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 1.05
+        }
+      ]
     },
     "12365": {
       "id": 12365,
       "name": "Dense Stone",
-      "quantity": 2526,
-      "liveGold": 0.0379,
-      "minBuyoutGold": 0.0379,
-      "medianGold": 0.0444,
-      "baseline7dGold": 0.0467,
-      "median30dGold": 0.0428,
+      "quantity": 13136,
+      "liveGold": 0.04,
+      "minBuyoutGold": 0.04,
+      "medianGold": 0.04,
+      "baseline7dGold": 0.06,
+      "median30dGold": 0.04,
       "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 0.0378
+      "ahpriceTrueValueGold": 0.04,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 0.04
+        }
+      ]
     },
     "12717": {
       "id": 12717,
       "name": "Plans: Lionheart Helm",
-      "quantity": 4,
-      "liveGold": 185.9989,
-      "minBuyoutGold": 185.9989,
-      "medianGold": 185.9989,
-      "baseline7dGold": 210.9999,
-      "median30dGold": 299.9999,
+      "quantity": 10,
+      "liveGold": 244.99,
+      "minBuyoutGold": 250,
+      "medianGold": 274,
+      "baseline7dGold": 245,
+      "median30dGold": 329,
       "pricingNote": "ahprice.com True Value reference",
-      "ahpriceTrueValueGold": 185.9989
+      "ahpriceTrueValueGold": 244.99,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 244.99
+        }
+      ]
     },
     "12803": {
       "id": 12803,
       "name": "Living Essence",
-      "quantity": 111,
-      "liveGold": 5.95,
-      "minBuyoutGold": 5.95,
-      "medianGold": 6.0992,
-      "baseline7dGold": 5.8189,
-      "median30dGold": 3.76,
+      "quantity": 353,
+      "liveGold": 5.72,
+      "minBuyoutGold": 5.72,
+      "medianGold": 6,
+      "baseline7dGold": 5.81,
+      "median30dGold": 2.55,
       "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 5.5574
+      "ahpriceTrueValueGold": 5.65,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 5.72
+        }
+      ]
     },
     "12804": {
       "id": 12804,
       "name": "Powerful Mojo",
-      "quantity": 343,
-      "liveGold": 0.4084,
-      "minBuyoutGold": 0.4084,
-      "medianGold": 0.4796,
-      "baseline7dGold": 0.5399,
-      "median30dGold": 0.79,
+      "quantity": 522,
+      "liveGold": 0.49,
+      "minBuyoutGold": 0.49,
+      "medianGold": 0.59,
+      "baseline7dGold": 0.47,
+      "median30dGold": 0.9,
       "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 0.4289
+      "ahpriceTrueValueGold": 0.4,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 0.49
+        }
+      ]
     },
     "12809": {
       "id": 12809,
       "name": "Guardian Stone",
-      "quantity": 329,
-      "liveGold": 3.98,
-      "minBuyoutGold": 3.98,
-      "medianGold": 4.4152,
-      "baseline7dGold": 4.3995,
-      "median30dGold": 3.453,
+      "quantity": 789,
+      "liveGold": 4.61,
+      "minBuyoutGold": 4.61,
+      "medianGold": 5,
+      "baseline7dGold": 6.01,
+      "median30dGold": 3.19,
       "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 3.6
+      "ahpriceTrueValueGold": 4.28,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 4.61
+        }
+      ]
     },
     "12820": {
       "id": 12820,
       "name": "Winterfall Firewater",
-      "quantity": 412,
-      "liveGold": 1.0189,
-      "minBuyoutGold": 1.0189,
-      "medianGold": 1.9,
-      "baseline7dGold": 1.0989,
-      "median30dGold": 0.7498,
+      "quantity": 3091,
+      "liveGold": 0.95,
+      "minBuyoutGold": 0.95,
+      "medianGold": 1,
+      "baseline7dGold": 1.07,
+      "median30dGold": 0.6,
       "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 0.9785
+      "ahpriceTrueValueGold": 0.86,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 0.95
+        }
+      ]
     },
     "13463": {
       "id": 13463,
       "name": "Dreamfoil",
-      "quantity": 19175,
-      "liveGold": 0.3775,
-      "minBuyoutGold": 0.3775,
-      "medianGold": 0.4892,
-      "baseline7dGold": 0.7426,
-      "median30dGold": 0.4117,
+      "quantity": 18354,
+      "liveGold": 0.45,
+      "minBuyoutGold": 0.45,
+      "medianGold": 0.58,
+      "baseline7dGold": 0.76,
+      "median30dGold": 0.39,
       "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 0.3778
+      "ahpriceTrueValueGold": 0.72,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 0.45
+        }
+      ]
     },
     "13464": {
       "id": 13464,
       "name": "Golden Sansam",
-      "quantity": 4381,
-      "liveGold": 0.0939,
-      "minBuyoutGold": 0.0939,
-      "medianGold": 0.1085,
-      "baseline7dGold": 0.1984,
-      "median30dGold": 0.165,
+      "quantity": 6620,
+      "liveGold": 0.11,
+      "minBuyoutGold": 0.11,
+      "medianGold": 0.17,
+      "baseline7dGold": 0.22,
+      "median30dGold": 0.17,
       "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 0.1029
+      "ahpriceTrueValueGold": 0.17,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 0.11
+        }
+      ]
     },
     "13467": {
       "id": 13467,
       "name": "Icecap",
-      "quantity": 4247,
-      "liveGold": 0.0718,
-      "minBuyoutGold": 0.0718,
-      "medianGold": 0.0722,
-      "baseline7dGold": 0.1318,
-      "median30dGold": 0.1569,
+      "quantity": 2796,
+      "liveGold": 0.08,
+      "minBuyoutGold": 0.08,
+      "medianGold": 0.12,
+      "baseline7dGold": 0.16,
+      "median30dGold": 0.16,
       "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 0.07
+      "ahpriceTrueValueGold": 0.12,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 0.08
+        }
+      ]
     },
     "13468": {
       "id": 13468,
       "name": "Black Lotus",
-      "quantity": 502,
-      "liveGold": 10.7589,
-      "minBuyoutGold": 10.7589,
-      "medianGold": 11,
-      "baseline7dGold": 16.3795,
-      "median30dGold": 14.0995,
+      "quantity": 933,
+      "liveGold": 11.74,
+      "minBuyoutGold": 11.74,
+      "medianGold": 12.79,
+      "baseline7dGold": 16.78,
+      "median30dGold": 14.1,
       "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 10.211
+      "ahpriceTrueValueGold": 17.01,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 11.74
+        }
+      ]
     },
     "13499": {
       "id": 13499,
       "name": "Recipe: Greater Shadow Protection Potion",
-      "quantity": 8,
-      "liveGold": 5.2017,
-      "minBuyoutGold": 3.99,
-      "medianGold": 3.99,
-      "baseline7dGold": 5.97,
-      "median30dGold": 7.9998,
+      "quantity": 38,
+      "liveGold": 3.78,
+      "minBuyoutGold": 2.89,
+      "medianGold": 3,
+      "baseline7dGold": 4.9,
+      "median30dGold": 9,
       "pricingNote": "ahprice.com True Value reference",
-      "ahpriceTrueValueGold": 5.2017
+      "ahpriceTrueValueGold": 3.78,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 3.78
+        }
+      ]
     },
     "13926": {
       "id": 13926,
       "name": "Golden Pearl",
-      "quantity": 266,
-      "liveGold": 1.1336,
-      "minBuyoutGold": 1.1336,
-      "medianGold": 1.4502,
-      "baseline7dGold": 1.3055,
-      "median30dGold": 1.3657,
+      "quantity": 264,
+      "liveGold": 1.06,
+      "minBuyoutGold": 1.06,
+      "medianGold": 1.11,
+      "baseline7dGold": 1.4,
+      "median30dGold": 1.4,
       "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 1.137
+      "ahpriceTrueValueGold": 1.15,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 1.06
+        }
+      ]
     },
     "14047": {
       "id": 14047,
       "name": "Runecloth",
-      "quantity": 1712,
-      "liveGold": 0.089,
-      "minBuyoutGold": 0.089,
-      "medianGold": 0.0951,
-      "baseline7dGold": 0.0521,
-      "median30dGold": 0.0522,
-      "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 0.0493
-    },
-    "14227": {
-      "id": 14227,
-      "name": "Ironweb Spider Silk",
-      "quantity": 1197,
-      "liveGold": 0.9876,
-      "minBuyoutGold": 0.9876,
-      "medianGold": 0.988,
-      "baseline7dGold": 0.859,
-      "median30dGold": 0.9069,
-      "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 0.8366
-    },
-    "14256": {
-      "id": 14256,
-      "name": "Felcloth",
-      "quantity": 665,
-      "liveGold": 0.853,
-      "minBuyoutGold": 0.853,
-      "medianGold": 0.8563,
-      "baseline7dGold": 0.71,
-      "median30dGold": 0.6998,
-      "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 0.7379
-    },
-    "14551": {
-      "id": 14551,
-      "name": "Edgemaster's Handguards",
-      "quantity": 9,
-      "liveGold": 6.3,
-      "minBuyoutGold": 5.99,
-      "medianGold": 6.299,
-      "baseline7dGold": 7.99,
-      "median30dGold": 13.95,
-      "pricingNote": "ahprice.com True Value reference",
-      "ahpriceTrueValueGold": 6.3
-    },
-    "14554": {
-      "id": 14554,
-      "name": "Cloudkeeper Legplates",
-      "quantity": 6,
-      "liveGold": 133.3333,
-      "minBuyoutGold": 149,
-      "medianGold": 149,
-      "baseline7dGold": 140.9989,
-      "median30dGold": 160.9999,
-      "pricingNote": "ahprice.com True Value reference",
-      "ahpriceTrueValueGold": 133.3333
-    },
-    "14555": {
-      "id": 14555,
-      "name": "Alcor's Sunrazor",
-      "quantity": 2,
-      "liveGold": 519,
-      "minBuyoutGold": 525,
-      "medianGold": 525,
-      "baseline7dGold": 520,
-      "median30dGold": 600,
-      "pricingNote": "ahprice.com True Value reference",
-      "ahpriceTrueValueGold": 519
-    },
-    "14557": {
-      "id": 14557,
-      "name": "The Lion Horn of Stormwind",
-      "quantity": 3,
-      "liveGold": 670,
-      "minBuyoutGold": 660,
-      "medianGold": 670,
-      "baseline7dGold": 685.8,
-      "median30dGold": 698.9798,
-      "pricingNote": "ahprice.com True Value reference",
-      "ahpriceTrueValueGold": 670
-    },
-    "15408": {
-      "id": 15408,
-      "name": "Heavy Scorpid Scale",
-      "quantity": 1504,
-      "liveGold": 0.1587,
-      "minBuyoutGold": 0.1587,
-      "medianGold": 0.1788,
-      "baseline7dGold": 0.175,
-      "median30dGold": 0.1881,
-      "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 0.1479
-    },
-    "15412": {
-      "id": 15412,
-      "name": "Green Dragonscale",
-      "quantity": 2432,
+      "quantity": 18799,
       "liveGold": 0.05,
       "minBuyoutGold": 0.05,
       "medianGold": 0.05,
       "baseline7dGold": 0.05,
       "median30dGold": 0.05,
       "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 0.05
+      "ahpriceTrueValueGold": 0.05,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 0.05
+        }
+      ]
+    },
+    "14227": {
+      "id": 14227,
+      "name": "Ironweb Spider Silk",
+      "quantity": 1204,
+      "liveGold": 0.82,
+      "minBuyoutGold": 0.82,
+      "medianGold": 0.84,
+      "baseline7dGold": 0.86,
+      "median30dGold": 0.9,
+      "pricingNote": "min buyout",
+      "ahpriceTrueValueGold": 0.82,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 0.82
+        }
+      ]
+    },
+    "14256": {
+      "id": 14256,
+      "name": "Felcloth",
+      "quantity": 547,
+      "liveGold": 0.66,
+      "minBuyoutGold": 0.66,
+      "medianGold": 0.66,
+      "baseline7dGold": 0.64,
+      "median30dGold": 0.67,
+      "pricingNote": "min buyout",
+      "ahpriceTrueValueGold": 0.64,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 0.66
+        }
+      ]
+    },
+    "14551": {
+      "id": 14551,
+      "name": "Edgemaster's Handguards",
+      "quantity": 28,
+      "liveGold": 7.9,
+      "minBuyoutGold": 7.5,
+      "medianGold": 7.5,
+      "baseline7dGold": 11.49,
+      "median30dGold": 15,
+      "pricingNote": "ahprice.com True Value reference",
+      "ahpriceTrueValueGold": 7.9,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 7.9
+        }
+      ]
+    },
+    "14554": {
+      "id": 14554,
+      "name": "Cloudkeeper Legplates",
+      "quantity": 4,
+      "liveGold": 150,
+      "minBuyoutGold": 150,
+      "medianGold": 150,
+      "baseline7dGold": 159.99,
+      "median30dGold": 175.98,
+      "pricingNote": "ahprice.com True Value reference",
+      "ahpriceTrueValueGold": 150,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 150
+        }
+      ]
+    },
+    "14555": {
+      "id": 14555,
+      "name": "Alcor's Sunrazor",
+      "quantity": 4,
+      "liveGold": 566,
+      "minBuyoutGold": 566,
+      "medianGold": 566,
+      "baseline7dGold": 560,
+      "median30dGold": 650,
+      "pricingNote": "ahprice.com True Value reference",
+      "ahpriceTrueValueGold": 566,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 566
+        }
+      ]
+    },
+    "14557": {
+      "id": 14557,
+      "name": "The Lion Horn of Stormwind",
+      "quantity": 1,
+      "liveGold": 634,
+      "minBuyoutGold": 670,
+      "medianGold": 703.99,
+      "baseline7dGold": 634,
+      "median30dGold": null,
+      "pricingNote": "ahprice.com latest floor; True Value reference",
+      "ahpriceTrueValueGold": 634,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 634
+        }
+      ]
+    },
+    "15408": {
+      "id": 15408,
+      "name": "Heavy Scorpid Scale",
+      "quantity": 3149,
+      "liveGold": 0.05,
+      "minBuyoutGold": 0.05,
+      "medianGold": 0.17,
+      "baseline7dGold": 0.16,
+      "median30dGold": 0.19,
+      "pricingNote": "min buyout",
+      "ahpriceTrueValueGold": 0.16,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 0.05
+        }
+      ]
+    },
+    "15412": {
+      "id": 15412,
+      "name": "Green Dragonscale",
+      "quantity": 3448,
+      "liveGold": 0.05,
+      "minBuyoutGold": 0.05,
+      "medianGold": 0.05,
+      "baseline7dGold": 0.05,
+      "median30dGold": 0.05,
+      "pricingNote": "min buyout",
+      "ahpriceTrueValueGold": 0.05,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 0.05
+        }
+      ]
     },
     "15414": {
       "id": 15414,
       "name": "Red Dragonscale",
-      "quantity": 642,
-      "liveGold": 0.15,
-      "minBuyoutGold": 0.15,
-      "medianGold": 0.1618,
-      "baseline7dGold": 0.1793,
-      "median30dGold": 0.19,
+      "quantity": 345,
+      "liveGold": 0.16,
+      "minBuyoutGold": 0.16,
+      "medianGold": 0.16,
+      "baseline7dGold": 0.17,
+      "median30dGold": 0.2,
       "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 0.1595
+      "ahpriceTrueValueGold": 0.16,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 0.16
+        }
+      ]
     },
     "15415": {
       "id": 15415,
       "name": "Blue Dragonscale",
-      "quantity": 1136,
-      "liveGold": 0.092,
-      "minBuyoutGold": 0.092,
-      "medianGold": 0.0998,
-      "baseline7dGold": 0.0697,
-      "median30dGold": 0.0744,
+      "quantity": 731,
+      "liveGold": 0.06,
+      "minBuyoutGold": 0.06,
+      "medianGold": 0.07,
+      "baseline7dGold": 0.07,
+      "median30dGold": 0.08,
       "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 0.074
+      "ahpriceTrueValueGold": 0.07,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 0.06
+        }
+      ]
     },
     "15417": {
       "id": 15417,
       "name": "Devilsaur Leather",
-      "quantity": 314,
-      "liveGold": 0.9768,
-      "minBuyoutGold": 0.9768,
-      "medianGold": 1,
-      "baseline7dGold": 1.0598,
-      "median30dGold": 0.7145,
+      "quantity": 1715,
+      "liveGold": 0.98,
+      "minBuyoutGold": 0.98,
+      "medianGold": 1.12,
+      "baseline7dGold": 1.1,
+      "median30dGold": 0.69,
       "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 0.9699
+      "ahpriceTrueValueGold": 1.01,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 0.98
+        }
+      ]
     },
     "16214": {
       "id": 16214,
       "name": "Formula: Enchant Bracer - Greater Intellect",
-      "quantity": 12,
-      "liveGold": 39.8099,
-      "minBuyoutGold": 35.25,
-      "medianGold": 37.5,
-      "baseline7dGold": 44.99,
+      "quantity": 10,
+      "liveGold": 37,
+      "minBuyoutGold": 47.98,
+      "medianGold": 48,
+      "baseline7dGold": 45,
       "median30dGold": 44,
       "pricingNote": "ahprice.com True Value reference",
-      "ahpriceTrueValueGold": 39.8099
+      "ahpriceTrueValueGold": 37,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 37
+        }
+      ]
     },
     "16246": {
       "id": 16246,
       "name": "Formula: Enchant Bracer - Superior Strength",
-      "quantity": 5,
-      "liveGold": 130,
-      "minBuyoutGold": 119.9999,
-      "medianGold": 119.9999,
-      "baseline7dGold": 131.6767,
-      "median30dGold": 107.5,
+      "quantity": 6,
+      "liveGold": 146,
+      "minBuyoutGold": 156,
+      "medianGold": 163.45,
+      "baseline7dGold": 126,
+      "median30dGold": 101,
       "pricingNote": "ahprice.com True Value reference",
-      "ahpriceTrueValueGold": 130
+      "ahpriceTrueValueGold": 146,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 146
+        }
+      ]
     },
     "16252": {
       "id": 16252,
       "name": "Formula: Enchant Weapon - Crusader",
-      "quantity": 4,
-      "liveGold": 499.99,
-      "minBuyoutGold": 509.9499,
-      "medianGold": 509.95,
-      "baseline7dGold": 474.9999,
-      "median30dGold": 389.5099,
+      "quantity": 6,
+      "liveGold": 450,
+      "minBuyoutGold": 486,
+      "medianGold": 498,
+      "baseline7dGold": 428.99,
+      "median30dGold": 375,
       "pricingNote": "ahprice.com True Value reference",
-      "ahpriceTrueValueGold": 499.99
+      "ahpriceTrueValueGold": 450,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 450
+        }
+      ]
     },
     "18356": {
       "id": 18356,
       "name": "Garona: A Study on Stealth and Treachery",
-      "quantity": 41,
-      "liveGold": 0.8,
-      "minBuyoutGold": 0.8,
-      "medianGold": 0.8095,
-      "baseline7dGold": 1.5,
-      "median30dGold": 3.8999,
+      "quantity": 51,
+      "liveGold": 0.51,
+      "minBuyoutGold": 0.51,
+      "medianGold": 0.9,
+      "baseline7dGold": 1.87,
+      "median30dGold": 4.2,
       "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 0.9878
+      "ahpriceTrueValueGold": 1,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 0.51
+        }
+      ]
     },
     "18357": {
       "id": 18357,
       "name": "Codex of Defense",
-      "quantity": 5,
-      "liveGold": 79.9999,
-      "minBuyoutGold": 79.9999,
-      "medianGold": 79.9999,
-      "baseline7dGold": 40.99,
+      "quantity": 24,
+      "liveGold": 40,
+      "minBuyoutGold": 40,
+      "medianGold": 40.4,
+      "baseline7dGold": 48.95,
       "median30dGold": 54.99,
       "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 38.9898
+      "ahpriceTrueValueGold": 42,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 40
+        }
+      ]
     },
     "18358": {
       "id": 18358,
       "name": "The Arcanist's Cookbook",
-      "quantity": 19,
-      "liveGold": 1.4987,
-      "minBuyoutGold": 1.4987,
-      "medianGold": 1.5,
-      "baseline7dGold": 1.5098,
-      "median30dGold": 7.2519,
+      "quantity": 72,
+      "liveGold": 1.45,
+      "minBuyoutGold": 1.45,
+      "medianGold": 1.56,
+      "baseline7dGold": 2.6,
+      "median30dGold": 13.51,
       "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 1.4988
+      "ahpriceTrueValueGold": 2.49,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 1.45
+        }
+      ]
     },
     "18359": {
       "id": 18359,
       "name": "The Light and How to Swing It",
-      "quantity": 30,
-      "liveGold": 1.9998,
-      "minBuyoutGold": 1.9998,
-      "medianGold": 2.6696,
-      "baseline7dGold": 2.798,
-      "median30dGold": 7.9598,
+      "quantity": 52,
+      "liveGold": 1.21,
+      "minBuyoutGold": 1.21,
+      "medianGold": 2,
+      "baseline7dGold": 3.26,
+      "median30dGold": 8.95,
       "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 2.6496
+      "ahpriceTrueValueGold": 2.03,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 1.21
+        }
+      ]
     },
     "18360": {
       "id": 18360,
       "name": "Harnessing Shadows",
-      "quantity": 12,
-      "liveGold": 50.9,
-      "minBuyoutGold": 50.9,
-      "medianGold": 50.9,
-      "baseline7dGold": 50.9,
+      "quantity": 24,
+      "liveGold": 40,
+      "minBuyoutGold": 40,
+      "medianGold": 46.99,
+      "baseline7dGold": 49,
       "median30dGold": 60,
       "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 50.88
+      "ahpriceTrueValueGold": 47.87,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 40
+        }
+      ]
     },
     "18361": {
       "id": 18361,
       "name": "The Greatest Race of Hunters",
-      "quantity": 13,
-      "liveGold": 0.2523,
-      "minBuyoutGold": 0.2523,
-      "medianGold": 0.2523,
-      "baseline7dGold": 0.7099,
-      "median30dGold": 6.54,
-      "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 0.3899
+      "quantity": 2,
+      "liveGold": 3.21,
+      "minBuyoutGold": 4.41,
+      "medianGold": 4.41,
+      "baseline7dGold": 0.99,
+      "median30dGold": 8.99,
+      "pricingNote": "protected blend of min buyout and 7d median",
+      "ahpriceTrueValueGold": 0.39,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 3.21
+        }
+      ]
     },
     "18362": {
       "id": 18362,
       "name": "Holy Bologna: What the Light Won't Tell You",
-      "quantity": 9,
-      "liveGold": 38.5555,
-      "minBuyoutGold": 38.5555,
-      "medianGold": 38.5555,
-      "baseline7dGold": 50,
-      "median30dGold": 69.9999,
+      "quantity": 21,
+      "liveGold": 43.98,
+      "minBuyoutGold": 43.98,
+      "medianGold": 43.99,
+      "baseline7dGold": 58.5,
+      "median30dGold": 70,
       "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 41.95
+      "ahpriceTrueValueGold": 50,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 43.98
+        }
+      ]
     },
     "18363": {
       "id": 18363,
       "name": "Frost Shock and You",
-      "quantity": 32,
-      "liveGold": 0.8973,
-      "minBuyoutGold": 0.8973,
-      "medianGold": 0.8977,
-      "baseline7dGold": 2.02,
-      "median30dGold": 10.3997,
-      "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 0.8999
+      "quantity": 51,
+      "liveGold": 7.34,
+      "minBuyoutGold": 10.18,
+      "medianGold": 14.95,
+      "baseline7dGold": 2.06,
+      "median30dGold": 11,
+      "pricingNote": "protected blend of min buyout and 7d median",
+      "ahpriceTrueValueGold": 1.75,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 7.34
+        }
+      ]
     },
     "18364": {
       "id": 18364,
       "name": "The Emerald Dream",
-      "quantity": 6,
-      "liveGold": 29.9999,
-      "minBuyoutGold": 29.9999,
-      "medianGold": 29.9999,
-      "baseline7dGold": 26.4998,
-      "median30dGold": 59.9998,
+      "quantity": 25,
+      "liveGold": 24,
+      "minBuyoutGold": 24,
+      "medianGold": 25,
+      "baseline7dGold": 37,
+      "median30dGold": 60,
       "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 15.9992
+      "ahpriceTrueValueGold": 26.5,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 24
+        }
+      ]
     },
     "18401": {
       "id": 18401,
       "name": "Nostro's Compendium of Dragon Slaying",
-      "quantity": 4,
-      "liveGold": 400.6969,
-      "minBuyoutGold": 400.6969,
-      "medianGold": 430.6969,
-      "baseline7dGold": 418.0412,
-      "median30dGold": 395,
+      "quantity": 17,
+      "liveGold": 390.9,
+      "minBuyoutGold": 390.9,
+      "medianGold": 408,
+      "baseline7dGold": 410,
+      "median30dGold": 393,
       "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 410
+      "ahpriceTrueValueGold": 410,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 390.9
+        }
+      ]
     },
     "19933": {
       "id": 19933,
       "name": "Glowing Scorpid Blood",
-      "quantity": 316,
-      "liveGold": 0.1329,
-      "minBuyoutGold": 0.1329,
-      "medianGold": 0.1331,
-      "baseline7dGold": 0.1424,
-      "median30dGold": 0.1795,
+      "quantity": 834,
+      "liveGold": 0.13,
+      "minBuyoutGold": 0.13,
+      "medianGold": 0.15,
+      "baseline7dGold": 0.19,
+      "median30dGold": 0.18,
       "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 0.125
+      "ahpriceTrueValueGold": 0.13,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 0.13
+        }
+      ]
     },
     "20520": {
       "id": 20520,
       "name": "Dark Rune",
-      "quantity": 649,
-      "liveGold": 1.2192,
-      "minBuyoutGold": 1.2192,
-      "medianGold": 1.2199,
-      "baseline7dGold": 1.489,
-      "median30dGold": 1.6995,
+      "quantity": 1587,
+      "liveGold": 1.2,
+      "minBuyoutGold": 1.2,
+      "medianGold": 1.5,
+      "baseline7dGold": 1.5,
+      "median30dGold": 1.79,
       "pricingNote": "min buyout",
-      "ahpriceTrueValueGold": 1.25
+      "ahpriceTrueValueGold": 1.33,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 1.2
+        }
+      ]
     },
     "284871": {
       "id": 284871,
       "name": "Recipe: Transmute Legionite",
-      "quantity": 3,
-      "liveGold": 6.9993,
-      "minBuyoutGold": 29.8844,
-      "medianGold": 29.8844,
-      "baseline7dGold": 9,
-      "median30dGold": 9.8999,
+      "quantity": 46,
+      "liveGold": 7,
+      "minBuyoutGold": 7,
+      "medianGold": 8,
+      "baseline7dGold": 9.11,
+      "median30dGold": 9.9,
       "pricingNote": "ahprice.com True Value reference",
-      "ahpriceTrueValueGold": 6.9993
+      "ahpriceTrueValueGold": 7,
+      "history": [
+        {
+          "d": "2026-12-18",
+          "p": 7
+        }
+      ]
     }
   },
   "farmYields": {

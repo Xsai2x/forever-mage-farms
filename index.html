@@ -774,6 +774,80 @@
     html[data-theme="atrocity"] .price-history-spark{filter:saturate(.88)}
     @media(max-width:640px){.price-history-spark svg{width:58px;flex-basis:58px}.price-history-spark .spark-label{font-size:.54rem}.surge-mover-spark{display:none}}
 
+    /* Mobile-only layout safeguards. Keep all viewport-specific changes below
+       their breakpoints so desktop styling and behavior remain untouched. */
+    @media (max-width: 900px) {
+      .container { min-width: 0; }
+      .top-banner { padding-top: 1rem; }
+      header { align-items: flex-start; gap: .75rem; }
+      .hero-copy { min-width: 0; max-width: 100%; }
+      h1, .subtitle { overflow-wrap: anywhere; }
+      .ah-freshness { max-width: 100%; white-space: normal; }
+      .mode-tabs { width: 100%; max-width: 100%; flex-wrap: wrap; }
+      .mode-tab { min-height: 42px; flex: 1 1 auto; text-align: center; }
+      .nav-all-items-toggle { min-height: 42px; }
+      .controls { min-width: 0; gap: .5rem; padding: .7rem; }
+      .search-box { min-width: min(100%, 230px); max-width: none; }
+      .filter-group { min-width: 0; }
+      .filter-group .btn, .controls > .btn { min-height: 42px; }
+      .farm-count { margin-left: 0; }
+      .table-wrap, .table-shell, .all-items-table-wrap,
+      .price-table-wrap, #experimentalPanel .loot-wrap {
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-x: contain;
+      }
+      .farm-table { min-width: 900px; }
+      .all-items-table { min-width: 850px; }
+      .instance-intro { align-items: flex-start; }
+      .instance-intro > div:first-child { min-width: 0; }
+      .instance-tools { max-width: 100%; }
+      #experimentalPanel .atlas-detail { grid-template-columns: minmax(0, 1fr); }
+      #experimentalPanel .loot-wrap { min-width: 0; }
+      #experimentalPanel .atlas-ledger > thead > tr > th { top: 0; }
+      #addonsPanel .addon-shell { overflow-x: auto; }
+      #addonsPanel .addon-ledger { min-width: 560px; }
+      .modal-backdrop { padding: .75rem; }
+      .modal { max-height: calc(100vh - 1.5rem); max-height: calc(100dvh - 1.5rem); overflow-y: auto; overscroll-behavior: contain; }
+      #experimentalPanel .overlay.open { padding: .75rem; }
+      #experimentalPanel .modal { max-height: calc(100vh - 1.5rem); max-height: calc(100dvh - 1.5rem); overflow-y: auto; }
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 0 .65rem 1rem; }
+      .top-banner { position: static; padding: .75rem 0 .4rem; }
+      header { flex-direction: column; align-items: stretch; padding-bottom: .75rem; margin-bottom: .75rem; }
+      h1 { font-size: clamp(1.25rem, 6vw, 1.55rem); line-height: 1.2; }
+      .subtitle { font-size: .78rem; }
+      .badges { gap: .35rem; }
+      .theme-switch { flex-wrap: wrap; width: fit-content; max-width: 100%; }
+      .mode-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .35rem; padding: .3rem; margin-bottom: .65rem; }
+      .mode-tab { min-width: 0; padding: .55rem .35rem; font-size: .69rem; line-height: 1.25; overflow-wrap: anywhere; }
+      .nav-all-items-toggle { grid-column: 1 / -1; width: 100%; justify-content: center; margin: 0; }
+      .controls { display: flex; align-items: stretch; padding: .6rem; gap: .45rem; }
+      .search-box { flex: 1 1 100%; width: 100%; min-width: 0; min-height: 44px; }
+      .filter-group { width: 100%; gap: .35rem; }
+      .filter-group .btn, .controls > .btn { min-height: 44px; padding: .55rem .62rem; }
+      .filter-group .btn { flex: 1 1 auto; }
+      .price-surge-summary { white-space: normal; min-height: 40px; flex: 1 1 100%; }
+      .farm-count { white-space: normal; }
+      .all-items-table-wrap { max-height: 66vh; }
+      #experimentalPanel .atlas-detail { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 10px; }
+      #experimentalPanel .atlas-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      #experimentalPanel .loot { min-width: 520px; }
+      #experimentalPanel .atlas-ledger th { padding: .42rem .18rem; font-size: .52rem; }
+      #experimentalPanel .atlas-ledger td { padding: .38rem .18rem; }
+      #addonsPanel .addon-intro { flex-direction: column; gap: .55rem; padding: .8rem; }
+      #addonsPanel .addon-ledger { min-width: 560px; }
+      .modal-backdrop { align-items: flex-start; padding: max(.5rem, env(safe-area-inset-top)) .5rem max(.5rem, env(safe-area-inset-bottom)); }
+      .modal { width: 100%; max-width: 100%; max-height: calc(100vh - 1rem); max-height: calc(100dvh - 1rem); padding: .85rem; }
+      #mapModal .modal { overflow-y: auto; }
+      #priceModal { padding: .35rem; }
+      #priceModal .price-modal { max-height: calc(100vh - .7rem); max-height: calc(100dvh - .7rem); overflow-y: auto; }
+      #experimentalPanel .overlay.open { align-items: start; padding: max(.5rem, env(safe-area-inset-top)) .5rem; }
+      #experimentalPanel .modal { width: 100%; max-height: calc(100vh - 1rem); max-height: calc(100dvh - 1rem); padding: .8rem; }
+    }
 </style>
 </head>
 

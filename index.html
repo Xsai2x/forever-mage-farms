@@ -139,7 +139,7 @@
     .price-surge-summary strong{color:#e7c36c;font-variant-numeric:tabular-nums}
     .surge-btn{border-color:rgba(223,157,55,.35);color:#e4c16b}.surge-btn.active{background:rgba(194,116,35,.18);border-color:#dc9d3d;color:#ffd475;box-shadow:inset 0 0 14px rgba(199,126,43,.08)}
     .drop-chance{display:inline-block;margin-left:.2rem;padding:.05rem .26rem;border:1px solid rgba(86,204,242,.25);border-radius:99px;color:#9edcf2;background:rgba(86,204,242,.07);font-size:.62rem;font-weight:750;white-space:nowrap;font-variant-numeric:tabular-nums}.jackpot-drop{margin-left:0}
-    .coin-icon{display:inline-block;position:relative;vertical-align:-.12em;width:.78em;height:.78em;min-width:.78em;border-radius:50%;box-sizing:border-box;border:1px solid rgba(0,0,0,.58);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 1px 2px rgba(0,0,0,.42);overflow:hidden}.coin-icon::after{content:"";position:absolute;left:16%;top:10%;width:38%;height:22%;border-radius:50%;background:rgba(255,255,255,.52);filter:blur(.25px);transform:rotate(-32deg)}.coin-gold{background:linear-gradient(145deg,#fff0a1 0%,#dba633 38%,#a86b14 72%,#f4d26c 100%)}.coin-silver{background:linear-gradient(145deg,#fff 0%,#bec7cf 38%,#737e88 72%,#e0e5e8 100%)}.coin-copper{background:linear-gradient(145deg,#ffd2a0 0%,#c7773d 38%,#81401e 72%,#e9a477 100%)}.coin-amount{display:inline-flex;align-items:center;gap:.16em;white-space:nowrap}.coin-drop{white-space:normal}
+    .coin-icon{display:inline-block;position:relative;vertical-align:-.12em;width:.78em;height:.78em;min-width:.78em;border-radius:50%;box-sizing:border-box;border:1px solid rgba(0,0,0,.58);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 1px 2px rgba(0,0,0,.42);overflow:hidden}.coin-icon::after{content:"";position:absolute;left:16%;top:10%;width:38%;height:22%;border-radius:50%;background:rgba(255,255,255,.52);filter:blur(.25px);transform:rotate(-32deg)}.coin-gold{background:linear-gradient(145deg,#fff0a1 0%,#dba633 38%,#a86b14 72%,#f4d26c 100%)}.coin-silver{background:linear-gradient(145deg,#fff 0%,#bec7cf 38%,#737e88 72%,#e0e5e8 100%)}.coin-copper{background:linear-gradient(145deg,#ffd2a0 0%,#c7773d 38%,#81401e 72%,#e9a477 100%)}.coin-amount{display:inline-flex;align-items:center;gap:.16em;white-space:nowrap}.coin-drop{white-space:normal}.no-coin-icon{display:inline-block;width:.9em;height:.9em;vertical-align:-.13em;color:currentColor;flex:0 0 auto}
     .surge-badge{display:inline-flex;align-items:center;gap:.25rem;margin:.22rem .2rem .1rem 0;padding:.2rem .42rem;border:1px solid rgba(226,164,70,.42);border-radius:99px;background:linear-gradient(110deg,rgba(178,95,35,.2),rgba(200,155,60,.08));color:#f0c66e;font-size:.65rem;font-weight:800;line-height:1.2;letter-spacing:.025em;white-space:nowrap;box-shadow:0 0 14px rgba(195,119,41,.08)}
     .surge-badge.hot{border-color:rgba(242,129,63,.56);background:linear-gradient(110deg,rgba(176,69,36,.25),rgba(200,155,60,.11));color:#ffb16e}.surge-why{display:block;margin-top:.08rem;color:#c5a96f;font-size:.64rem;line-height:1.3}
     tbody tr.price-rising{box-shadow:inset 3px 0 rgba(219,157,61,.8);background:linear-gradient(90deg,rgba(181,111,38,.075),transparent 48%)}tbody tr.price-hot{box-shadow:inset 3px 0 #df8545, inset 0 1px rgba(228,143,72,.18);background:linear-gradient(90deg,rgba(181,83,38,.12),transparent 58%)}tbody tr.price-rising:hover,tbody tr.price-hot:hover{background:linear-gradient(90deg,rgba(181,111,38,.15),rgba(255,255,255,.025))}
@@ -1141,16 +1141,23 @@ window.initExperimentalAtlas=function(){if(root.dataset.initialized==='true')ret
       return `<span class="boe-jackpot-signal" title="${escapeHTML(title)}">${label}${items.map(it=>`${escapeHTML(it.name)} <span class="boe-jackpot-percent">+${Math.round(it.pct)}%</span>${it.totalQuantity>0&&it.totalQuantity<=2?' <span>⚠ low supply</span>':''}`).join(' · ')}</span>`;
     }
     function coinIconMarkup(kind){const labels={gold:'gold',silver:'silver',copper:'copper'};return `<span class="coin-icon coin-${kind}" role="img" aria-label="${labels[kind]} coin" title="${labels[kind]} coin"></span>`;}
+    function noCoinIconMarkup(){return '<svg class="no-coin-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5.6 18.4 18.4 5.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';}
     function steadyLootMarkup(f){
       const box=document.createElement('div');box.innerHTML=f.loot||'';const lines=[];
       for(const node of [...box.children]){
         let text=(node.textContent||'').replace(/\bSkin\b/g,'').trim();
+        const noCoinLabel=text.match(/Drops no Coin:\s*(.*)/i);
         const coinLine=text.match(/Coin per kill:\s*(.*)/i);
-        if(coinLine){
-          const detail=coinLine[1],amounts=[...detail.matchAll(/(\d+)\s*([gsc])\b/gi)],mob=(amounts.length?detail.slice(0,amounts[0].index):detail).trim().replace(/\s*\([^)]*\)\s*$/,'').trim();
-          const currency=amounts.map(m=>`<span class="coin-amount">${m[1]}${coinIconMarkup(({g:'gold',s:'silver',c:'copper'})[m[2].toLowerCase()])}</span>`).join(' ');
-          const noDrop=/no coin drop listed/i.test(detail)?' <span class="coin-note">(no coin drop listed)</span>':'';
-          lines.push(`<span class="steady-item loot-mat coin-drop"><span class="loot-icon" aria-hidden="true">💰</span><span class="steady-name">Coin per kill: ${escapeHTML(mob)}${currency?' '+currency:''}${noDrop}</span></span>`);
+        const detail=noCoinLabel?noCoinLabel[1]:(coinLine?coinLine[1]:null);
+        if(detail!==null){
+          const amounts=[...detail.matchAll(/(\d+)\s*([gsc])\b/gi)],mob=(amounts.length?detail.slice(0,amounts[0].index):detail).trim().replace(/\s*\([^)]*\)\s*$/,'').trim();
+          const noCoin=!!noCoinLabel||/no\s+coin\s+drop\s+listed/i.test(detail)||/(?:^|\s)0\s*c\b/i.test(detail);
+          if(noCoin){
+            lines.push(`<span class="steady-item loot-mat coin-drop no-coin-drop"><span class="loot-icon" aria-hidden="true">${noCoinIconMarkup()}</span><span class="steady-name">${mob?`${escapeHTML(mob)}: `:''}Drops no Coin</span></span>`);
+          }else{
+            const currency=amounts.map(m=>`<span class="coin-amount">${m[1]}${coinIconMarkup(({g:'gold',s:'silver',c:'copper'})[m[2].toLowerCase()])}</span>`).join(' ');
+            lines.push(`<span class="steady-item loot-mat coin-drop"><span class="loot-icon" aria-hidden="true">💰</span><span class="steady-name">Coin per kill: ${escapeHTML(mob)}${currency?' '+currency:''}</span></span>`);
+          }
           continue;
         }
         if(node.classList.contains('loot-epic')||/(world\s+boe|boe\s+epic|world boes)/i.test(text))continue;
@@ -1631,7 +1638,7 @@ let picker={time:'30m',mood:'steady',pop:'peak'};
     "skinning": true,
     "steadyGold": 65,
     "jackpot": "Moderate",
-    "loot": "<span class=\"loot-rare\">🦖 Devilsaur Leather (300 Skin) <span class=\"skin-tag\">Skin</span></span><span class=\"loot-epic\">🟣 World BoE Epics (52–56)</span><span class=\"loot-mat\">💰 Coin per kill: Devilsaur 0c (no coin drop listed)</span><span class=\"loot-mat\">💰 Coin per kill: Ironhide Devilsaur 0c (no coin drop listed)</span><span class=\"loot-mat\">💰 Coin per kill: Tyrant Devilsaur 0c (no coin drop listed)</span>",
+    "loot": "<span class=\"loot-rare\">🦖 Devilsaur Leather (300 Skin) <span class=\"skin-tag\">Skin</span></span><span class=\"loot-epic\">🟣 World BoE Epics (52–56)</span><span class=\"loot-mat\">💰 Drops no Coin: Devilsaur</span><span class=\"loot-mat\">💰 Drops no Coin: Ironhide Devilsaur</span><span class=\"loot-mat\">💰 Drops no Coin: Tyrant Devilsaur</span>",
     "spawns": "8–10 patrols • ~8–10 min",
     "mageNote": "Immune to Fear/Polymorph; kite with Frostbolt & Blink.",
     "contest": "High",
@@ -1699,7 +1706,7 @@ let picker={time:'30m',mood:'steady',pop:'peak'};
     "skinning": true,
     "steadyGold": 50,
     "jackpot": "High",
-    "loot": "<span class=\"loot-mat\">🧶 Rugged Leather, Thick Leather <span class=\"skin-tag\">Skin</span></span><span class=\"loot-epic\">🟣 World BoE Epics (55–60)</span><span class=\"loot-mat\">💰 Coin per kill: Frostsaber Stalker 0c (no coin drop listed)</span><span class=\"loot-mat\">💰 Coin per kill: Frostsaber Pride Watcher 0c (no coin drop listed)</span><span class=\"loot-mat\">💰 Coin per kill: Frostsaber Huntress 0c (no coin drop listed)</span>",
+    "loot": "<span class=\"loot-mat\">🧶 Rugged Leather, Thick Leather <span class=\"skin-tag\">Skin</span></span><span class=\"loot-epic\">🟣 World BoE Epics (55–60)</span><span class=\"loot-mat\">💰 Drops no Coin: Frostsaber Stalker</span><span class=\"loot-mat\">💰 Drops no Coin: Frostsaber Pride Watcher</span><span class=\"loot-mat\">💰 Drops no Coin: Frostsaber Huntress</span>",
     "spawns": "30+ mobs • ~4–5 min",
     "mageNote": "Pure melee cats; super easy Frostbolt kiting.",
     "contest": "Moderate",
@@ -1732,7 +1739,7 @@ let picker={time:'30m',mood:'steady',pop:'peak'};
     "skinning": false,
     "steadyGold": 48,
     "jackpot": "Moderate",
-    "loot": "<span class=\"loot-rare\">🕸️ Ironweb Spider Silk (~14%)</span><span class=\"loot-epic\">🟣 World BoE Epics (52–56)</span><span class=\"loot-mat\">💰 Coin per kill: Plague Lurker 0c (no coin drop listed)</span><span class=\"loot-mat\">💰 Coin per kill: Venom Mist Lurker 0c (no coin drop listed)</span>",
+    "loot": "<span class=\"loot-rare\">🕸️ Ironweb Spider Silk (~14%)</span><span class=\"loot-epic\">🟣 World BoE Epics (52–56)</span><span class=\"loot-mat\">💰 Drops no Coin: Plague Lurker</span><span class=\"loot-mat\">💰 Drops no Coin: Venom Mist Lurker</span>",
     "spawns": "20–25 mobs • ~4–5 min",
     "mageNote": "Apply poison; easy single-target Frostbolt kills.",
     "contest": "Low",
@@ -1864,7 +1871,7 @@ let picker={time:'30m',mood:'steady',pop:'peak'};
     "skinning": false,
     "steadyGold": 67,
     "jackpot": "High",
-    "loot": "<span class=\"loot-epic\">🟣 World BoE Epics (55–57)</span><span class=\"loot-mat\">⚡ Elemental Air / Breath of Wind</span><span class=\"loot-mat\">💰 Coin per kill: Dust Stormer 0c (no coin drop listed)</span>",
+    "loot": "<span class=\"loot-epic\">🟣 World BoE Epics (55–57)</span><span class=\"loot-mat\">⚡ Elemental Air / Breath of Wind</span><span class=\"loot-mat\">💰 Drops no Coin: Dust Stormer</span>",
     "spawns": "20–25 mobs • ~5 min",
     "mageNote": "Not Frost immune. Casts Lightning Cloud AoE—kite & burst single target.",
     "contest": "Moderate",
@@ -2032,7 +2039,7 @@ let picker={time:'30m',mood:'steady',pop:'peak'};
     "skinning": false,
     "steadyGold": 50,
     "jackpot": "High",
-    "loot": "<span class=\"loot-mat\">Runecloth, Scourgestones</span><span class=\"loot-epic\">World BoEs</span><span class=\"loot-mat\">💰 Coin per kill: Carrion Grub 0c (no coin drop listed)</span><span class=\"loot-mat\">💰 Coin per kill: Dark Caster 5s 05c</span><span class=\"loot-mat\">💰 Coin per kill: Gibbering Ghoul 4s 86c</span><span class=\"loot-mat\">💰 Coin per kill: Living Decay 3s 01c</span><span class=\"loot-mat\">💰 Coin per kill: Vile Tutor 5s 01c</span><span class=\"loot-mat\">💰 Coin per kill: Dark Summoner 4s 84c</span>",
+    "loot": "<span class=\"loot-mat\">Runecloth, Scourgestones</span><span class=\"loot-epic\">World BoEs</span><span class=\"loot-mat\">💰 Drops no Coin: Carrion Grub</span><span class=\"loot-mat\">💰 Coin per kill: Dark Caster 5s 05c</span><span class=\"loot-mat\">💰 Coin per kill: Gibbering Ghoul 4s 86c</span><span class=\"loot-mat\">💰 Coin per kill: Living Decay 3s 01c</span><span class=\"loot-mat\">💰 Coin per kill: Vile Tutor 5s 01c</span><span class=\"loot-mat\">💰 Coin per kill: Dark Summoner 4s 84c</span>",
     "spawns": "Corin's Crossing / Plaguewood circuit",
     "mageNote": "Single-target route; watch for clustered undead pulls.",
     "contest": "Moderate",
@@ -2066,7 +2073,7 @@ let picker={time:'30m',mood:'steady',pop:'peak'};
     "skinning": true,
     "steadyGold": 55,
     "jackpot": "Low",
-    "loot": "<span class=\"loot-mat\">Heavy Scorpid Scales, Rugged Leather, Glowing Scorpid Blood (~36s/kill with 285+ Skinning)</span><span class=\"loot-mat\">💰 Coin per kill: Firetail Scorpid 0c (no coin drop listed)</span>",
+    "loot": "<span class=\"loot-mat\">Heavy Scorpid Scales, Rugged Leather, Glowing Scorpid Blood (~36s/kill with 285+ Skinning)</span><span class=\"loot-mat\">💰 Drops no Coin: Firetail Scorpid</span>",
     "spawns": "Firetail Scorpid camp loop",
     "mageNote": "Skinning 285+ adds value; keep pulls to single targets.",
     "contest": "Low",
@@ -2103,7 +2110,7 @@ let picker={time:'30m',mood:'steady',pop:'peak'};
     "skinning": true,
     "steadyGold": 50,
     "jackpot": "Moderate",
-    "loot": "<span class=\"loot-rare\">🦪 Big-mouth Clams (Golden/Black Pearls)</span><span class=\"loot-mat\">🐢 Turtle Scale, Thick/Rugged Leather <span class=\"skin-tag\">Skin</span></span><span class=\"loot-mat\">💰 Coin per kill: Surf Glider 0c (no coin drop listed)</span>",
+    "loot": "<span class=\"loot-rare\">🦪 Big-mouth Clams (Golden/Black Pearls)</span><span class=\"loot-mat\">🐢 Turtle Scale, Thick/Rugged Leather <span class=\"skin-tag\">Skin</span></span><span class=\"loot-mat\">💰 Drops no Coin: Surf Glider</span>",
     "spawns": "South & East beaches • fast loop",
     "mageNote": "~50g/hr with Skinning (250+); ~20–30g/hr without. Easy Frostbolt kills.",
     "contest": "Low",
@@ -2137,7 +2144,7 @@ let picker={time:'30m',mood:'steady',pop:'peak'};
     "skinning": false,
     "steadyGold": 55,
     "jackpot": "Low",
-    "loot": "<span class=\"loot-rare\">🔥 Essence of Fire (~5%)</span><span class=\"loot-mat\">Elemental Fire (~12%) · Heart of Fire (~12%)</span><span class=\"loot-mat\">💰 Coin per kill: Living Blaze 0c (no coin drop listed)</span><span class=\"loot-mat\">💰 Coin per kill: Scorching Elemental 0c (no coin drop listed)</span>",
+    "loot": "<span class=\"loot-rare\">🔥 Essence of Fire (~5%)</span><span class=\"loot-mat\">Elemental Fire (~12%) · Heart of Fire (~12%)</span><span class=\"loot-mat\">💰 Drops no Coin: Living Blaze</span><span class=\"loot-mat\">💰 Drops no Coin: Scorching Elemental</span>",
     "spawns": "Center volcano slopes • ~4–5 min",
     "mageNote": "Fire elementals take full Frost damage; great single-target farm.",
     "contest": "Moderate",
@@ -2171,7 +2178,7 @@ let picker={time:'30m',mood:'steady',pop:'peak'};
     "skinning": true,
     "steadyGold": 55,
     "jackpot": "Low",
-    "loot": "<span class=\"loot-rare\">💎 Pristine Scale · Glowing Scorpid Blood (17%)</span><span class=\"loot-mat\">Heavy Scorpid Scale (40%), Rugged Leather <span class=\"skin-tag\">Skin</span></span><span class=\"loot-mat\">💰 Coin per kill: Stonelash Flayer 0c (no coin drop listed)</span><span class=\"loot-mat\">💰 Coin per kill: Stonelash Pincer 0c (no coin drop listed)</span><span class=\"loot-mat\">💰 Coin per kill: Rock Stalker 0c (no coin drop listed)</span>",
+    "loot": "<span class=\"loot-rare\">💎 Pristine Scale · Glowing Scorpid Blood (17%)</span><span class=\"loot-mat\">Heavy Scorpid Scale (40%), Rugged Leather <span class=\"skin-tag\">Skin</span></span><span class=\"loot-mat\">💰 Drops no Coin: Stonelash Flayer</span><span class=\"loot-mat\">💰 Drops no Coin: Stonelash Pincer</span><span class=\"loot-mat\">💰 Drops no Coin: Rock Stalker</span>",
     "spawns": "Open desert loop • high density",
     "mageNote": "Requires Skinning; very low competition and easy kiting.",
     "contest": "Low",
@@ -2206,7 +2213,7 @@ let picker={time:'30m',mood:'steady',pop:'peak'};
     "skinning": false,
     "steadyGold": 50,
     "jackpot": "Low",
-    "loot": "<span class=\"loot-rare\">🪨 Essence of Earth (~4%)</span><span class=\"loot-mat\">Elemental Earth (~9–10%) · Solid Stone · Deeprock Salt</span><span class=\"loot-mat\">💰 Coin per kill: Desert Rumbler 0c (no coin drop listed)</span>",
+    "loot": "<span class=\"loot-rare\">🪨 Essence of Earth (~4%)</span><span class=\"loot-mat\">Elemental Earth (~9–10%) · Solid Stone · Deeprock Salt</span><span class=\"loot-mat\">💰 Drops no Coin: Desert Rumbler</span>",
     "spawns": "NW Crystal Vale • ~5 min",
     "mageNote": "~50g/hr single target; no professions required.",
     "contest": "Moderate",
@@ -2383,7 +2390,7 @@ let picker={time:'30m',mood:'steady',pop:'peak'};
     "skinning": false,
     "steadyGold": 68,
     "jackpot": "Moderate",
-    "loot": "<span class=\"loot-mat\">Basilisk Brain · Vulture Gizzard · Scorpok Pincer · Snickerfang Jowl · Blasted Boar Lung</span><span class=\"loot-mat\">💰 Coin per kill: Ashmane Boar 0c (no coin drop listed)</span><span class=\"loot-mat\">💰 Coin per kill: Redstone Basilisk 0c (no coin drop listed)</span><span class=\"loot-mat\">💰 Coin per kill: Black Slayer 0c (no coin drop listed)</span><span class=\"loot-mat\">💰 Coin per kill: Scorpok Stinger 0c (no coin drop listed)</span><span class=\"loot-mat\">💰 Coin per kill: Starving Snickerfang 0c (no coin drop listed)</span>",
+    "loot": "<span class=\"loot-mat\">Basilisk Brain · Vulture Gizzard · Scorpok Pincer · Snickerfang Jowl · Blasted Boar Lung</span><span class=\"loot-mat\">💰 Drops no Coin: Ashmane Boar</span><span class=\"loot-mat\">💰 Drops no Coin: Redstone Basilisk</span><span class=\"loot-mat\">💰 Drops no Coin: Black Slayer</span><span class=\"loot-mat\">💰 Drops no Coin: Scorpok Stinger</span><span class=\"loot-mat\">💰 Drops no Coin: Starving Snickerfang</span>",
     "spawns": "Claim one spawn cluster; compete across multiple layers",
     "mageNote": "~40–75g/hr; tested ~68–70g/hr uncontested. Very consistent demand around raid times (~5 PM+ server), but heavily farmed across layers.",
     "contest": "High",
@@ -2447,7 +2454,7 @@ let picker={time:'30m',mood:'steady',pop:'peak'};
     "skinning": false,
     "steadyGold": 50,
     "jackpot": "High",
-    "loot": "<span class=\"loot-rare\">Essence of Water (18% drop rate)</span><span class=\"loot-mat\">💰 Coin per kill: Toxic Horror 0c (no coin drop listed)</span>",
+    "loot": "<span class=\"loot-rare\">Essence of Water (18% drop rate)</span><span class=\"loot-mat\">💰 Drops no Coin: Toxic Horror</span>",
     "spawns": "Irontree Woods loop",
     "mageNote": "50+g/hr, up to 100g+/hr uncontested. Extremely contested / PvP hotspot at peak hours; best late at night. Shadow-nerf reports exist.",
     "contest": "Very High",
@@ -2481,7 +2488,7 @@ let picker={time:'30m',mood:'steady',pop:'peak'};
     "skinning": false,
     "steadyGold": 40,
     "jackpot": "Moderate",
-    "loot": "<span class=\"loot-mat\">Elemental Fire (18%) · Heart of Fire (18%) · Essence of Fire (6%)</span><span class=\"loot-mat\">💰 Coin per kill: Entropic Beast 0c (no coin drop listed)</span><span class=\"loot-mat\">💰 Coin per kill: Entropic Horror 0c (no coin drop listed)</span>",
+    "loot": "<span class=\"loot-mat\">Elemental Fire (18%) · Heart of Fire (18%) · Essence of Fire (6%)</span><span class=\"loot-mat\">💰 Drops no Coin: Entropic Beast</span><span class=\"loot-mat\">💰 Drops no Coin: Entropic Horror</span>",
     "spawns": "Felwood fire-elemental circuit",
     "mageNote": "~30–50g/hr; very low competition and a chill single-target farm.",
     "contest": "Low",
@@ -2554,7 +2561,7 @@ let picker={time:'30m',mood:'steady',pop:'peak'};
     "skinning": true,
     "steadyGold": 67.5,
     "jackpot": "Moderate",
-    "loot": "<span class=\"loot-mat\">🧶 Fel Hide (Skinned · ~2–5% low drop rate)</span><span class=\"loot-mat\">🧶 Fel Leather (Skinned · drop chance not specified)</span><span class=\"loot-mat\">🧶 Rugged Leather (Skinned · drop chance not specified)</span><span class=\"loot-mat\">🧶 Rugged Hide (Skinned · drop chance not specified)</span><span class=\"loot-mat\">🍖 Turtle Meat (Cooking · drop chance not specified)</span><span class=\"loot-mat\">🍖 Stag Meat (Cooking · drop chance not specified)</span><span class=\"loot-mat\">🦪 Big-mouth Clam (Child of Tortolla · drop chance not specified)</span><span class=\"loot-mat\">🟡 Golden Pearl chance (from clams · drop chance not specified)</span><span class=\"loot-mat\">💰 Coin per kill: Child of Tortolla 0c (no coin drop listed)</span><span class=\"loot-mat\">💰 Coin per kill: Predatory Hyjal Stag 0c (no coin drop listed)</span>",
+    "loot": "<span class=\"loot-mat\">🧶 Fel Hide (Skinned · ~2–5% low drop rate)</span><span class=\"loot-mat\">🧶 Fel Leather (Skinned · drop chance not specified)</span><span class=\"loot-mat\">🧶 Rugged Leather (Skinned · drop chance not specified)</span><span class=\"loot-mat\">🧶 Rugged Hide (Skinned · drop chance not specified)</span><span class=\"loot-mat\">🍖 Turtle Meat (Cooking · drop chance not specified)</span><span class=\"loot-mat\">🍖 Stag Meat (Cooking · drop chance not specified)</span><span class=\"loot-mat\">🦪 Big-mouth Clam (Child of Tortolla · drop chance not specified)</span><span class=\"loot-mat\">🟡 Golden Pearl chance (from clams · drop chance not specified)</span><span class=\"loot-mat\">💰 Drops no Coin: Child of Tortolla</span><span class=\"loot-mat\">💰 Drops no Coin: Predatory Hyjal Stag</span>",
     "spawns": "Pond loop · instant/chain respawns on Child of Tortolla · fast respawns on stags",
     "mageNote": "~50–85g/hr depending on Fel Hide price; volatile and trending up ~4–7g. Easy Frost Mage route farmed on a level 60 Frost Mage. Fel Hide is used in epic Leatherworking crafts and Forceful/Mystic Rugged Armor Kits; Stag Meat is used in a new WoW Forever cooking recipe. <a href=\"https://www.youtube.com/watch?v=paQ1yIrQMns\" target=\"_blank\" rel=\"noopener noreferrer\">▶ Video guide</a>",
     "contest": "Unknown",

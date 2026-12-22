@@ -2562,7 +2562,7 @@ let picker={time:'30m',mood:'steady',pop:'peak'};
     "type": "AoE",
     "zone": "Western Plaguelands",
     "spot": "Sorrow Hill (51, 77)",
-    "mobs": "Skeletal Flayer (Lvl 50–51, ~2,880–2,980 HP); Slavering Ghoul (Lvl 50–52, ~2,880–3,082 HP)",
+    "mobs": "Skeletal Flayer, Slavering Ghoul (2,880–3,082 HP)",
     "levelMin": 50,
     "levelMax": 52,
     "skinning": false,
@@ -2594,7 +2594,7 @@ let picker={time:'30m',mood:'steady',pop:'peak'};
     "type": "AoE",
     "zone": "Western Plaguelands",
     "spot": "Dalson’s Tears (45, 53)",
-    "mobs": "Rotting Cadaver (Lvl 53–54, 3,189–3,293 HP); Blighted Zombie (Lvl 52–53, 3,082–3,189 HP); Skeletal Terror (Lvl 52–54, 3,082–3,293 HP — avoid/kill separately)",
+    "mobs": "Rotting Cadaver, Blighted Zombie (3,082–3,293 HP)",
     "levelMin": 52,
     "levelMax": 54,
     "skinning": false,
@@ -2626,7 +2626,7 @@ let picker={time:'30m',mood:'steady',pop:'peak'};
     "type": "AoE",
     "zone": "Western Plaguelands",
     "spot": "Scarlet Workers, Hearthglen (46, 15)",
-    "mobs": "Scarlet Worker (Lvl 55–57, 3,529–3,758 HP; normal humanoid). Avoid Scarlet elite guards, Scarlet Magi and patrols.",
+    "mobs": "Scarlet Worker (3,529–3,758 HP)",
     "levelMin": 55,
     "levelMax": 57,
     "skinning": false,
@@ -2760,8 +2760,10 @@ let picker={time:'30m',mood:'steady',pop:'peak'};
     function linkMobLabel(label){
       const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
       const searchUrl=name=>`https://www.wowhead.com/forever/search?q=${encodeURIComponent(name)}`;
-      const tokens=[];let buf='',depth=0;for(const ch of String(label)){if(ch==='(')depth++;if(ch===')')depth=Math.max(0,depth-1);if(depth===0&&/[,/·→&]/.test(ch)){if(buf.trim())tokens.push(buf.trim());buf='';}else buf+=ch;}if(buf.trim())tokens.push(buf.trim());
-      return `<div class="mob-stack">${tokens.map(raw=>{const part=raw.trim(),m=part.match(/^(.*?)(\s*\([^()]*\))?$/),name=(m[1]||'').trim(),note=m[2]||'',id=MOB_IDS[name],url=id?`https://www.wowhead.com/forever/npc=${id}`:searchUrl(name),hp=id&&NPC_HP_BY_ID[id]?NPC_HP_BY_ID[id]:(note&&/HP/i.test(note)?note.replace(/[()]/g,'').replace(/\s*HP/i,''):''),maxHp=hpNumericRange(hp).at(-1),hpTag=hp?`<span class="mob-hp" style="--hp-color:${hpColorFor(maxHp||0)}" title="HP range; tint scaled against listed farm mobs">♥ ${esc(hp)}</span>`:'';return `<div class="mob-row"><a class="mob-link" href="${url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">${esc(name)}</a>${hpTag}</div>`;}).join('')}</div>`;
+      const text=String(label),aggregate=text.match(/\s*\(([^()]*)\)\s*$/),hpAtEnd=aggregate&&/\bHP\b/i.test(aggregate[1]);
+      const source=hpAtEnd?text.slice(0,aggregate.index):text;
+      const tokens=[];let buf='',depth=0;for(const ch of source){if(ch==='(')depth++;if(ch===')')depth=Math.max(0,depth-1);if(depth===0&&/[,/·→&]/.test(ch)){if(buf.trim())tokens.push(buf.trim());buf='';}else buf+=ch;}if(buf.trim())tokens.push(buf.trim());
+      return `<div class="mob-stack">${tokens.map((raw,index)=>{const part=raw.trim(),m=part.match(/^(.*?)(\s*\([^()]*\))?$/),name=(m[1]||'').trim(),note=m[2]||'',id=MOB_IDS[name],url=id?`https://www.wowhead.com/forever/npc=${id}`:searchUrl(name),hp=hpAtEnd?(index===tokens.length-1?aggregate[1].trim():''):id&&NPC_HP_BY_ID[id]?NPC_HP_BY_ID[id]:(note&&/HP/i.test(note)?note.replace(/[()]/g,'').replace(/\s*HP/i,''):''),maxHp=hpNumericRange(hp).at(-1),hpTag=hp?`<span class="mob-hp" style="--hp-color:${hpColorFor(maxHp||0)}" title="HP range; tint scaled against listed farm mobs">♥ ${esc(hp)}</span>`:'';return `<div class="mob-row"><a class="mob-link" href="${url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">${esc(name)}</a>${hpTag}</div>`;}).join('')}</div>`;
     }
 
     function renderTable() {

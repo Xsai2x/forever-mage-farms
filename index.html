@@ -3871,7 +3871,7 @@ let picker={time:'30m',mood:'steady',pop:'peak'};
   </script>
   
 <style id="open-world-sticky-header-fix">
-  /* Let open-world table headings stick to the document viewport beneath the live sticky banner. */
+  /* Desktop: let open-world headings stick beneath the live banner without changing the established layout. */
   .table-wrap { overflow: visible; }
   .farm-table > thead > tr > th {
     position: sticky;
@@ -3881,8 +3881,47 @@ let picker={time:'30m',mood:'steady',pop:'peak'};
     box-shadow: inset 0 -1px 0 #504137;
   }
   html[data-theme="atrocity"] .farm-table > thead > tr > th { background: #151518; box-shadow: inset 0 -1px 0 #29292d; }
-  @media (max-width: 600px) {
-    .farm-table > thead > tr > th { top: 0; }
+
+  /* On narrow screens the viewport must be a real horizontal scroller. The earlier
+     sticky-header override made .table-wrap overflow:visible, cancelling the
+     touch-scrolling wrapper rules above; combined with a fixed 100%-wide table it
+     forced ten columns into the handset width. Keep the ledger at readable width
+     and make its header static while the user scrolls the horizontal viewport. */
+  @media (max-width: 900px) {
+    #openWorldPanel .table-wrap {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+    }
+    #openWorldPanel .table-wrap > .farm-table {
+      width: 1600px;
+      min-width: 1600px;
+      table-layout: fixed;
+    }
+    #openWorldPanel .farm-table > thead > tr > th {
+      position: static;
+      top: auto;
+      z-index: auto;
+    }
+    .all-items-table-wrap {
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+    }
+    .all-items-table { min-width: 850px; }
+    /* Instanced routes use a separate, already horizontally scrollable ledger. */
+    #instancedPanel .table-shell {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+    }
+    #instancedPanel .ledger { min-width: 800px; }
   }
 </style>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8607d2a720d14b038279025b2b5a82e5","spa":2}' crossorigin="anonymous"></script>

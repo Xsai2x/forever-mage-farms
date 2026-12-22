@@ -2577,7 +2577,7 @@ let picker={time:'30m',mood:'steady',pop:'peak'};
     "skinning": false,
     "steadyGold": 28,
     "jackpot": "High",
-    "loot": "<span class=\"loot-mat\">🧶 Runecloth ~23.5–23.6%</span><span class=\"loot-mat\">🧪 Minion’s Scourgestone ~50%</span><span class=\"loot-mat\">💎 Ichor of Undeath ~4.5–4.6%</span><span class=\"loot-rare\">📜 Recipe: Gift of Arthas ~0.5%</span><span class=\"loot-epic\">🟣 World BoE Epics (50–54)</span>",
+    "loot": "<span class=\"loot-mat\">🧶 Runecloth (~23%)</span><span class=\"loot-mat\">🧪 Minion’s Scourgestone (~50%)</span><span class=\"loot-mat\">💎 Ichor of Undeath (~5%)</span><span class=\"loot-rare\">📜 Recipe: Gift of Arthas (~0.5%)</span><span class=\"loot-epic\">🟣 World BoE Epics (50–54)</span>",
     "spawns": "67 Flayers + 53 Ghouls; ~6-min respawns. Rotate the graveyard packs.",
     "mageNote": "Pull controlled packs: Flayers hit in melee; Ghouls add Toxic Saliva/Thrash. Keep an escape ready.",
     "contest": "Moderate",
@@ -2609,7 +2609,7 @@ let picker={time:'30m',mood:'steady',pop:'peak'};
     "skinning": false,
     "steadyGold": 35,
     "jackpot": "High",
-    "loot": "<span class=\"loot-mat\">🧶 Runecloth ~22.7–23.3%</span><span class=\"loot-mat\">🧪 Minion’s Scourgestone ~50%</span><span class=\"loot-mat\">💎 Ichor of Undeath ~5.6–8.4%</span><span class=\"loot-epic\">🟣 World BoE Epics (52–56)</span>",
+    "loot": "<span class=\"loot-mat\">🧶 Runecloth (~23%)</span><span class=\"loot-mat\">🧪 Minion’s Scourgestone (~50%)</span><span class=\"loot-mat\">💎 Ichor of Undeath (~6%)</span><span class=\"loot-epic\">🟣 World BoE Epics (52–56)</span>",
     "spawns": "26 Cadavers + 26 Zombies; ~6-min respawns. Packs cluster around the farmhouse and cauldron field.",
     "mageNote": "Skeletal Terrors fear—exclude them from AoE pulls. Watch melee trains and nearby quest/elite adds.",
     "contest": "Moderate",
@@ -2641,7 +2641,7 @@ let picker={time:'30m',mood:'steady',pop:'peak'};
     "skinning": false,
     "steadyGold": 32,
     "jackpot": "High",
-    "loot": "<span class=\"loot-mat\">🧶 Runecloth ~24.9%</span><span class=\"loot-mat\">🍖 Alterac Swiss ~12.3%</span><span class=\"loot-mat\">🍖 Morning Glory Dew ~2.3–2.5%</span><span class=\"loot-epic\">🟣 World BoE Epics (55–60)</span>",
+    "loot": "<span class=\"loot-mat\">🧶 Runecloth (~25%)</span><span class=\"loot-mat\">🍖 Alterac Swiss (~12%)</span><span class=\"loot-mat\">🍖 Morning Glory Dew (~2.4%)</span><span class=\"loot-epic\">🟣 World BoE Epics (55–60)</span>",
     "spawns": "56 Workers across Hearthglen; ~14-min respawns. Farm outer pockets away from elites.",
     "mageNote": "Target normal Workers only; nearby elites hit hard, casters channel, and patrols may join.",
     "contest": "High",
@@ -2992,6 +2992,22 @@ let picker={time:'30m',mood:'steady',pop:'peak'};
       window.addEventListener('resize', update, { passive: true });
     })();
   </script>
-  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8607d2a720d14b038279025b2b5a82e5","spa":2}' crossorigin="anonymous"></script>
+  
+<style id="open-world-sticky-header-fix">
+  /* Let open-world table headings stick to the document viewport beneath the live sticky banner. */
+  .table-wrap { overflow: visible; }
+  .farm-table > thead > tr > th {
+    position: sticky;
+    top: var(--top-banner-height, 0px);
+    z-index: 35;
+    background: #17171a;
+    box-shadow: inset 0 -1px 0 #504137;
+  }
+  html[data-theme="atrocity"] .farm-table > thead > tr > th { background: #151518; box-shadow: inset 0 -1px 0 #29292d; }
+  @media (max-width: 600px) {
+    .farm-table > thead > tr > th { top: 0; }
+  }
+</style>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8607d2a720d14b038279025b2b5a82e5","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>

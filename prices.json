@@ -6,24 +6,28 @@
     "ruleset": "normal",
     "faction": "alliance"
   },
-  "capturedAt": "2026-12-22T23:02:52Z",
-  "generatedAt": "2026-12-22T23:17:20.050Z",
+  "capturedAt": "2026-12-23T05:14:30Z",
+  "generatedAt": "2026-12-23T06:13:41.655Z",
   "source": "wow.gg live EU Normal Alliance market",
   "units": "gold",
   "items": {
     "647": {
       "id": 647,
       "name": "Destiny",
-      "quantity": 20,
+      "quantity": 11,
       "liveGold": 448.999,
       "minBuyoutGold": 448.999,
-      "medianGold": 464.99,
-      "baseline7dGold": 445,
-      "median30dGold": 379.9999,
+      "medianGold": 465.99,
+      "baseline7dGold": 449,
+      "median30dGold": 380,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
           "d": "2026-12-22",
+          "p": 448.999
+        },
+        {
+          "d": "2026-12-23",
           "p": 448.999
         }
       ]
@@ -31,33 +35,41 @@
     "809": {
       "id": 809,
       "name": "Bloodrazor",
-      "quantity": 18,
-      "liveGold": 55.1999,
-      "minBuyoutGold": 55.1999,
-      "medianGold": 60.2799,
+      "quantity": 10,
+      "liveGold": 54.9999,
+      "minBuyoutGold": 54.9999,
+      "medianGold": 57.1999,
       "baseline7dGold": 55,
-      "median30dGold": 50.9999,
+      "median30dGold": 52,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
           "d": "2026-12-22",
           "p": 55.1999
+        },
+        {
+          "d": "2026-12-23",
+          "p": 54.9999
         }
       ]
     },
     "810": {
       "id": 810,
       "name": "Hammer of the Northern Wind",
-      "quantity": 12,
+      "quantity": 6,
       "liveGold": 10.9998,
       "minBuyoutGold": 10.9998,
       "medianGold": 11,
       "baseline7dGold": 12.8,
-      "median30dGold": 14.1722,
+      "median30dGold": 14.1922,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
           "d": "2026-12-22",
+          "p": 10.9998
+        },
+        {
+          "d": "2026-12-23",
           "p": 10.9998
         }
       ]
@@ -65,10 +77,10 @@
     "811": {
       "id": 811,
       "name": "Axe of the Deep Woods",
-      "quantity": 36,
-      "liveGold": 42.955,
-      "minBuyoutGold": 42.955,
-      "medianGold": 50.2499,
+      "quantity": 19,
+      "liveGold": 42,
+      "minBuyoutGold": 42,
+      "medianGold": 50.1099,
       "baseline7dGold": 43,
       "median30dGold": 55,
       "pricingNote": "wow.gg min buyout",
@@ -76,33 +88,41 @@
         {
           "d": "2026-12-22",
           "p": 42.955
+        },
+        {
+          "d": "2026-12-23",
+          "p": 42
         }
       ]
     },
     "812": {
       "id": 812,
       "name": "Glowing Brightwood Staff",
-      "quantity": 13,
-      "liveGold": 345,
-      "minBuyoutGold": 345,
-      "medianGold": 369.9585,
+      "quantity": 17,
+      "liveGold": 265,
+      "minBuyoutGold": 265,
+      "medianGold": 344.5,
       "baseline7dGold": 198.9799,
-      "median30dGold": 189.4998,
+      "median30dGold": 189.99,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
           "d": "2026-12-22",
           "p": 345
+        },
+        {
+          "d": "2026-12-23",
+          "p": 265
         }
       ]
     },
     "833": {
       "id": 833,
       "name": "Lifestone",
-      "quantity": 27,
-      "liveGold": 66.9999,
-      "minBuyoutGold": 66.9999,
-      "medianGold": 68,
+      "quantity": 21,
+      "liveGold": 54,
+      "minBuyoutGold": 54,
+      "medianGold": 67.9999,
       "baseline7dGold": 39.8,
       "median30dGold": 46.94,
       "pricingNote": "wow.gg min buyout",
@@ -110,18 +130,22 @@
         {
           "d": "2026-12-22",
           "p": 66.9999
+        },
+        {
+          "d": "2026-12-23",
+          "p": 54
         }
       ]
     },
     "871": {
       "id": 871,
       "name": "Flurry Axe",
-      "quantity": 11,
-      "liveGold": 420,
-      "minBuyoutGold": 420,
-      "medianGold": 420.6769,
-      "baseline7dGold": 449.5,
-      "median30dGold": 379,
+      "quantity": 12,
+      "liveGold": 419,
+      "minBuyoutGold": 419,
+      "medianGold": 420.5569,
+      "baseline7dGold": 449,
+      "median30dGold": 390.5,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
@@ -131,39 +155,51 @@
         {
           "d": "2026-12-22",
           "p": 420
+        },
+        {
+          "d": "2026-12-23",
+          "p": 419
         }
       ]
     },
     "942": {
       "id": 942,
       "name": "Freezing Band",
-      "quantity": 31,
-      "liveGold": 10.99,
-      "minBuyoutGold": 10.99,
-      "medianGold": 12,
-      "baseline7dGold": 11,
-      "median30dGold": 13.9999,
+      "quantity": 19,
+      "liveGold": 10.0098,
+      "minBuyoutGold": 10.0098,
+      "medianGold": 10.99,
+      "baseline7dGold": 10.99,
+      "median30dGold": 13.94,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
           "d": "2026-12-22",
           "p": 10.99
+        },
+        {
+          "d": "2026-12-23",
+          "p": 10.0098
         }
       ]
     },
     "944": {
       "id": 944,
       "name": "Elemental Mage Staff",
-      "quantity": 20,
+      "quantity": 4,
       "liveGold": 397,
       "minBuyoutGold": 397,
-      "medianGold": 400,
-      "baseline7dGold": 470.98,
-      "median30dGold": 438.98,
+      "medianGold": 410,
+      "baseline7dGold": 470,
+      "median30dGold": 438.878,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
           "d": "2026-12-22",
+          "p": 397
+        },
+        {
+          "d": "2026-12-23",
           "p": 397
         }
       ]
@@ -171,10 +207,10 @@
     "1168": {
       "id": 1168,
       "name": "Skullflame Shield",
-      "quantity": 20,
+      "quantity": 12,
       "liveGold": 449,
       "minBuyoutGold": 449,
-      "medianGold": 459,
+      "medianGold": 455,
       "baseline7dGold": 456.97,
       "median30dGold": 498.5,
       "pricingNote": "wow.gg min buyout",
@@ -182,15 +218,19 @@
         {
           "d": "2026-12-22",
           "p": 449
+        },
+        {
+          "d": "2026-12-23",
+          "p": 449
         }
       ]
     },
     "1263": {
       "id": 1263,
       "name": "Brain Hacker",
-      "quantity": 9,
-      "liveGold": 170,
-      "minBuyoutGold": 170,
+      "quantity": 5,
+      "liveGold": 168,
+      "minBuyoutGold": 168,
       "medianGold": 170,
       "baseline7dGold": 195,
       "median30dGold": 220,
@@ -199,50 +239,62 @@
         {
           "d": "2026-12-22",
           "p": 170
+        },
+        {
+          "d": "2026-12-23",
+          "p": 168
         }
       ]
     },
     "1315": {
       "id": 1315,
       "name": "Lei of Lilies",
-      "quantity": 37,
-      "liveGold": 12.0108,
-      "minBuyoutGold": 15.0069,
-      "medianGold": 20.995,
-      "baseline7dGold": 6.4467,
+      "quantity": 22,
+      "liveGold": 13.8999,
+      "minBuyoutGold": 13.8999,
+      "medianGold": 19.9999,
+      "baseline7dGold": 6.4499,
       "median30dGold": 6.0098,
-      "pricingNote": "protected blend of min buyout and 7d median",
+      "pricingNote": "wow.gg min buyout",
       "history": [
         {
           "d": "2026-12-22",
           "p": 12.0108
+        },
+        {
+          "d": "2026-12-23",
+          "p": 13.8999
         }
       ]
     },
     "1443": {
       "id": 1443,
       "name": "Jeweled Amulet of Cainwyn",
-      "quantity": 12,
-      "liveGold": 160,
-      "minBuyoutGold": 160,
-      "medianGold": 165.95,
+      "quantity": 3,
+      "liveGold": 159.9999,
+      "minBuyoutGold": 159.9999,
+      "medianGold": 165.9999,
       "baseline7dGold": 168.7777,
-      "median30dGold": 142.009,
+      "median30dGold": 143,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
           "d": "2026-12-22",
           "p": 160
+        },
+        {
+          "d": "2026-12-23",
+          "p": 159.9999
         }
       ]
     },
     "1520": {
       "id": 1520,
       "name": "Troll Sweat",
-      "quantity": 612,
-      "liveGold": 0.0069,
-      "minBuyoutGold": 0.0069,
-      "medianGold": 0.0076,
+      "quantity": 316,
+      "liveGold": 0.0071,
+      "minBuyoutGold": 0.0071,
+      "medianGold": 0.0072,
       "baseline7dGold": 0.0071,
       "median30dGold": 0.0071,
       "pricingNote": "wow.gg min buyout",
@@ -254,16 +306,20 @@
         {
           "d": "2026-12-22",
           "p": 0.0069
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.0071
         }
       ]
     },
     "1529": {
       "id": 1529,
       "name": "Jade",
-      "quantity": 658,
-      "liveGold": 0.0777,
-      "minBuyoutGold": 0.0777,
-      "medianGold": 0.0889,
+      "quantity": 388,
+      "liveGold": 0.1,
+      "minBuyoutGold": 0.1,
+      "medianGold": 0.1198,
       "baseline7dGold": 0.0939,
       "median30dGold": 0.123,
       "pricingNote": "wow.gg min buyout",
@@ -275,18 +331,22 @@
         {
           "d": "2026-12-22",
           "p": 0.0777
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.1
         }
       ]
     },
     "1710": {
       "id": 1710,
       "name": "Greater Healing Potion",
-      "quantity": 1037,
-      "liveGold": 0.0199,
-      "minBuyoutGold": 0.0199,
-      "medianGold": 0.0233,
-      "baseline7dGold": 0.0233,
-      "median30dGold": 0.0267,
+      "quantity": 835,
+      "liveGold": 0.0185,
+      "minBuyoutGold": 0.0185,
+      "medianGold": 0.0199,
+      "baseline7dGold": 0.0232,
+      "median30dGold": 0.0266,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
@@ -296,15 +356,19 @@
         {
           "d": "2026-12-22",
           "p": 0.0199
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.0185
         }
       ]
     },
     "1979": {
       "id": 1979,
       "name": "Wall of the Dead",
-      "quantity": 6,
-      "liveGold": 39.9989,
-      "minBuyoutGold": 39.9989,
+      "quantity": 5,
+      "liveGold": 40.0523,
+      "minBuyoutGold": 40.0523,
       "medianGold": 40.2089,
       "baseline7dGold": 45,
       "median30dGold": 41,
@@ -313,57 +377,73 @@
         {
           "d": "2026-12-22",
           "p": 39.9989
+        },
+        {
+          "d": "2026-12-23",
+          "p": 40.0523
         }
       ]
     },
     "2099": {
       "id": 2099,
       "name": "Dwarven Hand Cannon",
-      "quantity": 46,
-      "liveGold": 53.9999,
-      "minBuyoutGold": 53.9999,
-      "medianGold": 55.7493,
+      "quantity": 23,
+      "liveGold": 49.99,
+      "minBuyoutGold": 49.99,
+      "medianGold": 54.749,
       "baseline7dGold": 59.46,
-      "median30dGold": 67.9999,
+      "median30dGold": 67.929,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
           "d": "2026-12-22",
           "p": 53.9999
+        },
+        {
+          "d": "2026-12-23",
+          "p": 49.99
         }
       ]
     },
     "2100": {
       "id": 2100,
       "name": "Precisely Calibrated Boomstick",
-      "quantity": 7,
-      "liveGold": 59.9999,
-      "minBuyoutGold": 59.9999,
-      "medianGold": 60,
-      "baseline7dGold": 74.5,
+      "quantity": 5,
+      "liveGold": 59.5959,
+      "minBuyoutGold": 59.5959,
+      "medianGold": 59.9999,
+      "baseline7dGold": 74,
       "median30dGold": 70,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
           "d": "2026-12-22",
           "p": 59.9999
+        },
+        {
+          "d": "2026-12-23",
+          "p": 59.5959
         }
       ]
     },
     "2163": {
       "id": 2163,
       "name": "Shadowblade",
-      "quantity": 23,
-      "liveGold": 93.3939,
-      "minBuyoutGold": 93.3939,
-      "medianGold": 99.9997,
+      "quantity": 10,
+      "liveGold": 94.4,
+      "minBuyoutGold": 94.4,
+      "medianGold": 94.404,
       "baseline7dGold": 75.49,
-      "median30dGold": 68,
+      "median30dGold": 68.0993,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
           "d": "2026-12-22",
           "p": 93.3939
+        },
+        {
+          "d": "2026-12-23",
+          "p": 94.4
         }
       ]
     },
@@ -371,43 +451,51 @@
       "id": 2243,
       "name": "Hand of Edward the Odd",
       "quantity": 8,
-      "liveGold": 522,
-      "minBuyoutGold": 522,
+      "liveGold": 519,
+      "minBuyoutGold": 519,
       "medianGold": 522,
       "baseline7dGold": 569.6969,
-      "median30dGold": 550.909,
+      "median30dGold": 550.59,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
           "d": "2026-12-22",
           "p": 522
+        },
+        {
+          "d": "2026-12-23",
+          "p": 519
         }
       ]
     },
     "2244": {
       "id": 2244,
       "name": "Krol Blade",
-      "quantity": 29,
-      "liveGold": 85.8898,
-      "minBuyoutGold": 85.8898,
-      "medianGold": 89.9999,
+      "quantity": 19,
+      "liveGold": 84.9999,
+      "minBuyoutGold": 84.9999,
+      "medianGold": 89.8749,
       "baseline7dGold": 95.9999,
-      "median30dGold": 109,
+      "median30dGold": 108.9994,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
           "d": "2026-12-22",
           "p": 85.8898
+        },
+        {
+          "d": "2026-12-23",
+          "p": 84.9999
         }
       ]
     },
     "2245": {
       "id": 2245,
       "name": "Helm of Narv",
-      "quantity": 13,
-      "liveGold": 48.44,
-      "minBuyoutGold": 48.44,
-      "medianGold": 53.44,
+      "quantity": 12,
+      "liveGold": 47.99,
+      "minBuyoutGold": 47.99,
+      "medianGold": 48.44,
       "baseline7dGold": 38.4699,
       "median30dGold": 49,
       "pricingNote": "wow.gg min buyout",
@@ -415,16 +503,20 @@
         {
           "d": "2026-12-22",
           "p": 48.44
+        },
+        {
+          "d": "2026-12-23",
+          "p": 47.99
         }
       ]
     },
     "2246": {
       "id": 2246,
       "name": "Myrmidon's Signet",
-      "quantity": 35,
-      "liveGold": 62.19,
-      "minBuyoutGold": 62.19,
-      "medianGold": 66.6748,
+      "quantity": 8,
+      "liveGold": 64.3,
+      "minBuyoutGold": 64.3,
+      "medianGold": 64.34,
       "baseline7dGold": 65,
       "median30dGold": 65.8977,
       "pricingNote": "wow.gg min buyout",
@@ -432,22 +524,30 @@
         {
           "d": "2026-12-22",
           "p": 62.19
+        },
+        {
+          "d": "2026-12-23",
+          "p": 64.3
         }
       ]
     },
     "2291": {
       "id": 2291,
       "name": "Kang the Decapitator",
-      "quantity": 9,
+      "quantity": 7,
       "liveGold": 50,
       "minBuyoutGold": 50,
       "medianGold": 50,
-      "baseline7dGold": 49.8799,
+      "baseline7dGold": 50,
       "median30dGold": 46.99,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
           "d": "2026-12-22",
+          "p": 50
+        },
+        {
+          "d": "2026-12-23",
           "p": 50
         }
       ]
@@ -455,10 +555,10 @@
     "2447": {
       "id": 2447,
       "name": "Peacebloom",
-      "quantity": 16453,
-      "liveGold": 0.0011,
-      "minBuyoutGold": 0.0011,
-      "medianGold": 0.0017,
+      "quantity": 11019,
+      "liveGold": 0.001,
+      "minBuyoutGold": 0.001,
+      "medianGold": 0.0026,
       "baseline7dGold": 0.0036,
       "median30dGold": 0.0087,
       "pricingNote": "wow.gg min buyout",
@@ -470,16 +570,20 @@
         {
           "d": "2026-12-22",
           "p": 0.0011
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.001
         }
       ]
     },
     "2589": {
       "id": 2589,
       "name": "Linen Cloth",
-      "quantity": 41539,
-      "liveGold": 0.0021,
-      "minBuyoutGold": 0.0021,
-      "medianGold": 0.0298,
+      "quantity": 37315,
+      "liveGold": 0.0022,
+      "minBuyoutGold": 0.0022,
+      "medianGold": 0.0299,
       "baseline7dGold": 0.0027,
       "median30dGold": 0.003,
       "pricingNote": "wow.gg min buyout",
@@ -491,15 +595,19 @@
         {
           "d": "2026-12-22",
           "p": 0.0021
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.0022
         }
       ]
     },
     "2592": {
       "id": 2592,
       "name": "Wool Cloth",
-      "quantity": 28448,
-      "liveGold": 0.0098,
-      "minBuyoutGold": 0.0098,
+      "quantity": 27228,
+      "liveGold": 0.0116,
+      "minBuyoutGold": 0.0116,
       "medianGold": 0.0119,
       "baseline7dGold": 0.0127,
       "median30dGold": 0.0144,
@@ -512,17 +620,21 @@
         {
           "d": "2026-12-22",
           "p": 0.0098
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.0116
         }
       ]
     },
     "2772": {
       "id": 2772,
       "name": "Iron Ore",
-      "quantity": 8029,
-      "liveGold": 0.0338,
-      "minBuyoutGold": 0.0338,
-      "medianGold": 0.0374,
-      "baseline7dGold": 0.0384,
+      "quantity": 3385,
+      "liveGold": 0.0368,
+      "minBuyoutGold": 0.0368,
+      "medianGold": 0.038,
+      "baseline7dGold": 0.0381,
       "median30dGold": 0.0386,
       "pricingNote": "wow.gg min buyout",
       "history": [
@@ -533,17 +645,21 @@
         {
           "d": "2026-12-22",
           "p": 0.0338
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.0368
         }
       ]
     },
     "2775": {
       "id": 2775,
       "name": "Silver Ore",
-      "quantity": 3124,
-      "liveGold": 0.0747,
-      "minBuyoutGold": 0.0747,
-      "medianGold": 0.0849,
-      "baseline7dGold": 0.0908,
+      "quantity": 1562,
+      "liveGold": 0.07,
+      "minBuyoutGold": 0.07,
+      "medianGold": 0.095,
+      "baseline7dGold": 0.09,
       "median30dGold": 0.09,
       "pricingNote": "wow.gg min buyout",
       "history": [
@@ -554,68 +670,84 @@
         {
           "d": "2026-12-22",
           "p": 0.0747
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.07
         }
       ]
     },
     "2824": {
       "id": 2824,
       "name": "Hurricane",
-      "quantity": 31,
-      "liveGold": 50.958,
-      "minBuyoutGold": 50.958,
-      "medianGold": 52.5088,
+      "quantity": 16,
+      "liveGold": 50,
+      "minBuyoutGold": 50,
+      "medianGold": 50.958,
       "baseline7dGold": 51.8999,
-      "median30dGold": 52.9,
+      "median30dGold": 52.7999,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
           "d": "2026-12-22",
           "p": 50.958
+        },
+        {
+          "d": "2026-12-23",
+          "p": 50
         }
       ]
     },
     "2915": {
       "id": 2915,
       "name": "Taran Icebreaker",
-      "quantity": 12,
-      "liveGold": 87.9633,
-      "minBuyoutGold": 87.9633,
+      "quantity": 9,
+      "liveGold": 84.9999,
+      "minBuyoutGold": 84.9999,
       "medianGold": 87.985,
       "baseline7dGold": 84.8583,
-      "median30dGold": 87.9998,
+      "median30dGold": 87.99,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
           "d": "2026-12-22",
           "p": 87.9633
+        },
+        {
+          "d": "2026-12-23",
+          "p": 84.9999
         }
       ]
     },
     "3075": {
       "id": 3075,
       "name": "Eye of Flame",
-      "quantity": 35,
-      "liveGold": 7.1979,
-      "minBuyoutGold": 7.1979,
-      "medianGold": 9,
-      "baseline7dGold": 8.4,
-      "median30dGold": 10.989,
+      "quantity": 15,
+      "liveGold": 8.1998,
+      "minBuyoutGold": 8.1998,
+      "medianGold": 8.2098,
+      "baseline7dGold": 8.2577,
+      "median30dGold": 10.3,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
           "d": "2026-12-22",
           "p": 7.1979
+        },
+        {
+          "d": "2026-12-23",
+          "p": 8.1998
         }
       ]
     },
     "3356": {
       "id": 3356,
       "name": "Kingsblood",
-      "quantity": 8672,
-      "liveGold": 0.0065,
-      "minBuyoutGold": 0.0065,
-      "medianGold": 0.0099,
-      "baseline7dGold": 0.02,
+      "quantity": 8134,
+      "liveGold": 0.0077,
+      "minBuyoutGold": 0.0077,
+      "medianGold": 0.0092,
+      "baseline7dGold": 0.0141,
       "median30dGold": 0.0246,
       "pricingNote": "wow.gg min buyout",
       "history": [
@@ -626,17 +758,21 @@
         {
           "d": "2026-12-22",
           "p": 0.0065
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.0077
         }
       ]
     },
     "3357": {
       "id": 3357,
       "name": "Liferoot",
-      "quantity": 2262,
-      "liveGold": 0.0229,
-      "minBuyoutGold": 0.0229,
-      "medianGold": 0.0276,
-      "baseline7dGold": 0.022,
+      "quantity": 6081,
+      "liveGold": 0.0121,
+      "minBuyoutGold": 0.0121,
+      "medianGold": 0.0195,
+      "baseline7dGold": 0.0219,
       "median30dGold": 0.039,
       "pricingNote": "wow.gg min buyout",
       "history": [
@@ -647,34 +783,42 @@
         {
           "d": "2026-12-22",
           "p": 0.0229
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.0121
         }
       ]
     },
     "3395": {
       "id": 3395,
       "name": "Recipe: Limited Invulnerability Potion",
-      "quantity": 80,
-      "liveGold": 0.2097,
-      "minBuyoutGold": 0.2097,
-      "medianGold": 0.2499,
+      "quantity": 43,
+      "liveGold": 0.1995,
+      "minBuyoutGold": 0.1995,
+      "medianGold": 0.2097,
       "baseline7dGold": 0.2869,
-      "median30dGold": 0.25,
+      "median30dGold": 0.2495,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
           "d": "2026-12-22",
           "p": 0.2097
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.1995
         }
       ]
     },
     "3820": {
       "id": 3820,
       "name": "Stranglekelp",
-      "quantity": 4578,
-      "liveGold": 0.0115,
-      "minBuyoutGold": 0.0115,
-      "medianGold": 0.0117,
-      "baseline7dGold": 0.0192,
+      "quantity": 2349,
+      "liveGold": 0.0113,
+      "minBuyoutGold": 0.0113,
+      "medianGold": 0.0146,
+      "baseline7dGold": 0.0191,
       "median30dGold": 0.0246,
       "pricingNote": "wow.gg min buyout",
       "history": [
@@ -685,18 +829,22 @@
         {
           "d": "2026-12-22",
           "p": 0.0115
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.0113
         }
       ]
     },
     "3821": {
       "id": 3821,
       "name": "Goldthorn",
-      "quantity": 16653,
-      "liveGold": 0.0278,
-      "minBuyoutGold": 0.0278,
-      "medianGold": 0.0439,
+      "quantity": 8632,
+      "liveGold": 0.0289,
+      "minBuyoutGold": 0.0289,
+      "medianGold": 0.0389,
       "baseline7dGold": 0.0337,
-      "median30dGold": 0.067,
+      "median30dGold": 0.0669,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
@@ -706,18 +854,22 @@
         {
           "d": "2026-12-22",
           "p": 0.0278
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.0289
         }
       ]
     },
     "4304": {
       "id": 4304,
       "name": "Thick Leather",
-      "quantity": 12265,
-      "liveGold": 0.0472,
-      "minBuyoutGold": 0.0472,
+      "quantity": 3117,
+      "liveGold": 0.0488,
+      "minBuyoutGold": 0.0488,
       "medianGold": 0.05,
-      "baseline7dGold": 0.0529,
-      "median30dGold": 0.0667,
+      "baseline7dGold": 0.0528,
+      "median30dGold": 0.0663,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
@@ -727,16 +879,20 @@
         {
           "d": "2026-12-22",
           "p": 0.0472
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.0488
         }
       ]
     },
     "4306": {
       "id": 4306,
       "name": "Silk Cloth",
-      "quantity": 20764,
-      "liveGold": 0.0157,
-      "minBuyoutGold": 0.0157,
-      "medianGold": 0.021,
+      "quantity": 18324,
+      "liveGold": 0.02,
+      "minBuyoutGold": 0.02,
+      "medianGold": 0.0209,
       "baseline7dGold": 0.021,
       "median30dGold": 0.0214,
       "pricingNote": "wow.gg min buyout",
@@ -748,17 +904,21 @@
         {
           "d": "2026-12-22",
           "p": 0.0157
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.02
         }
       ]
     },
     "4338": {
       "id": 4338,
       "name": "Mageweave Cloth",
-      "quantity": 19529,
-      "liveGold": 0.0439,
-      "minBuyoutGold": 0.0439,
-      "medianGold": 0.0483,
-      "baseline7dGold": 0.049,
+      "quantity": 17576,
+      "liveGold": 0.0418,
+      "minBuyoutGold": 0.0418,
+      "medianGold": 0.0478,
+      "baseline7dGold": 0.0488,
       "median30dGold": 0.055,
       "pricingNote": "wow.gg min buyout",
       "history": [
@@ -769,18 +929,22 @@
         {
           "d": "2026-12-22",
           "p": 0.0439
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.0418
         }
       ]
     },
     "6037": {
       "id": 6037,
       "name": "Truesilver Bar",
-      "quantity": 1596,
-      "liveGold": 0.2,
-      "minBuyoutGold": 0.2,
-      "medianGold": 0.239,
+      "quantity": 849,
+      "liveGold": 0.219,
+      "minBuyoutGold": 0.219,
+      "medianGold": 0.2375,
       "baseline7dGold": 0.2389,
-      "median30dGold": 0.2271,
+      "median30dGold": 0.2279,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
@@ -790,18 +954,22 @@
         {
           "d": "2026-12-22",
           "p": 0.2
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.219
         }
       ]
     },
     "7067": {
       "id": 7067,
       "name": "Elemental Earth",
-      "quantity": 870,
-      "liveGold": 1.0279,
-      "minBuyoutGold": 1.0279,
-      "medianGold": 1.3999,
-      "baseline7dGold": 0.8999,
-      "median30dGold": 0.59,
+      "quantity": 1333,
+      "liveGold": 0.9983,
+      "minBuyoutGold": 0.9983,
+      "medianGold": 1.3759,
+      "baseline7dGold": 0.9027,
+      "median30dGold": 0.5989,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
@@ -811,18 +979,22 @@
         {
           "d": "2026-12-22",
           "p": 1.0279
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.9983
         }
       ]
     },
     "7068": {
       "id": 7068,
       "name": "Elemental Fire",
-      "quantity": 2650,
-      "liveGold": 0.1198,
-      "minBuyoutGold": 0.1198,
-      "medianGold": 0.1746,
+      "quantity": 1604,
+      "liveGold": 0.119,
+      "minBuyoutGold": 0.119,
+      "medianGold": 0.2108,
       "baseline7dGold": 0.2494,
-      "median30dGold": 0.5454,
+      "median30dGold": 0.5479,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
@@ -832,18 +1004,22 @@
         {
           "d": "2026-12-22",
           "p": 0.1198
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.119
         }
       ]
     },
     "7069": {
       "id": 7069,
       "name": "Elemental Air",
-      "quantity": 355,
-      "liveGold": 1.4595,
-      "minBuyoutGold": 1.4595,
-      "medianGold": 2.2074,
-      "baseline7dGold": 1.5996,
-      "median30dGold": 0.8975,
+      "quantity": 520,
+      "liveGold": 1.33,
+      "minBuyoutGold": 1.33,
+      "medianGold": 1.4595,
+      "baseline7dGold": 1.5849,
+      "median30dGold": 0.8999,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
@@ -853,18 +1029,22 @@
         {
           "d": "2026-12-22",
           "p": 1.4595
+        },
+        {
+          "d": "2026-12-23",
+          "p": 1.33
         }
       ]
     },
     "7076": {
       "id": 7076,
       "name": "Essence of Earth",
-      "quantity": 1014,
-      "liveGold": 1.8115,
-      "minBuyoutGold": 1.8115,
-      "medianGold": 1.9799,
+      "quantity": 509,
+      "liveGold": 1.7798,
+      "minBuyoutGold": 1.7798,
+      "medianGold": 1.8888,
       "baseline7dGold": 1.5894,
-      "median30dGold": 2.988,
+      "median30dGold": 2.9795,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
@@ -874,18 +1054,22 @@
         {
           "d": "2026-12-22",
           "p": 1.8115
+        },
+        {
+          "d": "2026-12-23",
+          "p": 1.7798
         }
       ]
     },
     "7077": {
       "id": 7077,
       "name": "Heart of Fire",
-      "quantity": 1018,
-      "liveGold": 0.7128,
-      "minBuyoutGold": 0.7128,
+      "quantity": 666,
+      "liveGold": 0.8689,
+      "minBuyoutGold": 0.8689,
       "medianGold": 0.94,
-      "baseline7dGold": 0.8949,
-      "median30dGold": 0.9362,
+      "baseline7dGold": 0.895,
+      "median30dGold": 0.9387,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
@@ -895,18 +1079,22 @@
         {
           "d": "2026-12-22",
           "p": 0.7128
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.8689
         }
       ]
     },
     "7078": {
       "id": 7078,
       "name": "Essence of Fire",
-      "quantity": 750,
-      "liveGold": 0.379,
-      "minBuyoutGold": 0.379,
-      "medianGold": 0.412,
+      "quantity": 291,
+      "liveGold": 0.37,
+      "minBuyoutGold": 0.37,
+      "medianGold": 0.4149,
       "baseline7dGold": 0.448,
-      "median30dGold": 0.889,
+      "median30dGold": 0.8888,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
@@ -916,18 +1104,22 @@
         {
           "d": "2026-12-22",
           "p": 0.379
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.37
         }
       ]
     },
     "7080": {
       "id": 7080,
       "name": "Essence of Water",
-      "quantity": 844,
-      "liveGold": 4.0258,
-      "minBuyoutGold": 4.0258,
-      "medianGold": 4.1058,
-      "baseline7dGold": 4.0421,
-      "median30dGold": 5.1061,
+      "quantity": 375,
+      "liveGold": 4.0946,
+      "minBuyoutGold": 4.0946,
+      "medianGold": 4.19,
+      "baseline7dGold": 4.1,
+      "median30dGold": 5,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
@@ -937,16 +1129,20 @@
         {
           "d": "2026-12-22",
           "p": 4.0258
+        },
+        {
+          "d": "2026-12-23",
+          "p": 4.0946
         }
       ]
     },
     "7081": {
       "id": 7081,
       "name": "Breath of Wind",
-      "quantity": 482,
-      "liveGold": 0.145,
-      "minBuyoutGold": 0.145,
-      "medianGold": 0.1484,
+      "quantity": 470,
+      "liveGold": 0.13,
+      "minBuyoutGold": 0.13,
+      "medianGold": 0.148,
       "baseline7dGold": 0.1449,
       "median30dGold": 0.15,
       "pricingNote": "wow.gg min buyout",
@@ -958,16 +1154,20 @@
         {
           "d": "2026-12-22",
           "p": 0.145
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.13
         }
       ]
     },
     "7912": {
       "id": 7912,
       "name": "Solid Stone",
-      "quantity": 9439,
-      "liveGold": 0.0125,
-      "minBuyoutGold": 0.0125,
-      "medianGold": 0.0175,
+      "quantity": 5834,
+      "liveGold": 0.0163,
+      "minBuyoutGold": 0.0163,
+      "medianGold": 0.0177,
       "baseline7dGold": 0.0189,
       "median30dGold": 0.0187,
       "pricingNote": "wow.gg min buyout",
@@ -979,17 +1179,21 @@
         {
           "d": "2026-12-22",
           "p": 0.0125
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.0163
         }
       ]
     },
     "7971": {
       "id": 7971,
       "name": "Black Pearl",
-      "quantity": 1515,
-      "liveGold": 0.1185,
-      "minBuyoutGold": 0.1185,
-      "medianGold": 0.15,
-      "baseline7dGold": 0.1318,
+      "quantity": 480,
+      "liveGold": 0.1175,
+      "minBuyoutGold": 0.1175,
+      "medianGold": 0.1375,
+      "baseline7dGold": 0.132,
       "median30dGold": 0.138,
       "pricingNote": "wow.gg min buyout",
       "history": [
@@ -1000,15 +1204,19 @@
         {
           "d": "2026-12-22",
           "p": 0.1185
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.1175
         }
       ]
     },
     "7972": {
       "id": 7972,
       "name": "Ichor of Undeath",
-      "quantity": 3752,
-      "liveGold": 0.04,
-      "minBuyoutGold": 0.04,
+      "quantity": 3128,
+      "liveGold": 0.0388,
+      "minBuyoutGold": 0.0388,
       "medianGold": 0.04,
       "baseline7dGold": 0.04,
       "median30dGold": 0.04,
@@ -1021,6 +1229,10 @@
         {
           "d": "2026-12-22",
           "p": 0.04
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.0388
         }
       ]
     },
@@ -1039,27 +1251,31 @@
     "7989": {
       "id": 7989,
       "name": "Plans: Mithril Spurs",
-      "quantity": 52,
-      "liveGold": 4.09,
-      "minBuyoutGold": 4.09,
+      "quantity": 35,
+      "liveGold": 4.0033,
+      "minBuyoutGold": 4.0033,
       "medianGold": 4.3899,
-      "baseline7dGold": 5.2099,
+      "baseline7dGold": 5.1499,
       "median30dGold": 4.9999,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
           "d": "2026-12-22",
           "p": 4.09
+        },
+        {
+          "d": "2026-12-23",
+          "p": 4.0033
         }
       ]
     },
     "7990": {
       "id": 7990,
       "name": "Plans: Heavy Mithril Helm",
-      "quantity": 47,
-      "liveGold": 0.258,
-      "minBuyoutGold": 0.258,
-      "medianGold": 0.272,
+      "quantity": 26,
+      "liveGold": 0.2701,
+      "minBuyoutGold": 0.2701,
+      "medianGold": 0.2715,
       "baseline7dGold": 0.31,
       "median30dGold": 0.29,
       "pricingNote": "wow.gg min buyout",
@@ -1067,16 +1283,20 @@
         {
           "d": "2026-12-22",
           "p": 0.258
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.2701
         }
       ]
     },
     "7993": {
       "id": 7993,
       "name": "Plans: Dazzling Mithril Rapier",
-      "quantity": 55,
-      "liveGold": 0.6,
-      "minBuyoutGold": 0.6,
-      "medianGold": 0.93,
+      "quantity": 28,
+      "liveGold": 0.59,
+      "minBuyoutGold": 0.59,
+      "medianGold": 0.7,
       "baseline7dGold": 0.338,
       "median30dGold": 0.33,
       "pricingNote": "wow.gg min buyout",
@@ -1084,18 +1304,22 @@
         {
           "d": "2026-12-22",
           "p": 0.6
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.59
         }
       ]
     },
     "8150": {
       "id": 8150,
       "name": "Deeprock Salt",
-      "quantity": 2178,
-      "liveGold": 0.0276,
-      "minBuyoutGold": 0.0276,
-      "medianGold": 0.0345,
+      "quantity": 973,
+      "liveGold": 0.0382,
+      "minBuyoutGold": 0.0382,
+      "medianGold": 0.0388,
       "baseline7dGold": 0.045,
-      "median30dGold": 0.0488,
+      "median30dGold": 0.048,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
@@ -1105,16 +1329,20 @@
         {
           "d": "2026-12-22",
           "p": 0.0276
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.0382
         }
       ]
     },
     "8153": {
       "id": 8153,
       "name": "Wildvine",
-      "quantity": 1587,
-      "liveGold": 0.012,
-      "minBuyoutGold": 0.012,
-      "medianGold": 0.0155,
+      "quantity": 1820,
+      "liveGold": 0.0159,
+      "minBuyoutGold": 0.0159,
+      "medianGold": 0.0199,
       "baseline7dGold": 0.0181,
       "median30dGold": 0.0122,
       "pricingNote": "wow.gg min buyout",
@@ -1126,16 +1354,20 @@
         {
           "d": "2026-12-22",
           "p": 0.012
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.0159
         }
       ]
     },
     "8154": {
       "id": 8154,
       "name": "Scorpid Scale",
-      "quantity": 852,
-      "liveGold": 0.09,
-      "minBuyoutGold": 0.09,
-      "medianGold": 0.1087,
+      "quantity": 593,
+      "liveGold": 0.1033,
+      "minBuyoutGold": 0.1033,
+      "medianGold": 0.11,
       "baseline7dGold": 0.1195,
       "median30dGold": 0.1399,
       "pricingNote": "wow.gg min buyout",
@@ -1147,18 +1379,22 @@
         {
           "d": "2026-12-22",
           "p": 0.09
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.1033
         }
       ]
     },
     "8167": {
       "id": 8167,
       "name": "Turtle Scale",
-      "quantity": 2127,
-      "liveGold": 0.042,
-      "minBuyoutGold": 0.042,
-      "medianGold": 0.0443,
-      "baseline7dGold": 0.0499,
-      "median30dGold": 0.0615,
+      "quantity": 2907,
+      "liveGold": 0.04,
+      "minBuyoutGold": 0.04,
+      "medianGold": 0.042,
+      "baseline7dGold": 0.0485,
+      "median30dGold": 0.0611,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
@@ -1168,18 +1404,22 @@
         {
           "d": "2026-12-22",
           "p": 0.042
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.04
         }
       ]
     },
     "8170": {
       "id": 8170,
       "name": "Rugged Leather",
-      "quantity": 9288,
-      "liveGold": 0.1098,
-      "minBuyoutGold": 0.1098,
-      "medianGold": 0.12,
-      "baseline7dGold": 0.1199,
-      "median30dGold": 0.1593,
+      "quantity": 6634,
+      "liveGold": 0.1087,
+      "minBuyoutGold": 0.1087,
+      "medianGold": 0.118,
+      "baseline7dGold": 0.1198,
+      "median30dGold": 0.1577,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
@@ -1189,15 +1429,19 @@
         {
           "d": "2026-12-22",
           "p": 0.1098
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.1087
         }
       ]
     },
     "8386": {
       "id": 8386,
       "name": "Pattern: Big Voodoo Robe",
-      "quantity": 15,
-      "liveGold": 0.13,
-      "minBuyoutGold": 0.13,
+      "quantity": 12,
+      "liveGold": 0.12,
+      "minBuyoutGold": 0.12,
       "medianGold": 0.13,
       "baseline7dGold": 0.1699,
       "median30dGold": 0.149,
@@ -1206,50 +1450,62 @@
         {
           "d": "2026-12-22",
           "p": 0.13
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.12
         }
       ]
     },
     "8387": {
       "id": 8387,
       "name": "Pattern: Big Voodoo Mask",
-      "quantity": 18,
-      "liveGold": 0.1519,
-      "minBuyoutGold": 0.1519,
-      "medianGold": 0.152,
-      "baseline7dGold": 0.17,
+      "quantity": 11,
+      "liveGold": 0.15,
+      "minBuyoutGold": 0.15,
+      "medianGold": 0.1519,
+      "baseline7dGold": 0.169,
       "median30dGold": 0.1725,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
           "d": "2026-12-22",
           "p": 0.1519
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.15
         }
       ]
     },
     "8389": {
       "id": 8389,
       "name": "Pattern: Big Voodoo Pants",
-      "quantity": 14,
-      "liveGold": 0.134,
-      "minBuyoutGold": 0.134,
-      "medianGold": 0.1345,
-      "baseline7dGold": 0.1449,
+      "quantity": 11,
+      "liveGold": 0.1339,
+      "minBuyoutGold": 0.1339,
+      "medianGold": 0.134,
+      "baseline7dGold": 0.1448,
       "median30dGold": 0.1706,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
           "d": "2026-12-22",
           "p": 0.134
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.1339
         }
       ]
     },
     "8390": {
       "id": 8390,
       "name": "Pattern: Big Voodoo Cloak",
-      "quantity": 23,
+      "quantity": 10,
       "liveGold": 0.13,
       "minBuyoutGold": 0.13,
-      "medianGold": 0.134,
+      "medianGold": 0.13,
       "baseline7dGold": 0.1383,
       "median30dGold": 0.14,
       "pricingNote": "wow.gg min buyout",
@@ -1257,18 +1513,22 @@
         {
           "d": "2026-12-22",
           "p": 0.13
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.13
         }
       ]
     },
     "8391": {
       "id": 8391,
       "name": "Snickerfang Jowl",
-      "quantity": 2853,
-      "liveGold": 0.02,
-      "minBuyoutGold": 0.02,
-      "medianGold": 0.0258,
+      "quantity": 2689,
+      "liveGold": 0.019,
+      "minBuyoutGold": 0.019,
+      "medianGold": 0.0243,
       "baseline7dGold": 0.085,
-      "median30dGold": 0.0858,
+      "median30dGold": 0.0857,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
@@ -1278,15 +1538,19 @@
         {
           "d": "2026-12-22",
           "p": 0.02
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.019
         }
       ]
     },
     "8392": {
       "id": 8392,
       "name": "Blasted Boar Lung",
-      "quantity": 1454,
-      "liveGold": 0.353,
-      "minBuyoutGold": 0.353,
+      "quantity": 1555,
+      "liveGold": 0.2992,
+      "minBuyoutGold": 0.2992,
       "medianGold": 0.5999,
       "baseline7dGold": 0.456,
       "median30dGold": 0.5999,
@@ -1299,18 +1563,22 @@
         {
           "d": "2026-12-22",
           "p": 0.353
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.2992
         }
       ]
     },
     "8393": {
       "id": 8393,
       "name": "Scorpok Pincer",
-      "quantity": 1718,
-      "liveGold": 0.5496,
-      "minBuyoutGold": 0.5496,
+      "quantity": 2109,
+      "liveGold": 0.5098,
+      "minBuyoutGold": 0.5098,
       "medianGold": 0.5497,
       "baseline7dGold": 0.67,
-      "median30dGold": 0.6869,
+      "median30dGold": 0.6799,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
@@ -1320,18 +1588,22 @@
         {
           "d": "2026-12-22",
           "p": 0.5496
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.5098
         }
       ]
     },
     "8394": {
       "id": 8394,
       "name": "Basilisk Brain",
-      "quantity": 704,
-      "liveGold": 0.7,
-      "minBuyoutGold": 0.7,
-      "medianGold": 0.8,
-      "baseline7dGold": 0.8791,
-      "median30dGold": 1.1599,
+      "quantity": 920,
+      "liveGold": 0.6579,
+      "minBuyoutGold": 0.6579,
+      "medianGold": 0.7,
+      "baseline7dGold": 0.8584,
+      "median30dGold": 1.1397,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
@@ -1341,18 +1613,22 @@
         {
           "d": "2026-12-22",
           "p": 0.7
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.6579
         }
       ]
     },
     "8396": {
       "id": 8396,
       "name": "Vulture Gizzard",
-      "quantity": 525,
-      "liveGold": 1.95,
-      "minBuyoutGold": 1.95,
-      "medianGold": 2.3671,
+      "quantity": 673,
+      "liveGold": 1.8098,
+      "minBuyoutGold": 1.8098,
+      "medianGold": 2.0998,
       "baseline7dGold": 2.4,
-      "median30dGold": 2.2794,
+      "median30dGold": 2.269,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
@@ -1362,18 +1638,22 @@
         {
           "d": "2026-12-22",
           "p": 1.95
+        },
+        {
+          "d": "2026-12-23",
+          "p": 1.8098
         }
       ]
     },
     "8831": {
       "id": 8831,
       "name": "Purple Lotus",
-      "quantity": 7138,
-      "liveGold": 0.0324,
-      "minBuyoutGold": 0.0324,
-      "medianGold": 0.0352,
-      "baseline7dGold": 0.045,
-      "median30dGold": 0.0828,
+      "quantity": 3364,
+      "liveGold": 0.0315,
+      "minBuyoutGold": 0.0315,
+      "medianGold": 0.0336,
+      "baseline7dGold": 0.0449,
+      "median30dGold": 0.0825,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
@@ -1383,17 +1663,21 @@
         {
           "d": "2026-12-22",
           "p": 0.0324
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.0315
         }
       ]
     },
     "8838": {
       "id": 8838,
       "name": "Sungrass",
-      "quantity": 9120,
-      "liveGold": 0.0682,
-      "minBuyoutGold": 0.0682,
+      "quantity": 6200,
+      "liveGold": 0.0758,
+      "minBuyoutGold": 0.0758,
       "medianGold": 0.0799,
-      "baseline7dGold": 0.1077,
+      "baseline7dGold": 0.1039,
       "median30dGold": 0.1936,
       "pricingNote": "wow.gg min buyout",
       "history": [
@@ -1404,17 +1688,21 @@
         {
           "d": "2026-12-22",
           "p": 0.0682
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.0758
         }
       ]
     },
     "8839": {
       "id": 8839,
       "name": "Blindweed",
-      "quantity": 9639,
-      "liveGold": 0.248,
-      "minBuyoutGold": 0.248,
-      "medianGold": 0.2639,
-      "baseline7dGold": 0.3169,
+      "quantity": 4281,
+      "liveGold": 0.2418,
+      "minBuyoutGold": 0.2418,
+      "medianGold": 0.2533,
+      "baseline7dGold": 0.3099,
       "median30dGold": 0.2953,
       "pricingNote": "wow.gg min buyout",
       "history": [
@@ -1425,17 +1713,21 @@
         {
           "d": "2026-12-22",
           "p": 0.248
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.2418
         }
       ]
     },
     "8845": {
       "id": 8845,
       "name": "Ghost Mushroom",
-      "quantity": 6632,
-      "liveGold": 0.211,
-      "minBuyoutGold": 0.211,
-      "medianGold": 0.2235,
-      "baseline7dGold": 0.3154,
+      "quantity": 4444,
+      "liveGold": 0.209,
+      "minBuyoutGold": 0.209,
+      "medianGold": 0.2118,
+      "baseline7dGold": 0.3124,
       "median30dGold": 0.5749,
       "pricingNote": "wow.gg min buyout",
       "history": [
@@ -1446,17 +1738,21 @@
         {
           "d": "2026-12-22",
           "p": 0.211
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.209
         }
       ]
     },
     "8846": {
       "id": 8846,
       "name": "Gromsblood",
-      "quantity": 10166,
-      "liveGold": 0.3369,
-      "minBuyoutGold": 0.3369,
-      "medianGold": 0.3561,
-      "baseline7dGold": 0.465,
+      "quantity": 5458,
+      "liveGold": 0.34,
+      "minBuyoutGold": 0.34,
+      "medianGold": 0.4,
+      "baseline7dGold": 0.4543,
       "median30dGold": 0.4497,
       "pricingNote": "wow.gg min buyout",
       "history": [
@@ -1467,13 +1763,17 @@
         {
           "d": "2026-12-22",
           "p": 0.3369
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.34
         }
       ]
     },
     "9295": {
       "id": 9295,
       "name": "Recipe: Invisibility Potion",
-      "quantity": 42,
+      "quantity": 31,
       "liveGold": 0.3299,
       "minBuyoutGold": 0.3299,
       "medianGold": 0.3299,
@@ -1484,30 +1784,38 @@
         {
           "d": "2026-12-22",
           "p": 0.3299
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.3299
         }
       ]
     },
     "9298": {
       "id": 9298,
       "name": "Recipe: Elixir of Giants",
-      "quantity": 39,
-      "liveGold": 0.6,
-      "minBuyoutGold": 0.6,
-      "medianGold": 0.7577,
-      "baseline7dGold": 0.9998,
+      "quantity": 4,
+      "liveGold": 2.3325,
+      "minBuyoutGold": 3.05,
+      "medianGold": 3.05,
+      "baseline7dGold": 0.9999,
       "median30dGold": 0.9,
-      "pricingNote": "wow.gg min buyout",
+      "pricingNote": "protected blend of min buyout and 7d median",
       "history": [
         {
           "d": "2026-12-22",
           "p": 0.6
+        },
+        {
+          "d": "2026-12-23",
+          "p": 2.3325
         }
       ]
     },
     "10300": {
       "id": 10300,
       "name": "Pattern: Red Mageweave Vest",
-      "quantity": 28,
+      "quantity": 11,
       "liveGold": 0.2598,
       "minBuyoutGold": 0.2598,
       "medianGold": 0.2598,
@@ -1518,16 +1826,20 @@
         {
           "d": "2026-12-22",
           "p": 0.2598
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.2598
         }
       ]
     },
     "10315": {
       "id": 10315,
       "name": "Pattern: Red Mageweave Shoulders",
-      "quantity": 35,
-      "liveGold": 0.184,
-      "minBuyoutGold": 0.184,
-      "medianGold": 0.1888,
+      "quantity": 7,
+      "liveGold": 0.188,
+      "minBuyoutGold": 0.188,
+      "medianGold": 0.188,
       "baseline7dGold": 0.1889,
       "median30dGold": 0.1889,
       "pricingNote": "wow.gg min buyout",
@@ -1535,16 +1847,20 @@
         {
           "d": "2026-12-22",
           "p": 0.184
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.188
         }
       ]
     },
     "10320": {
       "id": 10320,
       "name": "Pattern: Red Mageweave Headband",
-      "quantity": 38,
+      "quantity": 18,
       "liveGold": 0.2999,
       "minBuyoutGold": 0.2999,
-      "medianGold": 0.45,
+      "medianGold": 0.2999,
       "baseline7dGold": 0.29,
       "median30dGold": 0.25,
       "pricingNote": "wow.gg min buyout",
@@ -1552,13 +1868,17 @@
         {
           "d": "2026-12-22",
           "p": 0.2999
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.2999
         }
       ]
     },
     "10606": {
       "id": 10606,
       "name": "Schematic: Parachute Cloak",
-      "quantity": 70,
+      "quantity": 44,
       "liveGold": 0.097,
       "minBuyoutGold": 0.097,
       "medianGold": 0.097,
@@ -1569,17 +1889,21 @@
         {
           "d": "2026-12-22",
           "p": 0.097
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.097
         }
       ]
     },
     "10620": {
       "id": 10620,
       "name": "Thorium Ore",
-      "quantity": 6697,
-      "liveGold": 0.213,
-      "minBuyoutGold": 0.213,
-      "medianGold": 0.225,
-      "baseline7dGold": 0.2144,
+      "quantity": 2908,
+      "liveGold": 0.2201,
+      "minBuyoutGold": 0.2201,
+      "medianGold": 0.2236,
+      "baseline7dGold": 0.215,
       "median30dGold": 0.1895,
       "pricingNote": "wow.gg min buyout",
       "history": [
@@ -1590,16 +1914,20 @@
         {
           "d": "2026-12-22",
           "p": 0.213
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.2201
         }
       ]
     },
     "11202": {
       "id": 11202,
       "name": "Formula: Enchant Shield - Stamina",
-      "quantity": 26,
-      "liveGold": 0.21,
-      "minBuyoutGold": 0.21,
-      "medianGold": 0.22,
+      "quantity": 24,
+      "liveGold": 0.2075,
+      "minBuyoutGold": 0.2075,
+      "medianGold": 0.21,
       "baseline7dGold": 0.27,
       "median30dGold": 0.2239,
       "pricingNote": "wow.gg min buyout",
@@ -1607,22 +1935,30 @@
         {
           "d": "2026-12-22",
           "p": 0.21
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.2075
         }
       ]
     },
     "11208": {
       "id": 11208,
       "name": "Formula: Enchant Weapon - Demonslaying",
-      "quantity": 56,
+      "quantity": 33,
       "liveGold": 0.1499,
       "minBuyoutGold": 0.1499,
-      "medianGold": 0.155,
-      "baseline7dGold": 0.1794,
+      "medianGold": 0.15,
+      "baseline7dGold": 0.1758,
       "median30dGold": 0.1529,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
           "d": "2026-12-22",
+          "p": 0.1499
+        },
+        {
+          "d": "2026-12-23",
           "p": 0.1499
         }
       ]
@@ -1630,29 +1966,33 @@
     "11225": {
       "id": 11225,
       "name": "Formula: Enchant Bracer - Greater Stamina",
-      "quantity": 93,
-      "liveGold": 0.76,
-      "minBuyoutGold": 0.76,
-      "medianGold": 0.7958,
-      "baseline7dGold": 0.558,
+      "quantity": 65,
+      "liveGold": 0.655,
+      "minBuyoutGold": 0.655,
+      "medianGold": 0.77,
+      "baseline7dGold": 0.6088,
       "median30dGold": 0.6099,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
           "d": "2026-12-22",
           "p": 0.76
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.655
         }
       ]
     },
     "12363": {
       "id": 12363,
       "name": "Arcane Crystal",
-      "quantity": 684,
-      "liveGold": 14.7,
-      "minBuyoutGold": 14.7,
-      "medianGold": 15.0892,
+      "quantity": 676,
+      "liveGold": 13.44,
+      "minBuyoutGold": 13.44,
+      "medianGold": 14.74,
       "baseline7dGold": 12.0095,
-      "median30dGold": 13.4899,
+      "median30dGold": 13.4898,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
@@ -1662,18 +2002,22 @@
         {
           "d": "2026-12-22",
           "p": 14.7
+        },
+        {
+          "d": "2026-12-23",
+          "p": 13.44
         }
       ]
     },
     "12364": {
       "id": 12364,
       "name": "Huge Emerald",
-      "quantity": 319,
-      "liveGold": 1.07,
-      "minBuyoutGold": 1.07,
-      "medianGold": 1.2789,
+      "quantity": 45,
+      "liveGold": 1.1,
+      "minBuyoutGold": 1.1,
+      "medianGold": 1.2,
       "baseline7dGold": 1.1594,
-      "median30dGold": 1.1598,
+      "median30dGold": 1.16,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
@@ -1683,17 +2027,21 @@
         {
           "d": "2026-12-22",
           "p": 1.07
+        },
+        {
+          "d": "2026-12-23",
+          "p": 1.1
         }
       ]
     },
     "12365": {
       "id": 12365,
       "name": "Dense Stone",
-      "quantity": 5607,
-      "liveGold": 0.0379,
-      "minBuyoutGold": 0.0379,
-      "medianGold": 0.0428,
-      "baseline7dGold": 0.0443,
+      "quantity": 4184,
+      "liveGold": 0.04,
+      "minBuyoutGold": 0.04,
+      "medianGold": 0.0423,
+      "baseline7dGold": 0.0439,
       "median30dGold": 0.0439,
       "pricingNote": "wow.gg min buyout",
       "history": [
@@ -1704,22 +2052,30 @@
         {
           "d": "2026-12-22",
           "p": 0.0379
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.04
         }
       ]
     },
     "12682": {
       "id": 12682,
       "name": "Plans: Thorium Armor",
-      "quantity": 28,
+      "quantity": 9,
       "liveGold": 0.4,
       "minBuyoutGold": 0.4,
       "medianGold": 0.4,
       "baseline7dGold": 0.4399,
-      "median30dGold": 0.4969,
+      "median30dGold": 0.497,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
           "d": "2026-12-22",
+          "p": 0.4
+        },
+        {
+          "d": "2026-12-23",
           "p": 0.4
         }
       ]
@@ -1727,16 +2083,20 @@
     "12683": {
       "id": 12683,
       "name": "Plans: Thorium Belt",
-      "quantity": 43,
+      "quantity": 24,
       "liveGold": 0.8095,
       "minBuyoutGold": 0.8095,
-      "medianGold": 0.9897,
+      "medianGold": 0.8096,
       "baseline7dGold": 0.9597,
-      "median30dGold": 0.9597,
+      "median30dGold": 0.9897,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
           "d": "2026-12-22",
+          "p": 0.8095
+        },
+        {
+          "d": "2026-12-23",
           "p": 0.8095
         }
       ]
@@ -1744,9 +2104,9 @@
     "12684": {
       "id": 12684,
       "name": "Plans: Thorium Bracers",
-      "quantity": 45,
-      "liveGold": 2.0299,
-      "minBuyoutGold": 2.0299,
+      "quantity": 28,
+      "liveGold": 1.5,
+      "minBuyoutGold": 1.5,
       "medianGold": 2.03,
       "baseline7dGold": 2.5,
       "median30dGold": 2.75,
@@ -1755,16 +2115,20 @@
         {
           "d": "2026-12-22",
           "p": 2.0299
+        },
+        {
+          "d": "2026-12-23",
+          "p": 1.5
         }
       ]
     },
     "12689": {
       "id": 12689,
       "name": "Plans: Radiant Breastplate",
-      "quantity": 62,
-      "liveGold": 0.55,
-      "minBuyoutGold": 0.55,
-      "medianGold": 0.6686,
+      "quantity": 31,
+      "liveGold": 0.54,
+      "minBuyoutGold": 0.54,
+      "medianGold": 0.5989,
       "baseline7dGold": 0.5899,
       "median30dGold": 0.53,
       "pricingNote": "wow.gg min buyout",
@@ -1772,16 +2136,20 @@
         {
           "d": "2026-12-22",
           "p": 0.55
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.54
         }
       ]
     },
     "12691": {
       "id": 12691,
       "name": "Pattern: Wildthorn Mail",
-      "quantity": 49,
-      "liveGold": 0.3997,
-      "minBuyoutGold": 0.3997,
-      "medianGold": 0.3998,
+      "quantity": 13,
+      "liveGold": 0.4,
+      "minBuyoutGold": 0.4,
+      "medianGold": 0.4,
       "baseline7dGold": 0.4035,
       "median30dGold": 0.4,
       "pricingNote": "wow.gg min buyout",
@@ -1789,6 +2157,10 @@
         {
           "d": "2026-12-22",
           "p": 0.3997
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.4
         }
       ]
     },
@@ -1796,9 +2168,9 @@
       "id": 12692,
       "name": "Plans: Thorium Shield Spike",
       "quantity": 8,
-      "liveGold": 174.9999,
-      "minBuyoutGold": 174.9999,
-      "medianGold": 174.9999,
+      "liveGold": 170,
+      "minBuyoutGold": 170,
+      "medianGold": 174.9996,
       "baseline7dGold": 119.9999,
       "median30dGold": 115.9099,
       "pricingNote": "wow.gg min buyout",
@@ -1806,15 +2178,19 @@
         {
           "d": "2026-12-22",
           "p": 174.9999
+        },
+        {
+          "d": "2026-12-23",
+          "p": 170
         }
       ]
     },
     "12693": {
       "id": 12693,
       "name": "Plans: Thorium Boots",
-      "quantity": 32,
-      "liveGold": 0.7,
-      "minBuyoutGold": 0.7,
+      "quantity": 14,
+      "liveGold": 0.7053,
+      "minBuyoutGold": 0.7053,
       "medianGold": 0.7053,
       "baseline7dGold": 0.77,
       "median30dGold": 0.7699,
@@ -1823,22 +2199,30 @@
         {
           "d": "2026-12-22",
           "p": 0.7
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.7053
         }
       ]
     },
     "12694": {
       "id": 12694,
       "name": "Plans: Thorium Helm",
-      "quantity": 32,
+      "quantity": 5,
       "liveGold": 0.5424,
       "minBuyoutGold": 0.5424,
-      "medianGold": 0.5424,
-      "baseline7dGold": 0.56,
-      "median30dGold": 0.6984,
+      "medianGold": 0.5429,
+      "baseline7dGold": 0.555,
+      "median30dGold": 0.69,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
           "d": "2026-12-22",
+          "p": 0.5424
+        },
+        {
+          "d": "2026-12-23",
           "p": 0.5424
         }
       ]
@@ -1846,16 +2230,20 @@
     "12695": {
       "id": 12695,
       "name": "Plans: Radiant Gloves",
-      "quantity": 20,
+      "quantity": 9,
       "liveGold": 0.5093,
       "minBuyoutGold": 0.5093,
       "medianGold": 0.5093,
-      "baseline7dGold": 0.5739,
-      "median30dGold": 0.58,
+      "baseline7dGold": 0.5677,
+      "median30dGold": 0.5739,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
           "d": "2026-12-22",
+          "p": 0.5093
+        },
+        {
+          "d": "2026-12-23",
           "p": 0.5093
         }
       ]
@@ -1863,33 +2251,41 @@
     "12697": {
       "id": 12697,
       "name": "Plans: Radiant Boots",
-      "quantity": 25,
-      "liveGold": 0.58,
-      "minBuyoutGold": 0.58,
+      "quantity": 11,
+      "liveGold": 0.59,
+      "minBuyoutGold": 0.59,
       "medianGold": 0.59,
-      "baseline7dGold": 0.6594,
+      "baseline7dGold": 0.6593,
       "median30dGold": 0.78,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
           "d": "2026-12-22",
           "p": 0.58
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.59
         }
       ]
     },
     "12703": {
       "id": 12703,
       "name": "Pattern: Storm Gauntlets",
-      "quantity": 9,
+      "quantity": 3,
       "liveGold": 1,
       "minBuyoutGold": 1,
-      "medianGold": 1.1,
-      "baseline7dGold": 1.3898,
-      "median30dGold": 1.6,
+      "medianGold": 1,
+      "baseline7dGold": 1.3897,
+      "median30dGold": 1.5988,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
           "d": "2026-12-22",
+          "p": 1
+        },
+        {
+          "d": "2026-12-23",
           "p": 1
         }
       ]
@@ -1897,10 +2293,10 @@
     "12704": {
       "id": 12704,
       "name": "Plans: Thorium Leggings",
-      "quantity": 78,
-      "liveGold": 0.85,
-      "minBuyoutGold": 0.85,
-      "medianGold": 1,
+      "quantity": 33,
+      "liveGold": 0.8499,
+      "minBuyoutGold": 0.8499,
+      "medianGold": 0.94,
       "baseline7dGold": 1,
       "median30dGold": 1.1942,
       "pricingNote": "wow.gg min buyout",
@@ -1908,16 +2304,20 @@
         {
           "d": "2026-12-22",
           "p": 0.85
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.8499
         }
       ]
     },
     "12713": {
       "id": 12713,
       "name": "Plans: Radiant Leggings",
-      "quantity": 74,
-      "liveGold": 0.9995,
-      "minBuyoutGold": 0.9995,
-      "medianGold": 0.9998,
+      "quantity": 67,
+      "liveGold": 0.9994,
+      "minBuyoutGold": 0.9994,
+      "medianGold": 0.9997,
       "baseline7dGold": 0.9999,
       "median30dGold": 1,
       "pricingNote": "wow.gg min buyout",
@@ -1925,22 +2325,30 @@
         {
           "d": "2026-12-22",
           "p": 0.9995
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.9994
         }
       ]
     },
     "12716": {
       "id": 12716,
       "name": "Pattern: Helm of the Great Chief",
-      "quantity": 12,
+      "quantity": 7,
       "liveGold": 3.97,
       "minBuyoutGold": 3.97,
-      "medianGold": 3.989,
-      "baseline7dGold": 3.989,
+      "medianGold": 3.97,
+      "baseline7dGold": 3.98,
       "median30dGold": 4.9999,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
           "d": "2026-12-22",
+          "p": 3.97
+        },
+        {
+          "d": "2026-12-23",
           "p": 3.97
         }
       ]
@@ -1948,13 +2356,13 @@
     "12717": {
       "id": 12717,
       "name": "Plans: Lionheart Helm",
-      "quantity": 6,
-      "liveGold": 175.9499,
-      "minBuyoutGold": 175.9499,
-      "medianGold": 175.95,
-      "baseline7dGold": 195,
-      "median30dGold": 292,
-      "pricingNote": "wow.gg min buyout",
+      "quantity": 2,
+      "liveGold": 187.1435,
+      "minBuyoutGold": 183.99,
+      "medianGold": 183.99,
+      "baseline7dGold": 193,
+      "median30dGold": 290,
+      "pricingNote": "protected blend of min buyout and 7d median",
       "history": [
         {
           "d": "2026-12-18",
@@ -1963,22 +2371,30 @@
         {
           "d": "2026-12-22",
           "p": 175.9499
+        },
+        {
+          "d": "2026-12-23",
+          "p": 187.1435
         }
       ]
     },
     "12720": {
       "id": 12720,
       "name": "Plans: Stronghold Gauntlets",
-      "quantity": 20,
+      "quantity": 11,
       "liveGold": 20.8888,
       "minBuyoutGold": 20.8888,
-      "medianGold": 21.9998,
-      "baseline7dGold": 32.88,
-      "median30dGold": 38.9099,
+      "medianGold": 20.8888,
+      "baseline7dGold": 32.689,
+      "median30dGold": 38.893,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
           "d": "2026-12-22",
+          "p": 20.8888
+        },
+        {
+          "d": "2026-12-23",
           "p": 20.8888
         }
       ]
@@ -1986,12 +2402,12 @@
     "12803": {
       "id": 12803,
       "name": "Living Essence",
-      "quantity": 914,
-      "liveGold": 5.9,
-      "minBuyoutGold": 5.9,
-      "medianGold": 6.6992,
-      "baseline7dGold": 5.9983,
-      "median30dGold": 4.35,
+      "quantity": 547,
+      "liveGold": 5.448,
+      "minBuyoutGold": 5.448,
+      "medianGold": 6.0993,
+      "baseline7dGold": 5.9994,
+      "median30dGold": 4.4487,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
@@ -2001,18 +2417,22 @@
         {
           "d": "2026-12-22",
           "p": 5.9
+        },
+        {
+          "d": "2026-12-23",
+          "p": 5.448
         }
       ]
     },
     "12804": {
       "id": 12804,
       "name": "Powerful Mojo",
-      "quantity": 597,
-      "liveGold": 0.36,
-      "minBuyoutGold": 0.36,
-      "medianGold": 0.4743,
+      "quantity": 276,
+      "liveGold": 0.4199,
+      "minBuyoutGold": 0.4199,
+      "medianGold": 0.4502,
       "baseline7dGold": 0.57,
-      "median30dGold": 0.772,
+      "median30dGold": 0.7493,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
@@ -2022,18 +2442,22 @@
         {
           "d": "2026-12-22",
           "p": 0.36
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.4199
         }
       ]
     },
     "12809": {
       "id": 12809,
       "name": "Guardian Stone",
-      "quantity": 601,
-      "liveGold": 3.9898,
-      "minBuyoutGold": 3.9898,
-      "medianGold": 4.2096,
+      "quantity": 338,
+      "liveGold": 3.8756,
+      "minBuyoutGold": 3.8756,
+      "medianGold": 4.2055,
       "baseline7dGold": 4.1987,
-      "median30dGold": 3.5055,
+      "median30dGold": 3.5059,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
@@ -2043,18 +2467,22 @@
         {
           "d": "2026-12-22",
           "p": 3.9898
+        },
+        {
+          "d": "2026-12-23",
+          "p": 3.8756
         }
       ]
     },
     "12820": {
       "id": 12820,
       "name": "Winterfall Firewater",
-      "quantity": 2465,
-      "liveGold": 1,
-      "minBuyoutGold": 1,
-      "medianGold": 1.1999,
+      "quantity": 1621,
+      "liveGold": 1.02,
+      "minBuyoutGold": 1.02,
+      "medianGold": 1.15,
       "baseline7dGold": 1.1927,
-      "median30dGold": 0.8865,
+      "median30dGold": 0.89,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
@@ -2064,17 +2492,21 @@
         {
           "d": "2026-12-22",
           "p": 1
+        },
+        {
+          "d": "2026-12-23",
+          "p": 1.02
         }
       ]
     },
     "13463": {
       "id": 13463,
       "name": "Dreamfoil",
-      "quantity": 13956,
-      "liveGold": 0.35,
-      "minBuyoutGold": 0.35,
-      "medianGold": 0.3899,
-      "baseline7dGold": 0.5183,
+      "quantity": 10952,
+      "liveGold": 0.3617,
+      "minBuyoutGold": 0.3617,
+      "medianGold": 0.3999,
+      "baseline7dGold": 0.5116,
       "median30dGold": 0.425,
       "pricingNote": "wow.gg min buyout",
       "history": [
@@ -2085,18 +2517,22 @@
         {
           "d": "2026-12-22",
           "p": 0.35
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.3617
         }
       ]
     },
     "13464": {
       "id": 13464,
       "name": "Golden Sansam",
-      "quantity": 9770,
-      "liveGold": 0.093,
-      "minBuyoutGold": 0.093,
-      "medianGold": 0.1039,
-      "baseline7dGold": 0.1404,
-      "median30dGold": 0.1597,
+      "quantity": 8217,
+      "liveGold": 0.0843,
+      "minBuyoutGold": 0.0843,
+      "medianGold": 0.0945,
+      "baseline7dGold": 0.14,
+      "median30dGold": 0.1588,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
@@ -2106,18 +2542,22 @@
         {
           "d": "2026-12-22",
           "p": 0.093
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.0843
         }
       ]
     },
     "13467": {
       "id": 13467,
       "name": "Icecap",
-      "quantity": 12700,
-      "liveGold": 0.0733,
-      "minBuyoutGold": 0.0733,
-      "medianGold": 0.0897,
-      "baseline7dGold": 0.0911,
-      "median30dGold": 0.154,
+      "quantity": 4131,
+      "liveGold": 0.0728,
+      "minBuyoutGold": 0.0728,
+      "medianGold": 0.0795,
+      "baseline7dGold": 0.09,
+      "median30dGold": 0.1531,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
@@ -2127,17 +2567,21 @@
         {
           "d": "2026-12-22",
           "p": 0.0733
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.0728
         }
       ]
     },
     "13468": {
       "id": 13468,
       "name": "Black Lotus",
-      "quantity": 824,
-      "liveGold": 9.9999,
-      "minBuyoutGold": 9.9999,
-      "medianGold": 10.1099,
-      "baseline7dGold": 11.44,
+      "quantity": 632,
+      "liveGold": 9.95,
+      "minBuyoutGold": 9.95,
+      "medianGold": 10,
+      "baseline7dGold": 11.2947,
       "median30dGold": 14.0995,
       "pricingNote": "wow.gg min buyout",
       "history": [
@@ -2148,19 +2592,23 @@
         {
           "d": "2026-12-22",
           "p": 9.9999
+        },
+        {
+          "d": "2026-12-23",
+          "p": 9.95
         }
       ]
     },
     "13489": {
       "id": 13489,
       "name": "Recipe: Transmute Earth to Life",
-      "quantity": 4,
-      "liveGold": 49.9998,
-      "minBuyoutGold": 49.9998,
-      "medianGold": 49.9998,
-      "baseline7dGold": 56,
-      "median30dGold": 21.9,
-      "pricingNote": "wow.gg min buyout",
+      "quantity": 0,
+      "liveGold": null,
+      "minBuyoutGold": null,
+      "medianGold": null,
+      "baseline7dGold": null,
+      "median30dGold": null,
+      "pricingNote": "not currently listed in wow.gg market snapshot",
       "history": [
         {
           "d": "2026-12-22",
@@ -2171,17 +2619,21 @@
     "13490": {
       "id": 13490,
       "name": "Recipe: Greater Stoneshield Potion",
-      "quantity": 44,
-      "liveGold": 1,
-      "minBuyoutGold": 1,
-      "medianGold": 1.1598,
-      "baseline7dGold": 2.1999,
+      "quantity": 24,
+      "liveGold": 1.1,
+      "minBuyoutGold": 1.1,
+      "medianGold": 1.159,
+      "baseline7dGold": 2.1899,
       "median30dGold": 2.19,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
           "d": "2026-12-22",
           "p": 1
+        },
+        {
+          "d": "2026-12-23",
+          "p": 1.1
         }
       ]
     },
@@ -2200,28 +2652,32 @@
     "13493": {
       "id": 13493,
       "name": "Recipe: Greater Arcane Elixir",
-      "quantity": 18,
-      "liveGold": 172.2627,
-      "minBuyoutGold": 172.2627,
-      "medianGold": 172.2727,
-      "baseline7dGold": 192,
-      "median30dGold": 189.9484,
+      "quantity": 13,
+      "liveGold": 160.1625,
+      "minBuyoutGold": 160.1625,
+      "medianGold": 170.2527,
+      "baseline7dGold": 190.9999,
+      "median30dGold": 189.9489,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
           "d": "2026-12-22",
           "p": 172.2627
+        },
+        {
+          "d": "2026-12-23",
+          "p": 160.1625
         }
       ]
     },
     "13499": {
       "id": 13499,
       "name": "Recipe: Greater Shadow Protection Potion",
-      "quantity": 28,
-      "liveGold": 14.7489,
-      "minBuyoutGold": 19.8896,
-      "medianGold": 19.9997,
-      "baseline7dGold": 5.2018,
+      "quantity": 20,
+      "liveGold": 12.2241,
+      "minBuyoutGold": 15.9999,
+      "medianGold": 19.8896,
+      "baseline7dGold": 5.2118,
       "median30dGold": 7.35,
       "pricingNote": "protected blend of min buyout and 7d median",
       "history": [
@@ -2232,35 +2688,43 @@
         {
           "d": "2026-12-22",
           "p": 14.7489
+        },
+        {
+          "d": "2026-12-23",
+          "p": 12.2241
         }
       ]
     },
     "13518": {
       "id": 13518,
       "name": "Recipe: Flask of Petrification",
-      "quantity": 20,
-      "liveGold": 14,
-      "minBuyoutGold": 14,
-      "medianGold": 17.5,
-      "baseline7dGold": 18.9999,
-      "median30dGold": 17.9998,
+      "quantity": 8,
+      "liveGold": 13,
+      "minBuyoutGold": 13,
+      "medianGold": 14,
+      "baseline7dGold": 18.8796,
+      "median30dGold": 17.99,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
           "d": "2026-12-22",
           "p": 14
+        },
+        {
+          "d": "2026-12-23",
+          "p": 13
         }
       ]
     },
     "13926": {
       "id": 13926,
       "name": "Golden Pearl",
-      "quantity": 526,
-      "liveGold": 1.095,
-      "minBuyoutGold": 1.095,
-      "medianGold": 1.1699,
-      "baseline7dGold": 1.3333,
-      "median30dGold": 1.3589,
+      "quantity": 314,
+      "liveGold": 1.045,
+      "minBuyoutGold": 1.045,
+      "medianGold": 1.1633,
+      "baseline7dGold": 1.3055,
+      "median30dGold": 1.35,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
@@ -2270,16 +2734,20 @@
         {
           "d": "2026-12-22",
           "p": 1.095
+        },
+        {
+          "d": "2026-12-23",
+          "p": 1.045
         }
       ]
     },
     "14047": {
       "id": 14047,
       "name": "Runecloth",
-      "quantity": 16684,
-      "liveGold": 0.0475,
-      "minBuyoutGold": 0.0475,
-      "medianGold": 0.052,
+      "quantity": 8875,
+      "liveGold": 0.0512,
+      "minBuyoutGold": 0.0512,
+      "medianGold": 0.0522,
       "baseline7dGold": 0.0525,
       "median30dGold": 0.0521,
       "pricingNote": "wow.gg min buyout",
@@ -2291,17 +2759,21 @@
         {
           "d": "2026-12-22",
           "p": 0.0475
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.0512
         }
       ]
     },
     "14227": {
       "id": 14227,
       "name": "Ironweb Spider Silk",
-      "quantity": 1121,
-      "liveGold": 0.8499,
-      "minBuyoutGold": 0.8499,
-      "medianGold": 0.9619,
-      "baseline7dGold": 0.8987,
+      "quantity": 763,
+      "liveGold": 0.8098,
+      "minBuyoutGold": 0.8098,
+      "medianGold": 0.9004,
+      "baseline7dGold": 0.9001,
       "median30dGold": 0.9199,
       "pricingNote": "wow.gg min buyout",
       "history": [
@@ -2312,18 +2784,22 @@
         {
           "d": "2026-12-22",
           "p": 0.8499
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.8098
         }
       ]
     },
     "14256": {
       "id": 14256,
       "name": "Felcloth",
-      "quantity": 982,
-      "liveGold": 0.8142,
-      "minBuyoutGold": 0.8142,
-      "medianGold": 0.8544,
-      "baseline7dGold": 0.7499,
-      "median30dGold": 0.7088,
+      "quantity": 44,
+      "liveGold": 0.9487,
+      "minBuyoutGold": 0.9487,
+      "medianGold": 0.9941,
+      "baseline7dGold": 0.7697,
+      "median30dGold": 0.7089,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
@@ -2333,16 +2809,20 @@
         {
           "d": "2026-12-22",
           "p": 0.8142
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.9487
         }
       ]
     },
     "14466": {
       "id": 14466,
       "name": "Pattern: Frostweave Tunic",
-      "quantity": 67,
-      "liveGold": 0.51,
-      "minBuyoutGold": 0.51,
-      "medianGold": 0.525,
+      "quantity": 31,
+      "liveGold": 0.5,
+      "minBuyoutGold": 0.5,
+      "medianGold": 0.52,
       "baseline7dGold": 0.3995,
       "median30dGold": 0.39,
       "pricingNote": "wow.gg min buyout",
@@ -2350,15 +2830,19 @@
         {
           "d": "2026-12-22",
           "p": 0.51
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.5
         }
       ]
     },
     "14467": {
       "id": 14467,
       "name": "Pattern: Frostweave Robe",
-      "quantity": 38,
-      "liveGold": 0.49,
-      "minBuyoutGold": 0.49,
+      "quantity": 29,
+      "liveGold": 0.48,
+      "minBuyoutGold": 0.48,
       "medianGold": 0.49,
       "baseline7dGold": 0.36,
       "median30dGold": 0.35,
@@ -2367,47 +2851,59 @@
         {
           "d": "2026-12-22",
           "p": 0.49
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.48
         }
       ]
     },
     "14470": {
       "id": 14470,
       "name": "Pattern: Runecloth Tunic",
-      "quantity": 27,
-      "liveGold": 0.7971,
-      "minBuyoutGold": 0.9899,
-      "medianGold": 1,
+      "quantity": 26,
+      "liveGold": 0.696,
+      "minBuyoutGold": 0.696,
+      "medianGold": 0.9899,
       "baseline7dGold": 0.4389,
       "median30dGold": 0.45,
-      "pricingNote": "protected blend of min buyout and 7d median",
+      "pricingNote": "wow.gg min buyout",
       "history": [
         {
           "d": "2026-12-22",
           "p": 0.7971
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.696
         }
       ]
     },
     "14474": {
       "id": 14474,
       "name": "Pattern: Frostweave Gloves",
-      "quantity": 15,
-      "liveGold": 0.3,
-      "minBuyoutGold": 0.3,
+      "quantity": 12,
+      "liveGold": 0.325,
+      "minBuyoutGold": 0.325,
       "medianGold": 0.33,
       "baseline7dGold": 0.4045,
-      "median30dGold": 0.38,
+      "median30dGold": 0.3797,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
           "d": "2026-12-22",
           "p": 0.3
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.325
         }
       ]
     },
     "14478": {
       "id": 14478,
       "name": "Pattern: Brightcloth Robe",
-      "quantity": 28,
+      "quantity": 16,
       "liveGold": 0.45,
       "minBuyoutGold": 0.45,
       "medianGold": 0.499,
@@ -2418,22 +2914,30 @@
         {
           "d": "2026-12-22",
           "p": 0.45
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.45
         }
       ]
     },
     "14479": {
       "id": 14479,
       "name": "Pattern: Brightcloth Gloves",
-      "quantity": 21,
+      "quantity": 13,
       "liveGold": 0.396,
       "minBuyoutGold": 0.396,
-      "medianGold": 0.4098,
-      "baseline7dGold": 0.49,
+      "medianGold": 0.396,
+      "baseline7dGold": 0.48,
       "median30dGold": 0.5,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
           "d": "2026-12-22",
+          "p": 0.396
+        },
+        {
+          "d": "2026-12-23",
           "p": 0.396
         }
       ]
@@ -2441,27 +2945,31 @@
     "14484": {
       "id": 14484,
       "name": "Pattern: Brightcloth Cloak",
-      "quantity": 37,
-      "liveGold": 2,
-      "minBuyoutGold": 2,
-      "medianGold": 2.98,
+      "quantity": 14,
+      "liveGold": 1.99,
+      "minBuyoutGold": 1.99,
+      "medianGold": 2.35,
       "baseline7dGold": 2.2199,
-      "median30dGold": 2.1099,
+      "median30dGold": 2.1185,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
           "d": "2026-12-22",
           "p": 2
+        },
+        {
+          "d": "2026-12-23",
+          "p": 1.99
         }
       ]
     },
     "14489": {
       "id": 14489,
       "name": "Pattern: Frostweave Pants",
-      "quantity": 52,
-      "liveGold": 0.5,
-      "minBuyoutGold": 0.5,
-      "medianGold": 0.6394,
+      "quantity": 19,
+      "liveGold": 0.62,
+      "minBuyoutGold": 0.62,
+      "medianGold": 0.62,
       "baseline7dGold": 0.5534,
       "median30dGold": 0.5399,
       "pricingNote": "wow.gg min buyout",
@@ -2469,22 +2977,30 @@
         {
           "d": "2026-12-22",
           "p": 0.5
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.62
         }
       ]
     },
     "14491": {
       "id": 14491,
       "name": "Pattern: Runecloth Pants",
-      "quantity": 33,
+      "quantity": 7,
       "liveGold": 0.6095,
       "minBuyoutGold": 0.6095,
-      "medianGold": 0.7096,
+      "medianGold": 0.6995,
       "baseline7dGold": 0.78,
-      "median30dGold": 0.85,
+      "median30dGold": 0.8498,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
           "d": "2026-12-22",
+          "p": 0.6095
+        },
+        {
+          "d": "2026-12-23",
           "p": 0.6095
         }
       ]
@@ -2492,10 +3008,10 @@
     "14492": {
       "id": 14492,
       "name": "Pattern: Felcloth Boots",
-      "quantity": 31,
+      "quantity": 12,
       "liveGold": 0.5588,
       "minBuyoutGold": 0.5588,
-      "medianGold": 0.5589,
+      "medianGold": 0.559,
       "baseline7dGold": 0.6098,
       "median30dGold": 0.667,
       "pricingNote": "wow.gg min buyout",
@@ -2503,33 +3019,41 @@
         {
           "d": "2026-12-22",
           "p": 0.5588
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.5588
         }
       ]
     },
     "14494": {
       "id": 14494,
       "name": "Pattern: Brightcloth Pants",
-      "quantity": 19,
-      "liveGold": 0.6579,
-      "minBuyoutGold": 0.6579,
+      "quantity": 15,
+      "liveGold": 0.59,
+      "minBuyoutGold": 0.59,
       "medianGold": 0.6579,
       "baseline7dGold": 0.658,
-      "median30dGold": 0.6585,
+      "median30dGold": 0.6584,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
           "d": "2026-12-22",
           "p": 0.6579
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.59
         }
       ]
     },
     "14496": {
       "id": 14496,
       "name": "Pattern: Felcloth Hood",
-      "quantity": 82,
-      "liveGold": 0.8999,
-      "minBuyoutGold": 0.8999,
-      "medianGold": 0.911,
+      "quantity": 40,
+      "liveGold": 0.8499,
+      "minBuyoutGold": 0.8499,
+      "medianGold": 0.8999,
       "baseline7dGold": 0.6279,
       "median30dGold": 0.7499,
       "pricingNote": "wow.gg min buyout",
@@ -2537,67 +3061,83 @@
         {
           "d": "2026-12-22",
           "p": 0.8999
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.8499
         }
       ]
     },
     "14497": {
       "id": 14497,
       "name": "Pattern: Mooncloth Leggings",
-      "quantity": 10,
-      "liveGold": 6.9999,
-      "minBuyoutGold": 6.9999,
-      "medianGold": 7,
-      "baseline7dGold": 7,
-      "median30dGold": 5.9997,
+      "quantity": 7,
+      "liveGold": 6,
+      "minBuyoutGold": 6,
+      "medianGold": 6.9999,
+      "baseline7dGold": 6.9999,
+      "median30dGold": 5.9999,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
           "d": "2026-12-22",
           "p": 6.9999
+        },
+        {
+          "d": "2026-12-23",
+          "p": 6
         }
       ]
     },
     "14498": {
       "id": 14498,
       "name": "Pattern: Runecloth Headband",
-      "quantity": 46,
-      "liveGold": 2.79,
-      "minBuyoutGold": 2.79,
-      "medianGold": 2.9,
-      "baseline7dGold": 1.9574,
+      "quantity": 25,
+      "liveGold": 2.36,
+      "minBuyoutGold": 2.36,
+      "medianGold": 2.79,
+      "baseline7dGold": 2,
       "median30dGold": 2.29,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
           "d": "2026-12-22",
           "p": 2.79
+        },
+        {
+          "d": "2026-12-23",
+          "p": 2.36
         }
       ]
     },
     "14499": {
       "id": 14499,
       "name": "Pattern: Mooncloth Bag",
-      "quantity": 51,
-      "liveGold": 4.2999,
-      "minBuyoutGold": 4.2999,
-      "medianGold": 5.0325,
+      "quantity": 25,
+      "liveGold": 4.7,
+      "minBuyoutGold": 4.7,
+      "medianGold": 5.05,
       "baseline7dGold": 4.9689,
-      "median30dGold": 4.97,
+      "median30dGold": 4.9689,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
           "d": "2026-12-22",
           "p": 4.2999
+        },
+        {
+          "d": "2026-12-23",
+          "p": 4.7
         }
       ]
     },
     "14500": {
       "id": 14500,
       "name": "Pattern: Wizardweave Robe",
-      "quantity": 20,
+      "quantity": 15,
       "liveGold": 24,
       "minBuyoutGold": 24,
-      "medianGold": 25.2,
+      "medianGold": 25,
       "baseline7dGold": 23.9099,
       "median30dGold": 35,
       "pricingNote": "wow.gg min buyout",
@@ -2605,50 +3145,62 @@
         {
           "d": "2026-12-22",
           "p": 24
+        },
+        {
+          "d": "2026-12-23",
+          "p": 24
         }
       ]
     },
     "14504": {
       "id": 14504,
       "name": "Pattern: Runecloth Shoulders",
-      "quantity": 50,
-      "liveGold": 1.02,
-      "minBuyoutGold": 1.02,
+      "quantity": 22,
+      "liveGold": 1.05,
+      "minBuyoutGold": 1.05,
       "medianGold": 1.066,
       "baseline7dGold": 1.0597,
-      "median30dGold": 1.1088,
+      "median30dGold": 1.1055,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
           "d": "2026-12-22",
           "p": 1.02
+        },
+        {
+          "d": "2026-12-23",
+          "p": 1.05
         }
       ]
     },
     "14505": {
       "id": 14505,
       "name": "Pattern: Wizardweave Turban",
-      "quantity": 8,
-      "liveGold": 64.9999,
-      "minBuyoutGold": 64.9999,
-      "medianGold": 64.9999,
+      "quantity": 14,
+      "liveGold": 64.5099,
+      "minBuyoutGold": 64.5099,
+      "medianGold": 64.5099,
       "baseline7dGold": 55.5596,
-      "median30dGold": 64.8671,
+      "median30dGold": 64.9997,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
           "d": "2026-12-22",
           "p": 64.9999
+        },
+        {
+          "d": "2026-12-23",
+          "p": 64.5099
         }
       ]
     },
     "14506": {
       "id": 14506,
       "name": "Pattern: Felcloth Robe",
-      "quantity": 117,
+      "quantity": 61,
       "liveGold": 0.9994,
       "minBuyoutGold": 0.9994,
-      "medianGold": 0.9998,
+      "medianGold": 0.9995,
       "baseline7dGold": 0.9999,
       "median30dGold": 1,
       "pricingNote": "wow.gg min buyout",
@@ -2656,33 +3208,41 @@
         {
           "d": "2026-12-22",
           "p": 0.9994
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.9994
         }
       ]
     },
     "14507": {
       "id": 14507,
       "name": "Pattern: Mooncloth Shoulders",
-      "quantity": 18,
-      "liveGold": 13.9988,
-      "minBuyoutGold": 13.9988,
-      "medianGold": 20.1188,
-      "baseline7dGold": 12,
+      "quantity": 16,
+      "liveGold": 12.9977,
+      "minBuyoutGold": 12.9977,
+      "medianGold": 13.9988,
+      "baseline7dGold": 12.11,
       "median30dGold": 14,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
           "d": "2026-12-22",
           "p": 13.9988
+        },
+        {
+          "d": "2026-12-23",
+          "p": 12.9977
         }
       ]
     },
     "14508": {
       "id": 14508,
       "name": "Pattern: Felcloth Shoulders",
-      "quantity": 133,
-      "liveGold": 1.4996,
-      "minBuyoutGold": 1.4996,
-      "medianGold": 1.4997,
+      "quantity": 19,
+      "liveGold": 1.52,
+      "minBuyoutGold": 1.52,
+      "medianGold": 1.52,
       "baseline7dGold": 1.4999,
       "median30dGold": 1.4999,
       "pricingNote": "wow.gg min buyout",
@@ -2690,50 +3250,62 @@
         {
           "d": "2026-12-22",
           "p": 1.4996
+        },
+        {
+          "d": "2026-12-23",
+          "p": 1.52
         }
       ]
     },
     "14509": {
       "id": 14509,
       "name": "Pattern: Mooncloth Circlet",
-      "quantity": 21,
-      "liveGold": 25.9999,
-      "minBuyoutGold": 25.9999,
+      "quantity": 8,
+      "liveGold": 29.9999,
+      "minBuyoutGold": 29.9999,
       "medianGold": 32,
-      "baseline7dGold": 30.96,
+      "baseline7dGold": 32,
       "median30dGold": 24,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
           "d": "2026-12-22",
           "p": 25.9999
+        },
+        {
+          "d": "2026-12-23",
+          "p": 29.9999
         }
       ]
     },
     "14510": {
       "id": 14510,
       "name": "Pattern: Bottomless Bag",
-      "quantity": 12,
-      "liveGold": 49.9999,
-      "minBuyoutGold": 49.9999,
-      "medianGold": 53.9999,
+      "quantity": 9,
+      "liveGold": 47.4998,
+      "minBuyoutGold": 47.4998,
+      "medianGold": 49.9999,
       "baseline7dGold": 57.8799,
-      "median30dGold": 63.9911,
+      "median30dGold": 63.9899,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
           "d": "2026-12-22",
           "p": 49.9999
+        },
+        {
+          "d": "2026-12-23",
+          "p": 47.4998
         }
       ]
     },
     "14551": {
       "id": 14551,
       "name": "Edgemaster's Handguards",
-      "quantity": 11,
-      "liveGold": 7.49,
-      "minBuyoutGold": 7.49,
-      "medianGold": 9.7098,
+      "quantity": 6,
+      "liveGold": 7,
+      "minBuyoutGold": 7,
+      "medianGold": 7.5,
       "baseline7dGold": 7.3,
       "median30dGold": 13.2297,
       "pricingNote": "wow.gg min buyout",
@@ -2745,34 +3317,42 @@
         {
           "d": "2026-12-22",
           "p": 7.49
+        },
+        {
+          "d": "2026-12-23",
+          "p": 7
         }
       ]
     },
     "14552": {
       "id": 14552,
       "name": "Stockade Pauldrons",
-      "quantity": 29,
-      "liveGold": 129.9699,
-      "minBuyoutGold": 129.9699,
-      "medianGold": 130.95,
+      "quantity": 20,
+      "liveGold": 119.9999,
+      "minBuyoutGold": 119.9999,
+      "medianGold": 129.9999,
       "baseline7dGold": 145.5,
-      "median30dGold": 125.8799,
+      "median30dGold": 125.88,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
           "d": "2026-12-22",
           "p": 129.9699
+        },
+        {
+          "d": "2026-12-23",
+          "p": 119.9999
         }
       ]
     },
     "14554": {
       "id": 14554,
       "name": "Cloudkeeper Legplates",
-      "quantity": 9,
-      "liveGold": 129.5,
-      "minBuyoutGold": 129.5,
-      "medianGold": 129.5,
-      "baseline7dGold": 144,
+      "quantity": 8,
+      "liveGold": 123,
+      "minBuyoutGold": 123,
+      "medianGold": 124,
+      "baseline7dGold": 140.9989,
       "median30dGold": 159.9993,
       "pricingNote": "wow.gg min buyout",
       "history": [
@@ -2783,13 +3363,17 @@
         {
           "d": "2026-12-22",
           "p": 129.5
+        },
+        {
+          "d": "2026-12-23",
+          "p": 123
         }
       ]
     },
     "14555": {
       "id": 14555,
       "name": "Alcor's Sunrazor",
-      "quantity": 7,
+      "quantity": 4,
       "liveGold": 644.9998,
       "minBuyoutGold": 644.9998,
       "medianGold": 644.9998,
@@ -2803,6 +3387,10 @@
         },
         {
           "d": "2026-12-22",
+          "p": 644.9998
+        },
+        {
+          "d": "2026-12-23",
           "p": 644.9998
         }
       ]
@@ -2831,11 +3419,11 @@
     "15408": {
       "id": 15408,
       "name": "Heavy Scorpid Scale",
-      "quantity": 558,
-      "liveGold": 0.1636,
-      "minBuyoutGold": 0.1636,
-      "medianGold": 0.1667,
-      "baseline7dGold": 0.1702,
+      "quantity": 1505,
+      "liveGold": 0.305,
+      "minBuyoutGold": 0.305,
+      "medianGold": 0.3596,
+      "baseline7dGold": 0.1765,
       "median30dGold": 0.1848,
       "pricingNote": "wow.gg min buyout",
       "history": [
@@ -2846,13 +3434,17 @@
         {
           "d": "2026-12-22",
           "p": 0.1636
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.305
         }
       ]
     },
     "15412": {
       "id": 15412,
       "name": "Green Dragonscale",
-      "quantity": 4374,
+      "quantity": 2336,
       "liveGold": 0.05,
       "minBuyoutGold": 0.05,
       "medianGold": 0.05,
@@ -2867,17 +3459,21 @@
         {
           "d": "2026-12-22",
           "p": 0.05
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.05
         }
       ]
     },
     "15414": {
       "id": 15414,
       "name": "Red Dragonscale",
-      "quantity": 1738,
-      "liveGold": 0.19,
-      "minBuyoutGold": 0.19,
-      "medianGold": 0.349,
-      "baseline7dGold": 0.166,
+      "quantity": 789,
+      "liveGold": 0.1898,
+      "minBuyoutGold": 0.1898,
+      "medianGold": 0.2221,
+      "baseline7dGold": 0.1671,
       "median30dGold": 0.1888,
       "pricingNote": "wow.gg min buyout",
       "history": [
@@ -2888,18 +3484,22 @@
         {
           "d": "2026-12-22",
           "p": 0.19
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.1898
         }
       ]
     },
     "15415": {
       "id": 15415,
       "name": "Blue Dragonscale",
-      "quantity": 580,
-      "liveGold": 0.0679,
-      "minBuyoutGold": 0.0679,
-      "medianGold": 0.0684,
-      "baseline7dGold": 0.0741,
-      "median30dGold": 0.0743,
+      "quantity": 40,
+      "liveGold": 0.0839,
+      "minBuyoutGold": 0.0839,
+      "medianGold": 0.084,
+      "baseline7dGold": 0.0743,
+      "median30dGold": 0.0742,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
@@ -2909,18 +3509,22 @@
         {
           "d": "2026-12-22",
           "p": 0.0679
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.0839
         }
       ]
     },
     "15417": {
       "id": 15417,
       "name": "Devilsaur Leather",
-      "quantity": 2322,
-      "liveGold": 0.9574,
-      "minBuyoutGold": 0.9574,
-      "medianGold": 1.0399,
+      "quantity": 207,
+      "liveGold": 1.2599,
+      "minBuyoutGold": 1.2599,
+      "medianGold": 1.4998,
       "baseline7dGold": 1.0493,
-      "median30dGold": 0.7299,
+      "median30dGold": 0.7345,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
@@ -2930,16 +3534,20 @@
         {
           "d": "2026-12-22",
           "p": 0.9574
+        },
+        {
+          "d": "2026-12-23",
+          "p": 1.2599
         }
       ]
     },
     "15731": {
       "id": 15731,
       "name": "Pattern: Runic Leather Gauntlets",
-      "quantity": 22,
+      "quantity": 15,
       "liveGold": 0.3685,
       "minBuyoutGold": 0.3685,
-      "medianGold": 0.3686,
+      "medianGold": 0.3685,
       "baseline7dGold": 0.4,
       "median30dGold": 0.41,
       "pricingNote": "wow.gg min buyout",
@@ -2947,33 +3555,41 @@
         {
           "d": "2026-12-22",
           "p": 0.3685
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.3685
         }
       ]
     },
     "15737": {
       "id": 15737,
       "name": "Pattern: Chimeric Boots",
-      "quantity": 35,
-      "liveGold": 0.4089,
-      "minBuyoutGold": 0.4089,
+      "quantity": 18,
+      "liveGold": 0.4,
+      "minBuyoutGold": 0.4,
       "medianGold": 0.409,
       "baseline7dGold": 0.4039,
-      "median30dGold": 0.405,
+      "median30dGold": 0.4055,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
           "d": "2026-12-22",
           "p": 0.4089
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.4
         }
       ]
     },
     "15743": {
       "id": 15743,
       "name": "Pattern: Heavy Scorpid Belt",
-      "quantity": 45,
+      "quantity": 18,
       "liveGold": 0.5,
       "minBuyoutGold": 0.5,
-      "medianGold": 0.5088,
+      "medianGold": 0.5,
       "baseline7dGold": 0.5,
       "median30dGold": 0.52,
       "pricingNote": "wow.gg min buyout",
@@ -2981,22 +3597,30 @@
         {
           "d": "2026-12-22",
           "p": 0.5
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.5
         }
       ]
     },
     "15745": {
       "id": 15745,
       "name": "Pattern: Runic Leather Belt",
-      "quantity": 16,
+      "quantity": 6,
       "liveGold": 0.509,
       "minBuyoutGold": 0.509,
       "medianGold": 0.509,
       "baseline7dGold": 0.5098,
-      "median30dGold": 0.539,
+      "median30dGold": 0.5389,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
           "d": "2026-12-22",
+          "p": 0.509
+        },
+        {
+          "d": "2026-12-23",
           "p": 0.509
         }
       ]
@@ -3004,10 +3628,10 @@
     "15746": {
       "id": 15746,
       "name": "Pattern: Chimeric Leggings",
-      "quantity": 66,
-      "liveGold": 0.505,
-      "minBuyoutGold": 0.505,
-      "medianGold": 0.5053,
+      "quantity": 39,
+      "liveGold": 0.5043,
+      "minBuyoutGold": 0.5043,
+      "medianGold": 0.505,
       "baseline7dGold": 0.52,
       "median30dGold": 0.5,
       "pricingNote": "wow.gg min buyout",
@@ -3015,16 +3639,20 @@
         {
           "d": "2026-12-22",
           "p": 0.505
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.5043
         }
       ]
     },
     "15747": {
       "id": 15747,
       "name": "Pattern: Frostsaber Leggings",
-      "quantity": 49,
+      "quantity": 31,
       "liveGold": 0.4997,
       "minBuyoutGold": 0.4997,
-      "medianGold": 0.4998,
+      "medianGold": 0.4997,
       "baseline7dGold": 0.4999,
       "median30dGold": 0.5,
       "pricingNote": "wow.gg min buyout",
@@ -3032,15 +3660,19 @@
         {
           "d": "2026-12-22",
           "p": 0.4997
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.4997
         }
       ]
     },
     "15755": {
       "id": 15755,
       "name": "Pattern: Chimeric Vest",
-      "quantity": 58,
-      "liveGold": 0.97,
-      "minBuyoutGold": 0.97,
+      "quantity": 34,
+      "liveGold": 0.89,
+      "minBuyoutGold": 0.89,
       "medianGold": 0.98,
       "baseline7dGold": 0.55,
       "median30dGold": 0.55,
@@ -3049,33 +3681,41 @@
         {
           "d": "2026-12-22",
           "p": 0.97
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.89
         }
       ]
     },
     "15757": {
       "id": 15757,
       "name": "Pattern: Wicked Leather Pants",
-      "quantity": 47,
-      "liveGold": 0.65,
-      "minBuyoutGold": 0.65,
-      "medianGold": 0.653,
+      "quantity": 12,
+      "liveGold": 0.6,
+      "minBuyoutGold": 0.6,
+      "medianGold": 0.65,
       "baseline7dGold": 0.7211,
-      "median30dGold": 0.8,
+      "median30dGold": 0.7999,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
           "d": "2026-12-22",
           "p": 0.65
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.6
         }
       ]
     },
     "15761": {
       "id": 15761,
       "name": "Pattern: Frostsaber Gloves",
-      "quantity": 50,
+      "quantity": 30,
       "liveGold": 0.6278,
       "minBuyoutGold": 0.6278,
-      "medianGold": 0.6279,
+      "medianGold": 0.6278,
       "baseline7dGold": 0.6395,
       "median30dGold": 0.6299,
       "pricingNote": "wow.gg min buyout",
@@ -3083,16 +3723,20 @@
         {
           "d": "2026-12-22",
           "p": 0.6278
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.6278
         }
       ]
     },
     "15765": {
       "id": 15765,
       "name": "Pattern: Runic Leather Pants",
-      "quantity": 116,
+      "quantity": 59,
       "liveGold": 0.7495,
       "minBuyoutGold": 0.7495,
-      "medianGold": 0.7496,
+      "medianGold": 0.7495,
       "baseline7dGold": 0.7499,
       "median30dGold": 0.75,
       "pricingNote": "wow.gg min buyout",
@@ -3100,13 +3744,17 @@
         {
           "d": "2026-12-22",
           "p": 0.7495
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.7495
         }
       ]
     },
     "15779": {
       "id": 15779,
       "name": "Pattern: Frostsaber Tunic",
-      "quantity": 17,
+      "quantity": 14,
       "liveGold": 1.5061,
       "minBuyoutGold": 1.5061,
       "medianGold": 1.5061,
@@ -3117,13 +3765,17 @@
         {
           "d": "2026-12-22",
           "p": 1.5061
+        },
+        {
+          "d": "2026-12-23",
+          "p": 1.5061
         }
       ]
     },
     "16043": {
       "id": 16043,
       "name": "Schematic: Thorium Rifle",
-      "quantity": 30,
+      "quantity": 13,
       "liveGold": 0.3,
       "minBuyoutGold": 0.3,
       "medianGold": 0.3,
@@ -3134,22 +3786,30 @@
         {
           "d": "2026-12-22",
           "p": 0.3
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.3
         }
       ]
     },
     "16051": {
       "id": 16051,
       "name": "Schematic: Thorium Shells",
-      "quantity": 48,
+      "quantity": 25,
       "liveGold": 1.1799,
       "minBuyoutGold": 1.1799,
-      "medianGold": 1.19,
+      "medianGold": 1.1799,
       "baseline7dGold": 0.9998,
-      "median30dGold": 1.2,
+      "median30dGold": 1.1999,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
           "d": "2026-12-22",
+          "p": 1.1799
+        },
+        {
+          "d": "2026-12-23",
           "p": 1.1799
         }
       ]
@@ -3157,26 +3817,30 @@
     "16056": {
       "id": 16056,
       "name": "Schematic: Flawless Arcanite Rifle",
-      "quantity": 7,
-      "liveGold": 0.8,
-      "minBuyoutGold": 0.8,
+      "quantity": 10,
+      "liveGold": 0.7999,
+      "minBuyoutGold": 0.7999,
       "medianGold": 0.8,
-      "baseline7dGold": 1.68,
-      "median30dGold": 1.188,
+      "baseline7dGold": 1.6699,
+      "median30dGold": 1.1599,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
           "d": "2026-12-22",
           "p": 0.8
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.7999
         }
       ]
     },
     "16214": {
       "id": 16214,
       "name": "Formula: Enchant Bracer - Greater Intellect",
-      "quantity": 8,
-      "liveGold": 50,
-      "minBuyoutGold": 50,
+      "quantity": 6,
+      "liveGold": 49.9999,
+      "minBuyoutGold": 49.9999,
       "medianGold": 50,
       "baseline7dGold": 42.4,
       "median30dGold": 44.0599,
@@ -3189,22 +3853,30 @@
         {
           "d": "2026-12-22",
           "p": 50
+        },
+        {
+          "d": "2026-12-23",
+          "p": 49.9999
         }
       ]
     },
     "16215": {
       "id": 16215,
       "name": "Formula: Enchant Boots - Greater Stamina",
-      "quantity": 54,
+      "quantity": 21,
       "liveGold": 1.37,
       "minBuyoutGold": 1.37,
-      "medianGold": 1.39,
+      "medianGold": 1.37,
       "baseline7dGold": 1.7899,
-      "median30dGold": 2.1999,
+      "median30dGold": 2.1578,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
           "d": "2026-12-22",
+          "p": 1.37
+        },
+        {
+          "d": "2026-12-23",
           "p": 1.37
         }
       ]
@@ -3212,50 +3884,62 @@
     "16218": {
       "id": 16218,
       "name": "Formula: Enchant Bracer - Superior Spirit",
-      "quantity": 28,
-      "liveGold": 0.95,
-      "minBuyoutGold": 0.95,
-      "medianGold": 1.055,
-      "baseline7dGold": 1.1599,
-      "median30dGold": 1.4897,
+      "quantity": 16,
+      "liveGold": 0.8,
+      "minBuyoutGold": 0.8,
+      "medianGold": 0.95,
+      "baseline7dGold": 1.1597,
+      "median30dGold": 1.4746,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
           "d": "2026-12-22",
           "p": 0.95
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.8
         }
       ]
     },
     "16220": {
       "id": 16220,
       "name": "Formula: Enchant Boots - Spirit",
-      "quantity": 46,
-      "liveGold": 2.3874,
-      "minBuyoutGold": 2.9998,
-      "medianGold": 3,
+      "quantity": 31,
+      "liveGold": 2.316,
+      "minBuyoutGold": 2.89,
+      "medianGold": 2.9999,
       "baseline7dGold": 1.25,
-      "median30dGold": 1.1999,
+      "median30dGold": 1.2,
       "pricingNote": "protected blend of min buyout and 7d median",
       "history": [
         {
           "d": "2026-12-22",
           "p": 2.3874
+        },
+        {
+          "d": "2026-12-23",
+          "p": 2.316
         }
       ]
     },
     "16245": {
       "id": 16245,
       "name": "Formula: Enchant Boots - Greater Agility",
-      "quantity": 54,
+      "quantity": 44,
       "liveGold": 1,
       "minBuyoutGold": 1,
-      "medianGold": 1.1079,
-      "baseline7dGold": 1.2038,
-      "median30dGold": 1.881,
+      "medianGold": 1.1,
+      "baseline7dGold": 1.1527,
+      "median30dGold": 1.851,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
           "d": "2026-12-22",
+          "p": 1
+        },
+        {
+          "d": "2026-12-23",
           "p": 1
         }
       ]
@@ -3263,12 +3947,12 @@
     "16246": {
       "id": 16246,
       "name": "Formula: Enchant Bracer - Superior Strength",
-      "quantity": 5,
-      "liveGold": 250,
-      "minBuyoutGold": 250,
-      "medianGold": 280,
-      "baseline7dGold": 129.9999,
-      "median30dGold": 110.12,
+      "quantity": 8,
+      "liveGold": 248,
+      "minBuyoutGold": 248,
+      "medianGold": 248,
+      "baseline7dGold": 130,
+      "median30dGold": 110.9999,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
@@ -3278,15 +3962,19 @@
         {
           "d": "2026-12-22",
           "p": 250
+        },
+        {
+          "d": "2026-12-23",
+          "p": 248
         }
       ]
     },
     "16251": {
       "id": 16251,
       "name": "Formula: Enchant Bracer - Superior Stamina",
-      "quantity": 144,
-      "liveGold": 0.75,
-      "minBuyoutGold": 0.75,
+      "quantity": 74,
+      "liveGold": 0.7499,
+      "minBuyoutGold": 0.7499,
       "medianGold": 0.75,
       "baseline7dGold": 0.75,
       "median30dGold": 0.75,
@@ -3295,19 +3983,23 @@
         {
           "d": "2026-12-22",
           "p": 0.75
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.7499
         }
       ]
     },
     "16252": {
       "id": 16252,
       "name": "Formula: Enchant Weapon - Crusader",
-      "quantity": 8,
-      "liveGold": 495.99,
-      "minBuyoutGold": 495.99,
-      "medianGold": 498,
+      "quantity": 2,
+      "liveGold": 499.65,
+      "minBuyoutGold": 500,
+      "medianGold": 500,
       "baseline7dGold": 499,
-      "median30dGold": 398.9798,
-      "pricingNote": "wow.gg min buyout",
+      "median30dGold": 398.9996,
+      "pricingNote": "protected blend of min buyout and 7d median",
       "history": [
         {
           "d": "2026-12-18",
@@ -3316,6 +4008,10 @@
         {
           "d": "2026-12-22",
           "p": 495.99
+        },
+        {
+          "d": "2026-12-23",
+          "p": 499.65
         }
       ]
     },
@@ -3323,11 +4019,11 @@
       "id": 18356,
       "name": "Garona: A Study on Stealth and Treachery",
       "quantity": 34,
-      "liveGold": 1,
-      "minBuyoutGold": 1,
-      "medianGold": 1.75,
+      "liveGold": 0.98,
+      "minBuyoutGold": 0.98,
+      "medianGold": 1,
       "baseline7dGold": 0.99,
-      "median30dGold": 3,
+      "median30dGold": 2.9999,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
@@ -3337,18 +4033,22 @@
         {
           "d": "2026-12-22",
           "p": 1
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.98
         }
       ]
     },
     "18357": {
       "id": 18357,
       "name": "Codex of Defense",
-      "quantity": 23,
-      "liveGold": 36.9999,
-      "minBuyoutGold": 36.9999,
-      "medianGold": 39.9999,
+      "quantity": 15,
+      "liveGold": 38.9655,
+      "minBuyoutGold": 38.9655,
+      "medianGold": 38.9999,
       "baseline7dGold": 42.9895,
-      "median30dGold": 58.99,
+      "median30dGold": 58.44,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
@@ -3358,6 +4058,10 @@
         {
           "d": "2026-12-22",
           "p": 36.9999
+        },
+        {
+          "d": "2026-12-23",
+          "p": 38.9655
         }
       ]
     },
@@ -3365,11 +4069,11 @@
       "id": 18358,
       "name": "The Arcanist's Cookbook",
       "quantity": 55,
-      "liveGold": 1.2069,
-      "minBuyoutGold": 1.2069,
+      "liveGold": 1.2022,
+      "minBuyoutGold": 1.2022,
       "medianGold": 1.2069,
-      "baseline7dGold": 1.4998,
-      "median30dGold": 6.6597,
+      "baseline7dGold": 1.4996,
+      "median30dGold": 5.9699,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
@@ -3379,18 +4083,22 @@
         {
           "d": "2026-12-22",
           "p": 1.2069
+        },
+        {
+          "d": "2026-12-23",
+          "p": 1.2022
         }
       ]
     },
     "18359": {
       "id": 18359,
       "name": "The Light and How to Swing It",
-      "quantity": 51,
-      "liveGold": 1.0277,
-      "minBuyoutGold": 1.0277,
-      "medianGold": 1.49,
-      "baseline7dGold": 2.2897,
-      "median30dGold": 7.5,
+      "quantity": 34,
+      "liveGold": 0.9999,
+      "minBuyoutGold": 0.9999,
+      "medianGold": 1.4877,
+      "baseline7dGold": 2.0269,
+      "median30dGold": 7.4998,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
@@ -3400,16 +4108,20 @@
         {
           "d": "2026-12-22",
           "p": 1.0277
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.9999
         }
       ]
     },
     "18360": {
       "id": 18360,
       "name": "Harnessing Shadows",
-      "quantity": 28,
-      "liveGold": 38,
-      "minBuyoutGold": 38,
-      "medianGold": 43.9998,
+      "quantity": 34,
+      "liveGold": 38.97,
+      "minBuyoutGold": 38.97,
+      "medianGold": 39.49,
       "baseline7dGold": 50,
       "median30dGold": 60,
       "pricingNote": "wow.gg min buyout",
@@ -3421,16 +4133,20 @@
         {
           "d": "2026-12-22",
           "p": 38
+        },
+        {
+          "d": "2026-12-23",
+          "p": 38.97
         }
       ]
     },
     "18361": {
       "id": 18361,
       "name": "The Greatest Race of Hunters",
-      "quantity": 66,
-      "liveGold": 1.8763,
-      "minBuyoutGold": 2.5098,
-      "medianGold": 2.9899,
+      "quantity": 42,
+      "liveGold": 1.8759,
+      "minBuyoutGold": 2.5092,
+      "medianGold": 2.9798,
       "baseline7dGold": 0.6999,
       "median30dGold": 4.9798,
       "pricingNote": "protected blend of min buyout and 7d median",
@@ -3442,17 +4158,21 @@
         {
           "d": "2026-12-22",
           "p": 1.8763
+        },
+        {
+          "d": "2026-12-23",
+          "p": 1.8759
         }
       ]
     },
     "18362": {
       "id": 18362,
       "name": "Holy Bologna: What the Light Won't Tell You",
-      "quantity": 39,
-      "liveGold": 36.8699,
-      "minBuyoutGold": 36.8699,
-      "medianGold": 38.7779,
-      "baseline7dGold": 45.5,
+      "quantity": 33,
+      "liveGold": 37.4,
+      "minBuyoutGold": 37.4,
+      "medianGold": 37.8699,
+      "baseline7dGold": 45,
       "median30dGold": 69.6969,
       "pricingNote": "wow.gg min buyout",
       "history": [
@@ -3463,18 +4183,22 @@
         {
           "d": "2026-12-22",
           "p": 36.8699
+        },
+        {
+          "d": "2026-12-23",
+          "p": 37.4
         }
       ]
     },
     "18363": {
       "id": 18363,
       "name": "Frost Shock and You",
-      "quantity": 53,
-      "liveGold": 0.4998,
-      "minBuyoutGold": 0.4998,
-      "medianGold": 0.4999,
-      "baseline7dGold": 1.4487,
-      "median30dGold": 9.95,
+      "quantity": 31,
+      "liveGold": 0.4996,
+      "minBuyoutGold": 0.4996,
+      "medianGold": 0.4998,
+      "baseline7dGold": 1.19,
+      "median30dGold": 9,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
@@ -3484,18 +4208,22 @@
         {
           "d": "2026-12-22",
           "p": 0.4998
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.4996
         }
       ]
     },
     "18364": {
       "id": 18364,
       "name": "The Emerald Dream",
-      "quantity": 40,
-      "liveGold": 19.9,
-      "minBuyoutGold": 19.9,
+      "quantity": 30,
+      "liveGold": 19.9096,
+      "minBuyoutGold": 19.9096,
       "medianGold": 19.9999,
-      "baseline7dGold": 23.99,
-      "median30dGold": 59.7598,
+      "baseline7dGold": 23,
+      "median30dGold": 59,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
@@ -3505,18 +4233,22 @@
         {
           "d": "2026-12-22",
           "p": 19.9
+        },
+        {
+          "d": "2026-12-23",
+          "p": 19.9096
         }
       ]
     },
     "18401": {
       "id": 18401,
       "name": "Nostro's Compendium of Dragon Slaying",
-      "quantity": 10,
+      "quantity": 5,
       "liveGold": 409.509,
       "minBuyoutGold": 409.509,
       "medianGold": 409.909,
       "baseline7dGold": 430.6969,
-      "median30dGold": 399.7672,
+      "median30dGold": 399.78,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
@@ -3526,16 +4258,20 @@
         {
           "d": "2026-12-22",
           "p": 409.509
+        },
+        {
+          "d": "2026-12-23",
+          "p": 409.509
         }
       ]
     },
     "19933": {
       "id": 19933,
       "name": "Glowing Scorpid Blood",
-      "quantity": 2592,
-      "liveGold": 0.1397,
-      "minBuyoutGold": 0.1397,
-      "medianGold": 0.3992,
+      "quantity": 393,
+      "liveGold": 0.1889,
+      "minBuyoutGold": 0.1889,
+      "medianGold": 0.1953,
       "baseline7dGold": 0.1399,
       "median30dGold": 0.18,
       "pricingNote": "wow.gg min buyout",
@@ -3547,17 +4283,21 @@
         {
           "d": "2026-12-22",
           "p": 0.1397
+        },
+        {
+          "d": "2026-12-23",
+          "p": 0.1889
         }
       ]
     },
     "20520": {
       "id": 20520,
       "name": "Dark Rune",
-      "quantity": 990,
-      "liveGold": 1.3799,
-      "minBuyoutGold": 1.3799,
-      "medianGold": 1.6097,
-      "baseline7dGold": 1.4589,
+      "quantity": 259,
+      "liveGold": 1.4,
+      "minBuyoutGold": 1.4,
+      "medianGold": 1.4339,
+      "baseline7dGold": 1.45,
       "median30dGold": 1.6703,
       "pricingNote": "wow.gg min buyout",
       "history": [
@@ -3568,39 +4308,51 @@
         {
           "d": "2026-12-22",
           "p": 1.3799
+        },
+        {
+          "d": "2026-12-23",
+          "p": 1.4
         }
       ]
     },
     "22389": {
       "id": 22389,
       "name": "Plans: Sageblade",
-      "quantity": 16,
-      "liveGold": 89.98,
-      "minBuyoutGold": 89.98,
-      "medianGold": 94.9997,
+      "quantity": 6,
+      "liveGold": 88.98,
+      "minBuyoutGold": 88.98,
+      "medianGold": 89.98,
       "baseline7dGold": 83.99,
-      "median30dGold": 95.7,
+      "median30dGold": 95.6899,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
           "d": "2026-12-22",
           "p": 89.98
+        },
+        {
+          "d": "2026-12-23",
+          "p": 88.98
         }
       ]
     },
     "250180": {
       "id": 250180,
       "name": "Recipe: Swiftstrike Steak",
-      "quantity": 33,
+      "quantity": 18,
       "liveGold": 5.9013,
       "minBuyoutGold": 5.9013,
       "medianGold": 5.9713,
-      "baseline7dGold": 8.99,
-      "median30dGold": 8.99,
+      "baseline7dGold": 8.95,
+      "median30dGold": 8.95,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
           "d": "2026-12-22",
+          "p": 5.9013
+        },
+        {
+          "d": "2026-12-23",
           "p": 5.9013
         }
       ]
@@ -3608,50 +4360,62 @@
     "252879": {
       "id": 252879,
       "name": "Pattern: Wicked Leather Boots",
-      "quantity": 19,
-      "liveGold": 9.4,
-      "minBuyoutGold": 9.4,
-      "medianGold": 9.5,
+      "quantity": 14,
+      "liveGold": 9.39,
+      "minBuyoutGold": 9.39,
+      "medianGold": 9.4,
       "baseline7dGold": 9.98,
-      "median30dGold": 9.2,
+      "median30dGold": 9.25,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
           "d": "2026-12-22",
           "p": 9.4
+        },
+        {
+          "d": "2026-12-23",
+          "p": 9.39
         }
       ]
     },
     "252882": {
       "id": 252882,
       "name": "Pattern: Tooled Leather Crown",
-      "quantity": 24,
-      "liveGold": 4.0095,
-      "minBuyoutGold": 4.0095,
-      "medianGold": 4.0995,
-      "baseline7dGold": 2.9699,
+      "quantity": 12,
+      "liveGold": 3.8595,
+      "minBuyoutGold": 3.8595,
+      "medianGold": 4.0895,
+      "baseline7dGold": 2.9799,
       "median30dGold": 1.25,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
           "d": "2026-12-22",
           "p": 4.0095
+        },
+        {
+          "d": "2026-12-23",
+          "p": 3.8595
         }
       ]
     },
     "252890": {
       "id": 252890,
       "name": "Pattern: Blue Suede Hat",
-      "quantity": 33,
+      "quantity": 13,
       "liveGold": 0.8877,
       "minBuyoutGold": 0.8877,
-      "medianGold": 0.89,
-      "baseline7dGold": 1.26,
-      "median30dGold": 1.4596,
+      "medianGold": 0.8877,
+      "baseline7dGold": 1.1899,
+      "median30dGold": 1.449,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
           "d": "2026-12-22",
+          "p": 0.8877
+        },
+        {
+          "d": "2026-12-23",
           "p": 0.8877
         }
       ]
@@ -3659,10 +4423,10 @@
     "264227": {
       "id": 264227,
       "name": "Schematic: EZ-Thro Dark Bomb",
-      "quantity": 3,
-      "liveGold": 1.14,
-      "minBuyoutGold": 1.14,
-      "medianGold": 1.18,
+      "quantity": 6,
+      "liveGold": 1.1399,
+      "minBuyoutGold": 1.1399,
+      "medianGold": 1.14,
       "baseline7dGold": 1.66,
       "median30dGold": 1.9999,
       "pricingNote": "wow.gg min buyout",
@@ -3670,18 +4434,22 @@
         {
           "d": "2026-12-22",
           "p": 1.14
+        },
+        {
+          "d": "2026-12-23",
+          "p": 1.1399
         }
       ]
     },
     "284871": {
       "id": 284871,
       "name": "Recipe: Transmute Legionite",
-      "quantity": 109,
-      "liveGold": 6.7495,
-      "minBuyoutGold": 6.7495,
+      "quantity": 44,
+      "liveGold": 6.7,
+      "minBuyoutGold": 6.7,
       "medianGold": 6.9699,
       "baseline7dGold": 9.68,
-      "median30dGold": 9.9,
+      "median30dGold": 9.8999,
       "pricingNote": "wow.gg min buyout",
       "history": [
         {
@@ -3691,6 +4459,10 @@
         {
           "d": "2026-12-22",
           "p": 6.7495
+        },
+        {
+          "d": "2026-12-23",
+          "p": 6.7
         }
       ]
     }
